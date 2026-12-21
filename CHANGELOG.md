@@ -1,5 +1,14 @@
 # Pod Tube changelog
 
+## v2.18.0 — New donation link, feedback forms and supporter themes
+- Donation link updated to https://buymeacoffee.com/podtube everywhere in the app.
+- Support card now has **Report a problem**, **Matching problem** and **Suggest an idea** buttons opening the GitHub feedback forms, with a public-issues privacy warning.
+- **Up next queue:** add episodes to a queue or Play next from ⋯ More; queue screen to play now, reorder with ↑/↓, remove or clear. The next queued episode plays automatically when the current one finishes.
+- **Favourite podcasts:** star a podcast from its page; favourite podcasts (plus favourite episodes and play counts) weigh Discover/Home suggestions.
+- **Updates:** automatic GitHub update check about once a day plus Settings → About → Check for update. Android requires user confirmation to install sideloaded updates, so Pod Tube prompts with the APK download and keeps your data.
+- **Battery optimisation:** Settings → About shows whether Android battery optimisation may kill playback/checks and offers the unrestricted-battery setting if needed; playback progress saving reduced to every 15 seconds while playing.
+- Supporters get something special without paywalling the app: Supporter Gold and Supporter Coffee themes plus a supporter badge, unlocked with the honour-system “I donated” button after donating, and a Request your supporter theme form to suggest their own named theme, colours and style within reason for a future update. Core matching, timestamp handoff, downloads, OPML and Android Auto stay free for everyone.
+
 ## v2.17.0 — Matching for any podcast: generic channel discovery, suggestions that never come back empty, faster artwork
 - **Root cause of the Rest Is Science failure, proven from code:**
   that podcast had no known channel name/ID, so it was search-only

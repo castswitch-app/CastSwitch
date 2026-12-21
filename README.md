@@ -116,6 +116,12 @@ A free Google Play version is planned for people who prefer installing and
 updating through Play, with an optional Supporter unlock. The GitHub version
 will remain free and the core matching/timestamp handoff will stay free.
 
+## Queue, favourites and updates
+
+- **Up next queue** — add episodes, Play next, reorder/remove/clear; queued episodes play automatically.
+- **Favourite podcasts** — star podcasts to steer Discover/Home suggestions.
+- **Updates** — Pod Tube checks GitHub about once a day and has Settings → About → Check for update. Android asks you to confirm sideloaded installs; your data is kept.
+
 ## Feedback, problems and ideas
 
 Found a bug, a matching problem, or have an idea? Please use the
@@ -124,6 +130,7 @@ Found a bug, a matching problem, or have an idea? Please use the
 - **Report a problem** — crashes, playback, downloads or anything odd.
 - **Matching problem** — wrong/no video found, poor suggestions or timestamp drift. Podcast/episode details and the correct YouTube link help hugely.
 - **Suggest an idea** — features and improvements.
+- **Request a supporter theme** — supporters can request their own named theme, colours and style, within reason.
 
 GitHub issues are public, so please do not include personal details.
 
