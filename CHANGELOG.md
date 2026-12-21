@@ -1,5 +1,22 @@
 # Cast Tube Pods changelog
 
+## v2.6.0 — crash fix for big feeds (Rest Is Entertainment, Alan Carr)
+- **Root cause:** tapping Play put the entire podcast object — every episode,
+  345 on The Rest Is Entertainment, 323 on Alan Carr's Life's a Beach — into
+  the playback Intent. That blows Android's ~1MB binder transaction limit
+  (TransactionTooLargeException) and crashed the app before playback started.
+  Smaller feeds (e.g. Guardian Football Weekly) stayed under the limit, which
+  is why some podcasts played and others didn't.
+- Playback now hands over slim episode/podcast copies in-process; Intent
+  extras carry only the audio URL, position, key and speed. Every service
+  start is guarded so a start failure shows a message instead of crashing.
+- Stored library trimmed to the latest 100 episodes per podcast (existing
+  libraries are trimmed once on first launch) and show notes capped at
+  1,000 characters — much smaller/faster saves and loads.
+- Verified both feeds and their latest episode audio (Megaphone redirect
+  chain + range request, 206 audio/mpeg) are healthy; ExoPlayer playback
+  with retry/download fallback unchanged.
+
 ## v2.5.1 — Themes easy to find, red & black default
 - New obvious **🎨 Themes** button in the header and at the top of
   Settings, opening a dedicated Themes screen with every colour theme
