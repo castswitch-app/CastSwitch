@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="logo.png" alt="Cast Tube Pods logo" width="160">
+<img src="logo.png" alt="Pod Tube logo" width="160">
 
-# Cast Tube Pods
+# Pod Tube
 
 **Listen to the podcast. Watch the video. Never lose your place.**
 
@@ -10,7 +10,7 @@ A free, independent Android podcast app for people whose
 podcasts live in two places at once: audio in a podcast app, and a full video
 version on YouTube / YouTube Music.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/☕_Support_Cast_Tube_Pods-Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/casttubepodcasts)
+[![Buy Me a Coffee](https://img.shields.io/badge/☕_Support_Pod_Tube-Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/casttubepodcasts)
 
 </div>
 
@@ -22,19 +22,19 @@ version on YouTube, but podcast apps don't tell you it exists. So you either
 miss the video, or you go hunting for it and scrub around trying to find where
 you got to in the audio.
 
-**Cast Tube Pods fixes that, in both directions:**
+**Pod Tube fixes that, in both directions:**
 
 - 🎧 **Listen as normal** — subscribe by RSS, search/discover shows, or
   **import your OPML** to bring your whole library over from Pocket Casts,
   Apple Podcasts or AntennaPod in one go.
-- ▶️ **Video available? You'll know.** Cast Tube Pods automatically detects
+- ▶️ **Video available? You'll know.** Pod Tube automatically detects
   when an episode has a video version on YouTube — even when the RSS feed
   never mentions it — and badges it in red: **▶ VIDEO AVAILABLE**.
 - 📺 **One tap to watch, at exactly your timestamp.** Tap *Watch video* and
   pick YouTube or YouTube Music; it opens at the precise second you reached
   in the audio (`&t=123s`). No scrubbing, no guessing.
 - 🎧 **And back again.** Share or open a YouTube / YouTube Music link with
-  Cast Tube Pods and it offers to resume the **audio** at that same timestamp —
+  Pod Tube and it offers to resume the **audio** at that same timestamp —
   perfect for switching from the TV to a walk or the car.
 
 ## Features
@@ -108,13 +108,13 @@ you got to in the audio.
 
 ## Download
 
-Grab the latest **`CastTubePods-vX.Y.Z.apk`** (version in the filename) from this repo and install it (you may need
+Grab the latest **`PodTube-vX.Y.Z.apk`** (version in the filename) from this repo and install it (you may need
 to allow "install from unknown apps"). Updates install straight over the top —
 your subscriptions, downloads and positions are kept.
 
 ## Support development ☕
 
-Cast Tube Pods is free and built independently. If it helps you move your
+Pod Tube is free and built independently. If it helps you move your
 podcasts over — or just saves you scrubbing through YouTube looking for your
 place — please consider supporting development:
 

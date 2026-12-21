@@ -1,4 +1,39 @@
-# Cast Tube Pods changelog
+# Pod Tube changelog
+
+## v2.15.0 — Now called Pod Tube; matching: reworded titles, wrong channel names, Shorts
+- **Renamed: Cast Tube Pods is now Pod Tube** — in the app, on GitHub
+  and on Buy Me a Coffee. Same app: updates install over the top and
+  subscriptions, downloads and positions are kept. The logo now
+  shows on the GitHub page too.
+- **Fin vs History** mapped to a channel name that does not exist
+  ("Fin vs History"); the real channel is **FinTaylor**, so every
+  candidate scored as wrong-channel and was blocked however obvious
+  ("Shaving Your Bush For Saddam"). Fixed, with the channel feed
+  added. A stale known-name mapping can no longer veto a byline that
+  matches the podcast author, for any show.
+- **The Luke and Pete Show** ("Suddenly Bowling" vs "My brilliant
+  new TV idea") and **Modern Wisdom** (guest after the dash, A/B
+  tested YouTube titles) now have their channel feeds checked
+  directly, and "Title - Guest Name" is recognised as the guest for
+  searching and scoring on every podcast.
+- **Exact video length via YouTube's player endpoint** for leading
+  candidates: the watch page had stopped reliably carrying it, so
+  same-day Shorts/clips on the right channel (unknown length) could
+  erode the margin and block an obvious episode match. Shorts are
+  now identified and filtered across the board.
+- Short search queries keep title words **in order** (they were
+  scrambled by a HashSet) and skip stretched-letter junk
+  ("reeeeeeeall"); show-name and author queries are added when the
+  channel name differs from the podcast name; Innertube search is
+  tried even if no API key could be fetched.
+- The suggested-matches list is never empty unless there are truly
+  no candidates at all (even on a search failure, whatever was
+  gathered is shown).
+- Verified live: FinTaylor "Shaving Your Bush For Saddam" (58:36),
+  Luke and Pete "My brilliant new TV idea" (30:35 vs 30:39 audio)
+  and Modern Wisdom / Jonny Thomson (1:38:36 vs 1:38:50 audio) are
+  in their channel feeds and top search results, with exact lengths
+  from the player endpoint.
 
 ## v2.14.0 — Matching actually finds the video (all podcasts)
 - **Root cause found:** YouTube search was scraped from the results

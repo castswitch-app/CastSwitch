@@ -1,11 +1,11 @@
-# Cast Tube Pods — promotion & monetisation plan
+# Pod Tube — promotion & monetisation plan
 
 *Listen to the podcast. Watch the video. Never lose your place.*
 Donations: https://buymeacoffee.com/casttubepodcasts
 
 ## 1. Positioning (the one thing to say everywhere)
 
-Cast Tube Pods is **not** "another podcast app". It is the only podcast
+Pod Tube is **not** "another podcast app". It is the only podcast
 app built around one job: **switching between the audio and video version
 of the same episode, at exactly your timestamp.** Every post, listing and
 pitch should lead with that, demo it in under 15 seconds, and only then
@@ -16,7 +16,7 @@ auto-downloads, sleep timer, themes, foldable support.
   (comedy, football, true crime, interview shows), Android users,
   Pocket Casts/AntennaPod/Spotify switchers, foldable owners.
 - **Proof point to repeat:** "Your RSS feed is longer than the video
-  because of dynamically inserted adverts — Cast Tube Pods matches on
+  because of dynamically inserted adverts — Pod Tube matches on
   channel, upload date and length, so it finds the video even when the
   YouTube title is completely different."
 - **Trust signals:** free, independent, no account, no ads, no tracking,
@@ -44,7 +44,7 @@ auto-downloads, sleep timer, themes, foldable support.
 - **Podcast creators:** the killer channel. Shows with video versions
   benefit directly — their viewers become listeners and vice versa.
   Offer smaller/mid-size video podcasts a mention swap: they tell
-  viewers "listen on the go with Cast Tube Pods", the app features
+  viewers "listen on the go with Pod Tube", the app features
   their show in Discover. Start with independent shows, not networks.
 - **Android press/blogs:** pitch the angle "the podcast app for the
   video-podcast era" + foldable support to Android blogs and
