@@ -1,3 +1,68 @@
-plugins { id 'com.android.application' }
-android { namespace 'com.casttube.app'; compileSdk 34
- defaultConfig { applicationId 'com.casttube.app'; minSdk 26; targetSdk 34; versionCode 35; versionName '2.20.0' } }
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.casttube.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.casttube.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 35
+        versionName '2.20.0'
+    }
+
+    flavorDimensions 'distribution'
+    productFlavors {
+        github {
+            dimension 'distribution'
+            // GitHub build: in-app update check/download/install enabled.
+            buildConfigField 'boolean', 'SELF_UPDATE', 'true'
+        }
+        fdroid {
+            dimension 'distribution'
+            // F-Droid/IzzyOnDroid build: no self-update, no
+            // REQUEST_INSTALL_PACKAGES; the repo client handles updates.
+            buildConfigField 'boolean', 'SELF_UPDATE', 'false'
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Release signing is optional and comes only from the environment /
+    // local untracked properties. No keystore or passwords in the repo.
+    signingConfigs {
+        release {
+            def ks = System.getenv('CASTSWITCH_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('CASTSWITCH_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('CASTSWITCH_KEY_ALIAS') ?: 'casttube'
+                keyPassword System.getenv('CASTSWITCH_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('CASTSWITCH_KEYSTORE')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.8.0'
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-datasource:1.4.1'
+}
