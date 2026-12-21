@@ -1,17 +1,3 @@
-/*
- * Pod Tube — listen to the podcast, watch the video, never lose your place.
- * Copyright (C) 2026 Pod Tube contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 package com.casttube.app;
 import android.app.*;import android.content.*;import android.graphics.*;import android.graphics.drawable.*;import android.media.*;import android.net.Uri;import android.os.*;import android.text.*;import android.util.*;import android.view.*;import android.widget.*;
 import org.json.*;import org.xmlpull.v1.*;
@@ -269,7 +255,7 @@ public class MainActivity extends Activity{
    box.setGravity(Gravity.CENTER);box.setBackgroundColor(0xFF000000);
    ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.logo);
    box.addView(logo,lp(dp(150),dp(150),0));
-   TextView name=tv("Pod Tube",30,0xFFFFFFFF,true);name.setGravity(Gravity.CENTER);
+   TextView name=tv("CastSwitch",30,0xFFFFFFFF,true);name.setGravity(Gravity.CENTER);
    box.addView(name);
    TextView tag=tv("Listen here. Watch there. Never lose your place.",14,0xFF1DB954,true);
    tag.setGravity(Gravity.CENTER);tag.setPadding(dp(24),dp(8),dp(24),0);box.addView(tag);
@@ -288,7 +274,7 @@ public class MainActivity extends Activity{
   String link=ep==null?"":!ep.optString("video").isEmpty()?ep.optString("video"):ep.optString("link");
   if(!link.isEmpty())t.append("\n").append(link);
   if(!sub.optString("feed").isEmpty())t.append("\nRSS: ").append(sub.optString("feed"));
-  t.append("\n\n🎧 Listen in Pod Tube — switch between audio and video without losing your place:\nhttps://github.com/podtube-app/PodTube/releases/latest");
+  t.append("\n\n🎧 Listen in CastSwitch — switch between audio and video without losing your place:\nhttps://github.com/podtube-app/CastSwitch/releases/latest");
   Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");
   i.putExtra(Intent.EXTRA_SUBJECT,ep==null?sub.optString("title"):ep.optString("t"));
   i.putExtra(Intent.EXTRA_TEXT,t.toString());
@@ -299,7 +285,7 @@ public class MainActivity extends Activity{
   LinearLayout head=new LinearLayout(this);head.setOrientation(LinearLayout.HORIZONTAL);head.setGravity(Gravity.CENTER_VERTICAL);head.setPadding(sidePad(),dp(tiny()?8:14),sidePad(),dp(8));
   ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.logo);roundedArt(logo,12);int logoSz=tiny()?34:compact()?40:48;head.addView(logo,lp(dp(logoSz),dp(logoSz),0));
   LinearLayout ht=new LinearLayout(this);ht.setOrientation(LinearLayout.VERTICAL);ht.setPadding(dp(12),0,0,0);
-  TextView appName=titleTv("Pod Tube",tiny()?18:compact()?21:25,TXT,true,1);appName.setLetterSpacing(-0.01f);ht.addView(appName);if(!tiny())ht.addView(titleTv("Listen here. Watch there.",12,MUT,false,1));head.addView(ht,new LinearLayout.LayoutParams(0,-2,1));
+  TextView appName=titleTv("CastSwitch",tiny()?18:compact()?21:25,TXT,true,1);appName.setLetterSpacing(-0.01f);ht.addView(appName);if(!tiny())ht.addView(titleTv("Listen here. Watch there.",12,MUT,false,1));head.addView(ht,new LinearLayout.LayoutParams(0,-2,1));
   if(prefs().getBoolean("showThemeButton",true)){
    Button themesBtn=btn("🎨",CARD2);themesBtn.setTextSize(18);themesBtn.setContentDescription("Themes");
    themesBtn.setPadding(dp(2),dp(8),dp(2),dp(8));themesBtn.setEllipsize(null);
@@ -557,7 +543,7 @@ public class MainActivity extends Activity{
  void statsDialog(){int eps=0,vid=0,dl=0,plays=0;long listenedSec=0;
   for(JSONObject[] pr:allEpisodes()){eps++;if(!pr[1].optString("video").isEmpty())vid++;if(isDownloaded(pr[1]))dl++;
    plays+=playsOfEp(pr[1]);listenedSec+=progress.optInt(epKey(pr[1]),0);}
-  new AlertDialog.Builder(this).setTitle("📊 Your Pod Tube")
+  new AlertDialog.Builder(this).setTitle("📊 Your CastSwitch")
    .setMessage(subs.length()+" podcasts subscribed\n"+eps+" episodes in feeds\n▶ "+vid+" with a video version found\n⬇ "+dl+" downloaded offline\n★ "+favourites.length()+" favourites\n🎧 "+plays+" plays\n⏱ About "+fmt((int)Math.min(listenedSec,Integer.MAX_VALUE))+" of episode progress saved")
    .setPositiveButton("Nice",null).show();}
  String cleanDesc(String raw){
@@ -766,7 +752,7 @@ public class MainActivity extends Activity{
    return Build.VERSION.SDK_INT>=23&&!pm.isIgnoringBatteryOptimizations(getPackageName());}catch(Exception e){return false;}}
  void requestBatteryExemption(){try{Intent i=new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
    i.setData(Uri.parse("package:"+getPackageName()));startActivity(i);}
-  catch(Exception e){try{startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));}catch(Exception e2){toast("Open Settings → Apps → Pod Tube → Battery");}}}
+  catch(Exception e){try{startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));}catch(Exception e2){toast("Open Settings → Apps → CastSwitch → Battery");}}}
  // One-time first-run prompt (new installs, and existing users who have
  // never been asked): some phones kill background playback / episode and
  // update checks unless the app is exempt from battery optimisation.
@@ -776,8 +762,8 @@ public class MainActivity extends Activity{
   try{if(prefs().getBoolean("batteryPromptDone",false))return;
    if(!batteryOptimised()){prefs().edit().putBoolean("batteryPromptDone",true).apply();return;}
    new AlertDialog.Builder(this)
-    .setTitle("🔋 Keep Pod Tube playing")
-    .setMessage("Some phones stop background apps to save battery, which can kill playback, new-episode checks and update checks.\n\nAllow Pod Tube unrestricted battery use so episodes keep playing and checks keep running? You can change this any time in Settings → About.")
+    .setTitle("🔋 Keep CastSwitch playing")
+    .setMessage("Some phones stop background apps to save battery, which can kill playback, new-episode checks and update checks.\n\nAllow CastSwitch unrestricted battery use so episodes keep playing and checks keep running? You can change this any time in Settings → About.")
     .setPositiveButton("Allow unrestricted battery",(d,w)->{
       prefs().edit().putBoolean("batteryPromptDone",true).apply();
       requestBatteryExemption();})
@@ -787,52 +773,51 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.19.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.20.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
  void checkForUpdate(boolean manual){
-  if(!BuildConfig.SELF_UPDATE){if(manual)toast("Updates are handled by your app store / F-Droid client");return;}
   if(!manual){long last=prefs().getLong("lastUpdateCheck",0);
    if(System.currentTimeMillis()-last<20*3600*1000L)return;}
   prefs().edit().putLong("lastUpdateCheck",System.currentTimeMillis()).apply();
   if(manual)toast("Checking GitHub for updates…");
   ex.execute(()->{try{
-   String json=httpGet("https://api.github.com/repos/podtube-app/PodTube/releases/latest");
+   String json=httpGet("https://api.github.com/repos/podtube-app/CastSwitch/releases/latest");
    JSONObject rel=new JSONObject(json);String tag=rel.optString("tag_name").replaceFirst("^v","");
    String notes=rel.optString("body");if(notes.length()>700)notes=notes.substring(0,700)+"…";
-   String apk="",apkName="",page=rel.optString("html_url","https://github.com/podtube-app/PodTube/releases/latest");
+   String apk="",apkName="",page=rel.optString("html_url","https://github.com/podtube-app/CastSwitch/releases/latest");
    long apkSize=0;
    JSONArray assets=rel.optJSONArray("assets");
    if(assets!=null)for(int i=0;i<assets.length();i++){JSONObject a=assets.optJSONObject(i);
     String nm=a.optString("name");
     if(nm.toLowerCase(Locale.UK).endsWith(".apk")
-       &&(apk.isEmpty()||nm.equals("PodTube-v"+tag+".apk"))){
+       &&(apk.isEmpty()||nm.equals("CastSwitch-v"+tag+".apk"))){
      apk=a.optString("browser_download_url");apkName=nm;apkSize=a.optLong("size");}}
    final String ftag=tag,fnotes=notes,fapk=apk,fname=apkName,fpage=page;
    final long fsize=apkSize;
    runOnUiThread(()->{
     if(cmpVersion(ftag,appVersion())>0){
-     new AlertDialog.Builder(this).setTitle("⬆ Pod Tube v"+ftag+" available")
-      .setMessage("You're on v"+appVersion()+". Tap Download & install and Pod Tube will download the update itself"
+     new AlertDialog.Builder(this).setTitle("⬆ CastSwitch v"+ftag+" available")
+      .setMessage("You're on v"+appVersion()+". Tap Download & install and CastSwitch will download the update itself"
        +(fsize>0?" ("+String.format(Locale.UK,"%.1f",fsize/1048576.0)+" MB)":"")
        +", then Android will ask you to confirm the install — Android security doesn't allow sideloaded apps to install silently. It installs over the top and keeps all your data; no need to go into GitHub.\n\n"+fnotes)
       .setPositiveButton("⬇ Download & install",(d,w)->{
         if(fapk.isEmpty())openUrl(fpage);else downloadUpdate(fapk,fname,ftag,fsize);})
       .setNeutralButton("Release notes",(d,w)->openUrl(fpage))
       .setNegativeButton("Later",null).show();
-    }else if(manual)toast("✓ Pod Tube v"+appVersion()+" is up to date");});
+    }else if(manual)toast("✓ CastSwitch v"+appVersion()+" is up to date");});
   }catch(Exception e){if(manual)toast("Couldn't check for updates — check connection");}});}
  volatile boolean updateCancelled=false;
  void downloadUpdate(String url,String name,String tag,long expectedSize){
   // Sanitised, space-free filename (a spaced APK name broke installs).
   String safe=name==null?"":name.replaceAll("[^A-Za-z0-9._-]","");
   if(!safe.toLowerCase(Locale.UK).endsWith(".apk")||safe.length()<5)
-   safe="PodTube-v"+tag+".apk";
+   safe="CastSwitch-v"+tag+".apk";
   final String fname=safe;
   updateCancelled=false;
   ProgressDialog prog=new ProgressDialog(this);
-  prog.setTitle("⬇ Downloading Pod Tube v"+tag);
+  prog.setTitle("⬇ Downloading CastSwitch v"+tag);
   prog.setMessage(fname);
   prog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
   prog.setMax(100);prog.setCancelable(true);
@@ -843,7 +828,7 @@ public class MainActivity extends Activity{
    File dir=new File(getCacheDir(),"updates");dir.mkdirs();
    File out=new File(dir,fname);File tmp=new File(dir,fname+".part");
    HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
-   c.setRequestProperty("User-Agent","Pod Tube/"+appVersion()+" Android");
+   c.setRequestProperty("User-Agent","CastSwitch/"+appVersion()+" Android");
    c.setConnectTimeout(20000);c.setReadTimeout(30000);
    c.setInstanceFollowRedirects(true);
    long total=expectedSize>0?expectedSize:c.getContentLengthLong();
@@ -860,7 +845,7 @@ public class MainActivity extends Activity{
       runOnUiThread(()->prog.setProgress(fp));}}}
    fos.close();in.close();
    // Verify before offering install: size, APK (zip) magic, package and
-   // that it really is a newer Pod Tube — never hand Android a dud file.
+   // that it really is a newer CastSwitch — never hand Android a dud file.
    String problem=null;
    if(expectedSize>0&&tmp.length()!=expectedSize)problem="download size didn't match GitHub";
    if(problem==null){FileInputStream fis=new FileInputStream(tmp);
@@ -879,7 +864,7 @@ public class MainActivity extends Activity{
     runOnUiThread(()->{try{prog.dismiss();}catch(Exception e){}
      new AlertDialog.Builder(this).setTitle("Update problem")
       .setMessage("The update didn't verify: "+fp2+". Nothing was installed. Try again, or use the release page.")
-      .setPositiveButton("Release page",(d,w)->openUrl("https://github.com/podtube-app/PodTube/releases/latest"))
+      .setPositiveButton("Release page",(d,w)->openUrl("https://github.com/podtube-app/CastSwitch/releases/latest"))
       .setNegativeButton("Close",null).show();});
     return;}
    if(out.exists())out.delete();
@@ -895,12 +880,12 @@ public class MainActivity extends Activity{
   if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls()){
    prefs().edit().putString("pendingUpdateApk",apk.getPath())
     .putString("pendingUpdateTag",tag).apply();
-   new AlertDialog.Builder(this).setTitle("Allow Pod Tube to install updates")
-    .setMessage("Android needs your permission for Pod Tube to install its own updates. Tap Open settings, allow \"Install unknown apps\" for Pod Tube, then come back — the downloaded v"+tag+" update will be ready to install, keeping all your data.")
+   new AlertDialog.Builder(this).setTitle("Allow CastSwitch to install updates")
+    .setMessage("Android needs your permission for CastSwitch to install its own updates. Tap Open settings, allow \"Install unknown apps\" for CastSwitch, then come back — the downloaded v"+tag+" update will be ready to install, keeping all your data.")
     .setPositiveButton("Open settings",(d,w)->{try{
       Intent i=new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
       i.setData(Uri.parse("package:"+getPackageName()));startActivity(i);}
-     catch(Exception e){toast("Settings → Apps → Pod Tube → Install unknown apps");}})
+     catch(Exception e){toast("Settings → Apps → CastSwitch → Install unknown apps");}})
     .setNegativeButton("Later",null).show();
    return;}
   launchInstaller(apk,tag);}
@@ -913,12 +898,11 @@ public class MainActivity extends Activity{
    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
    prefs().edit().remove("pendingUpdateApk").remove("pendingUpdateTag").apply();
    startActivity(i);
-   toast("Confirm install to update to Pod Tube v"+tag+" — your data is kept");
+   toast("Confirm install to update to CastSwitch v"+tag+" — your data is kept");
   }catch(Exception e){
    toast("Couldn't open the installer — the APK is in the app cache; try the release page");
-   openUrl("https://github.com/podtube-app/PodTube/releases/latest");}}
+   openUrl("https://github.com/podtube-app/CastSwitch/releases/latest");}}
  void resumePendingUpdate(){
-  if(!BuildConfig.SELF_UPDATE)return;
   try{String path=prefs().getString("pendingUpdateApk","");
    if(path.isEmpty())return;
    File apk=new File(path);
@@ -926,7 +910,7 @@ public class MainActivity extends Activity{
    if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls())return;
    String tag=prefs().getString("pendingUpdateTag","");
    new AlertDialog.Builder(this).setTitle("⬆ Update ready")
-    .setMessage("Pod Tube v"+tag+" is downloaded. Install it now? Android will ask you to confirm; your data is kept.")
+    .setMessage("CastSwitch v"+tag+" is downloaded. Install it now? Android will ask you to confirm; your data is kept.")
     .setPositiveButton("Install",(d,w)->launchInstaller(apk,tag))
     .setNegativeButton("Later",(d,w)->prefs().edit()
       .remove("pendingUpdateApk").remove("pendingUpdateTag").apply())
@@ -1192,16 +1176,16 @@ public class MainActivity extends Activity{
  // Obvious but out of the way: a clear support card at the foot of Home/Add,
  // instead of a header button + top-of-feed bar on every screen.
  void supportCard(){LinearLayout c=card(true);
-  boolean supporter=prefs().getBoolean("supporter",false);c.addView(tv(supporter?"☕ Pod Tube Supporter — thank you":"☕ Support Pod Tube",17,TXT,true));
+  boolean supporter=prefs().getBoolean("supporter",false);c.addView(tv(supporter?"☕ CastSwitch Supporter — thank you":"☕ Support CastSwitch",17,TXT,true));
   c.addView(tv("Free via GitHub and independent. Donations are very much appreciated — supporters unlock Supporter Gold/Coffee themes and a supporter badge here, can request their own named theme (colours/style, within reason) for a future update, and get early-build/roadmap posts on Buy Me a Coffee. Core matching and handoff stay free for everyone.",13,MUT,false));
   Button d=btn("☕ Donate — buymeacoffee.com/podtube",ACCENT);
   d.setOnClickListener(v->openUrl("https://buymeacoffee.com/podtube"));
   c.addView(d,lp(-1,-2,dp(6)));
   c.addView(tv("Found a problem or have an idea? Feedback forms are public on GitHub — please do not include personal details.",13,MUT,false));
-  Button f1=btn("🐛 Report a problem",CARD2);f1.setOnClickListener(v->openUrl("https://github.com/podtube-app/PodTube/issues/new?template=bug_report.yml"));c.addView(f1,lp(-1,-2,dp(6)));
-  Button f2=btn("▶ Matching problem",CARD2);f2.setOnClickListener(v->openUrl("https://github.com/podtube-app/PodTube/issues/new?template=matching_problem.yml"));c.addView(f2,lp(-1,-2,dp(6)));
-  Button f3=btn("💡 Suggest an idea",CARD2);f3.setOnClickListener(v->openUrl("https://github.com/podtube-app/PodTube/issues/new?template=suggestion.yml"));c.addView(f3,lp(-1,-2,dp(6)));
-  Button req=btn("🎨 Request your supporter theme",CARD2);req.setOnClickListener(v->openUrl("https://github.com/podtube-app/PodTube/issues/new?template=supporter_theme.yml"));c.addView(req,lp(-1,-2,dp(6)));
+  Button f1=btn("🐛 Report a problem",CARD2);f1.setOnClickListener(v->openUrl("https://github.com/podtube-app/CastSwitch/issues/new?template=bug_report.yml"));c.addView(f1,lp(-1,-2,dp(6)));
+  Button f2=btn("▶ Matching problem",CARD2);f2.setOnClickListener(v->openUrl("https://github.com/podtube-app/CastSwitch/issues/new?template=matching_problem.yml"));c.addView(f2,lp(-1,-2,dp(6)));
+  Button f3=btn("💡 Suggest an idea",CARD2);f3.setOnClickListener(v->openUrl("https://github.com/podtube-app/CastSwitch/issues/new?template=suggestion.yml"));c.addView(f3,lp(-1,-2,dp(6)));
+  Button req=btn("🎨 Request your supporter theme",CARD2);req.setOnClickListener(v->openUrl("https://github.com/podtube-app/CastSwitch/issues/new?template=supporter_theme.yml"));c.addView(req,lp(-1,-2,dp(6)));
   Button sup=btn(supporter?"☕ Supporter themes unlocked":"☕ I donated — unlock supporter themes",supporter?ACCENT:CARD2);
   sup.setOnClickListener(v->{boolean now=!prefs().getBoolean("supporter",false);prefs().edit().putBoolean("supporter",now).apply();toast(now?"Thank you — supporter themes unlocked in Themes":"Supporter badge off");buildUI();syncPlayer();});
   c.addView(sup,lp(-1,-2,dp(6)));}
@@ -1315,12 +1299,12 @@ public class MainActivity extends Activity{
   LinearLayout c2=card();c2.addView(tv("Add by RSS feed",16,TXT,true));
   EditText url=new EditText(this);url.setHint("https://…/feed.xml");url.setTextColor(TXT);url.setHintTextColor(MUT);url.setBackground(round(CARD2,12));url.setPadding(dp(12),dp(10),dp(12),dp(10));c2.addView(url,lp(-1,-2,dp(4)));
   Button add=btn("Subscribe to feed",ACCENT);add.setOnClickListener(v->subscribe(url.getText().toString().trim()));c2.addView(add,lp(-1,-2,dp(4)));
-  LinearLayout c3=card();c3.addView(tv("Coming from YouTube?",16,TXT,true));c3.addView(tv("Share any YouTube / YouTube Music video to Pod Tube (or open its link with Pod Tube) and we'll note the timestamp so you can resume the audio version at the same point.",13,MUT,false));
+  LinearLayout c3=card();c3.addView(tv("Coming from YouTube?",16,TXT,true));c3.addView(tv("Share any YouTube / YouTube Music video to CastSwitch (or open its link with CastSwitch) and we'll note the timestamp so you can resume the audio version at the same point.",13,MUT,false));
   LinearLayout c5=card();c5.addView(tv("Export OPML",16,TXT,true));c5.addView(tv("Save all your subscriptions as an OPML file — backup, or take them to another app.",13,MUT,false));
   Button exp=btn("📤 Export OPML file",CARD2);exp.setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.setType("text/x-opml");i.putExtra(Intent.EXTRA_TITLE,"podtube.opml");startActivityForResult(i,43);});c5.addView(exp,lp(-1,-2,dp(6)));
   LinearLayout c6=card();c6.addView(tv("🔔 New episode notifications",16,TXT,true));
   boolean notifyOn=prefs().getBoolean("notifyNew",true);
-  c6.addView(tv(notifyOn?"On — Pod Tube checks your feeds about every 6 hours and notifies you when a new episode lands.":"Off — turn on to be notified when new episodes land.",13,MUT,false));
+  c6.addView(tv(notifyOn?"On — CastSwitch checks your feeds about every 6 hours and notifies you when a new episode lands.":"Off — turn on to be notified when new episodes land.",13,MUT,false));
   Button nb=btn(notifyOn?"Turn notifications off":"Turn notifications on",notifyOn?CARD2:ACCENT);
   nb.setOnClickListener(v->{prefs().edit().putBoolean("notifyNew",!notifyOn).apply();
    if(!notifyOn&&Build.VERSION.SDK_INT>=33)requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7);
@@ -1393,7 +1377,7 @@ public class MainActivity extends Activity{
   new TimePickerDialog(this,(v,hh,mm)->pick.accept(hh,mm),h,m,true).show();}
  int indexOf(String[] a,String v){for(int i=0;i<a.length;i++)if(a[i].equals(v))return i;return 0;}
  void showSettings(){screen="settings";screenSub=null;clear();
-  heading("⚙ Settings","Make Pod Tube yours.");
+  heading("⚙ Settings","Make CastSwitch yours.");
   // Appearance & start
   LinearLayout c=card(true);c.addView(tv("Appearance & start",17,TXT,true));
   Button themesOpen=btn("🎨 Themes — "+AESTHETIC_NAMES.length+" looks, tap to choose",ACCENT);
@@ -1438,12 +1422,15 @@ public class MainActivity extends Activity{
      requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7);
     NewEpisodeReceiver.schedule(this);});
   toggleRow(c2,"▶ Auto-detect video versions","Search YouTube for matching video episodes","autoVideo",true,null);
+  toggleRow(c2,"↩ Back to CastSwitch notification","When you continue on YouTube, leave a one-tap notification to resume audio near where the video reached. On by default; turn off if you prefer Share → CastSwitch for an exact timestamp.","returnNotification",true,
+   ()->{if(prefs().getBoolean("returnNotification",true)&&Build.VERSION.SDK_INT>=33)
+     requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7);});
   c2.addView(tv("Advanced",15,ACCENT,true));
   toggleRow(c2,"🧪 Advanced advert detection (experimental)",
    "Detect advert breaks from RSS chapters, episode notes and dynamic-advert feeds, then allow for them when jumping to the video timestamp. On by default — turn off if sync ever feels worse; the simpler learned-offset adjustment is used instead.",
    "advAdDetect",true,null);
   c2.addView(tv("▶ How video matching works: episodes are matched on title, channel, upload date and length, and for close calls the video transcript is checked for distinctive episode phrases — so it still works when the YouTube title is different. One caveat: RSS audio often has adverts dynamically inserted, making it longer than the video, so lengths won't match exactly and your timestamp may drift slightly after an ad break. Matching is very good, but can't be perfect for that reason.",12,MUT,false));
-  toggleRow(c,"🎬 Splash screen","Pod Tube logo screen when the app opens","splashEnabled",true,null);
+  toggleRow(c,"🎬 Splash screen","CastSwitch logo screen when the app opens","splashEnabled",true,null);
   toggleRow(c,"🎨 Theme button on home","Show the 🎨 button in the header (Themes stays in Settings)","showThemeButton",true,
    ()->{buildUI();showSettings();syncPlayer();});
   String[] refKeys={"manual","open","1h","3h","6h","12h","24h"};
@@ -1564,16 +1551,16 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("Pod Tube v2.19.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.20.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
   c6.addView(stats,lp(-1,-2,dp(4)));
   Button upd=btn("⬆ Check for update (GitHub)",ACCENT);upd.setOnClickListener(v->checkForUpdate(true));
   c6.addView(upd,lp(-1,-2,dp(4)));
-  c6.addView(tv("Updates are checked automatically about once a day. When one is available Pod Tube downloads it in-app and Android asks you to confirm the install — Android security doesn't allow silent installs for sideloaded apps. Your data is kept; no need to go into GitHub.",12,MUT,false));
+  c6.addView(tv("Updates are checked automatically about once a day. When one is available CastSwitch downloads it in-app and Android asks you to confirm the install — Android security doesn't allow silent installs for sideloaded apps. Your data is kept; no need to go into GitHub.",12,MUT,false));
   boolean battOpt=batteryOptimised();
-  c6.addView(tv(battOpt?"🔋 Battery optimisation is ON for Pod Tube. Playback uses a foreground service and should keep playing, but some phones still kill background apps. If playback or new-episode checks stop, allow unrestricted battery use.":"🔋 Battery: Pod Tube is allowed unrestricted background use, so playback and episode checks should not be killed.",12,MUT,false));
+  c6.addView(tv(battOpt?"🔋 Battery optimisation is ON for CastSwitch. Playback uses a foreground service and should keep playing, but some phones still kill background apps. If playback or new-episode checks stop, allow unrestricted battery use.":"🔋 Battery: CastSwitch is allowed unrestricted background use, so playback and episode checks should not be killed.",12,MUT,false));
   if(battOpt){Button batt=btn("🔋 Allow unrestricted battery use",CARD2);
    batt.setOnClickListener(v->requestBatteryExemption());c6.addView(batt,lp(-1,-2,dp(4)));}
   supportCard();
@@ -1640,14 +1627,14 @@ public class MainActivity extends Activity{
   "autoDlHour","autoDlMinute","cleanupPrompt","cleanupFreq","cleanupDay","cleanupHour","cleanupMinute",
   "splashEnabled","showThemeButton","feedRefreshFreq","mobileDownloads","advAdDetect"};
  String opmlString(){
-  StringBuilder sb=new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<opml version=\"2.0\"><head><title>Pod Tube</title></head><body>\n");
+  StringBuilder sb=new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<opml version=\"2.0\"><head><title>CastSwitch</title></head><body>\n");
   for(int i=0;i<subs.length();i++){JSONObject s=subs.optJSONObject(i);
    sb.append("<outline type=\"rss\" text=\"").append(TextUtils.htmlEncode(s.optString("title")))
     .append("\" xmlUrl=\"").append(TextUtils.htmlEncode(s.optString("feed"))).append("\"/>\n");}
   return sb.append("</body></opml>").toString();}
  String backupJson()throws Exception{
   JSONObject root=new JSONObject();
-  root.put("app","Pod Tube");root.put("backupVersion",1);
+  root.put("app","CastSwitch");root.put("backupVersion",1);
   root.put("exportedAt",System.currentTimeMillis());
   JSONObject settings=new JSONObject();
   Map<String,?> all=prefs().getAll();
@@ -1722,14 +1709,14 @@ public class MainActivity extends Activity{
  String md5(String s){String hit=md5Cache.get(s);if(hit!=null)return hit;String r=md5Raw(s);
   if(md5Cache.size()>4000)md5Cache.clear();md5Cache.put(s,r);return r;}
  String md5Raw(String s){try{MessageDigest m=MessageDigest.getInstance("MD5");byte[] d=m.digest(s.getBytes("UTF-8"));StringBuilder sb=new StringBuilder();for(byte b:d)sb.append(String.format("%02x",b));return sb.toString();}catch(Exception e){return String.valueOf(s.hashCode());}}
- String httpGet(String u)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(u).openConnection();c.setRequestProperty("User-Agent","Pod Tube/1.0 Android");c.setConnectTimeout(15000);c.setReadTimeout(20000);
+ String httpGet(String u)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(u).openConnection();c.setRequestProperty("User-Agent","CastSwitch/1.0 Android");c.setConnectTimeout(15000);c.setReadTimeout(20000);
   BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"));StringBuilder sb=new StringBuilder();String l;while((l=r.readLine())!=null)sb.append(l);return sb.toString();}
  void subscribe(String feed){if(feed==null||feed.isEmpty()){toast("Paste a feed URL first");return;}toast("Subscribing…");
   ex.execute(()->{try{JSONObject s=fetchFeed(feed);for(int i=0;i<subs.length();i++)if(subs.optJSONObject(i).optString("feed").equals(feed)){toast("Already subscribed");return;}
    try{s.put("added",System.currentTimeMillis());}catch(Exception e){}subs.put(s);saveNow();toast("Subscribed: "+s.optString("title"));runOnUiThread(()->{showLibrary();ensureAutoDownloads(false);});}catch(Exception e){toast("Couldn't load feed: "+e.getMessage());}});}
  JSONObject fetchFeed(String feed)throws Exception{return fetchFeed(feed,1000);}
  JSONObject fetchFeed(String feed,int descLimit)throws Exception{
-  HttpURLConnection c=(HttpURLConnection)new URL(feed).openConnection();c.setRequestProperty("User-Agent","Pod Tube/1.0 Android");c.setConnectTimeout(15000);c.setReadTimeout(20000);
+  HttpURLConnection c=(HttpURLConnection)new URL(feed).openConnection();c.setRequestProperty("User-Agent","CastSwitch/1.0 Android");c.setConnectTimeout(15000);c.setReadTimeout(20000);
   XmlPullParser x=Xml.newPullParser();x.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES,false);x.setInput(c.getInputStream(),"UTF-8");
   JSONObject s=new JSONObject();s.put("feed",feed);JSONArray eps=new JSONArray();JSONObject ep=null;boolean inItem=false,inImage=false;String tag="";
   int ev=x.getEventType();while(ev!=XmlPullParser.END_DOCUMENT){
@@ -2303,9 +2290,69 @@ public class MainActivity extends Activity{
   new AlertDialog.Builder(this).setTitle("▶ Continue with video")
    .setMessage("Pick up at "+fmt(vsec)+" on:"
     +(sec>vsec+5?"\n("+advertNote(s,ep,sec).replaceFirst("^, ","")+")":""))
-   .setPositiveButton("YouTube",(d,w)->{if(sameEp)pauseIfPlaying();openUrl("https://www.youtube.com/watch?v="+vid+"&t="+vsec+"s");})
-   .setNeutralButton("YouTube Music",(d,w)->{if(sameEp)pauseIfPlaying();openUrl("https://music.youtube.com/watch?v="+vid+"&t="+vsec+"s");})
+   .setPositiveButton("YouTube",(d,w)->{if(sameEp)pauseIfPlaying();showReturnNotification(s,ep,vid,vsec);openUrl("https://www.youtube.com/watch?v="+vid+"&t="+vsec+"s");})
+   .setNeutralButton("YouTube Music",(d,w)->{if(sameEp)pauseIfPlaying();showReturnNotification(s,ep,vid,vsec);openUrl("https://music.youtube.com/watch?v="+vid+"&t="+vsec+"s");})
    .setNegativeButton("Cancel",null).show();}
+
+ // One-tap return from YouTube. YouTube does not expose its live position
+ // to other apps, so estimate video position from handoff time + elapsed
+ // wall-clock, then convert through advert model. Share remains exact.
+ static final int RETURN_NOTIF_ID=90210;
+ void showReturnNotification(JSONObject s,JSONObject ep,String vid,int videoSec){
+  if(!prefs().getBoolean("returnNotification",true))return;
+  try{
+   if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)
+    requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7);
+   NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
+   if(Build.VERSION.SDK_INT>=26){
+    NotificationChannel ch=new NotificationChannel("return_to_podtube","Back to CastSwitch",NotificationManager.IMPORTANCE_LOW);
+    ch.setDescription("One-tap return from YouTube to resume podcast audio");
+    nm.createNotificationChannel(ch);}
+   long start=System.currentTimeMillis();
+   java.util.function.IntFunction<PendingIntent> make=adjust->{
+    Intent i=new Intent(this,MainActivity.class);
+    i.setAction("com.casttube.app.RETURN_FROM_YOUTUBE");
+    i.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+    i.putExtra("returnFeed",s.optString("feed"));i.putExtra("returnEpKey",epKey(ep));
+    i.putExtra("returnVideoId",vid);i.putExtra("returnVideoSec",videoSec);
+    i.putExtra("returnStartMs",start);i.putExtra("returnAdjustSec",adjust);
+    return PendingIntent.getActivity(this,RETURN_NOTIF_ID+adjust,i,
+     PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);};
+   Intent dismiss=new Intent(this,ReturnReceiver.class);
+   dismiss.setAction("com.casttube.app.DISMISS_RETURN");
+   PendingIntent dismissPi=PendingIntent.getBroadcast(this,RETURN_NOTIF_ID+999,dismiss,
+    PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+   Notification.Builder b=Build.VERSION.SDK_INT>=26
+    ?new Notification.Builder(this,"return_to_podtube"):new Notification.Builder(this);
+   b.setSmallIcon(R.drawable.logo)
+    .setContentTitle("↩ Back to CastSwitch")
+    .setContentText(ep.optString("t"))
+    .setSubText(s.optString("title"))
+    .setStyle(new Notification.BigTextStyle().bigText(
+      "Tap to resume audio near where the video reached. Estimate assumes continuous playback; use −30s/+30s if needed."))
+    .setContentIntent(make.apply(0)).setAutoCancel(true).setOngoing(true)
+    .setOnlyAlertOnce(true).setShowWhen(true).setWhen(start)
+    .addAction(R.drawable.logo,"−30s",make.apply(-30))
+    .addAction(R.drawable.logo,"Resume audio",make.apply(0))
+    .addAction(R.drawable.logo,"+30s",make.apply(30))
+    .setDeleteIntent(dismissPi);
+   nm.notify(RETURN_NOTIF_ID,b.build());
+  }catch(Exception e){}}
+ boolean handleReturnIntent(Intent i){
+  if(i==null||!"com.casttube.app.RETURN_FROM_YOUTUBE".equals(i.getAction()))return false;
+  String feed=i.getStringExtra("returnFeed"),key=i.getStringExtra("returnEpKey"),vid=i.getStringExtra("returnVideoId");
+  int base=i.getIntExtra("returnVideoSec",0),adjust=i.getIntExtra("returnAdjustSec",0);
+  long start=i.getLongExtra("returnStartMs",System.currentTimeMillis());
+  int elapsed=(int)Math.max(0,(System.currentTimeMillis()-start)/1000);
+  int videoSec=Math.max(0,base+elapsed+adjust);
+  try{((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).cancel(RETURN_NOTIF_ID);}catch(Exception e){}
+  for(JSONObject[] pair:allEpisodes()){
+   if(feed!=null&&feed.equals(pair[0].optString("feed"))&&key!=null&&key.equals(epKey(pair[1]))){
+    pendingVideoId=vid;pendingResumeSec=audioSecFor(pair[0],pair[1],videoSec);
+    toast("🎧 Resuming audio near "+fmt(pendingResumeSec));
+    h.postDelayed(()->playEpisode(pair[0],pair[1]),250);return true;}}
+  toast("Couldn't find that episode — it may have been removed");
+  return true;}
  void openUrl(String u){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));}catch(Exception e){toast("No app to open link");}}
  int parseSharedSec(String txt){
   Matcher m=Pattern.compile("[?&#](?:t|start|time_continue)=([^&#\\s]+)").matcher(txt);
@@ -2318,7 +2365,7 @@ public class MainActivity extends Activity{
     if(hm.group(3)!=null)sec+=Integer.parseInt(hm.group(3));
     return sec;}}catch(Exception e){}
   return 0;}
- void handleIntent(Intent i){if(i==null)return;
+ void handleIntent(Intent i){if(i==null)return;if(handleReturnIntent(i))return;
   StringBuilder sb=new StringBuilder();
   if(i.getData()!=null)sb.append(i.getData()).append(' ');
   String[] extras={Intent.EXTRA_TEXT,Intent.EXTRA_SUBJECT,

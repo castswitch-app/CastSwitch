@@ -1,17 +1,3 @@
-/*
- * Pod Tube — listen to the podcast, watch the video, never lose your place.
- * Copyright (C) 2026 Pod Tube contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 package com.casttube.app;
 import android.app.*;import android.content.*;import android.graphics.*;import android.media.*;import android.media.session.*;import android.net.Uri;import android.os.*;
 import androidx.media3.common.*;import androidx.media3.datasource.*;import androidx.media3.exoplayer.*;
@@ -68,7 +54,7 @@ public class PlaybackService extends Service{
   try{NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
    if(Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(
     new NotificationChannel(CHANNEL,"Playback",NotificationManager.IMPORTANCE_LOW));}catch(Exception e){}
-  try{session=new MediaSession(this,"Pod Tube");
+  try{session=new MediaSession(this,"CastSwitch");
    session.setCallback(new MediaSession.Callback(){
     public void onPlay(){play();}
     public void onPause(){pause();}
@@ -82,7 +68,7 @@ public class PlaybackService extends Service{
    session.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS|MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
    session.setActive(true);}catch(Exception e){}
   try{DefaultHttpDataSource.Factory http=new DefaultHttpDataSource.Factory()
-    .setUserAgent("PodTube/2.2 Android")
+    .setUserAgent("CastSwitch/2.2 Android")
     .setAllowCrossProtocolRedirects(true)
     .setConnectTimeoutMs(15000).setReadTimeoutMs(30000);
    DefaultDataSource.Factory ds=new DefaultDataSource.Factory(this,http);
@@ -177,7 +163,7 @@ public class PlaybackService extends Service{
    String cur=src;
    for(int hop=0;hop<15;hop++){c=(HttpURLConnection)new URL(cur).openConnection();
     c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(30000);
-    c.setRequestProperty("User-Agent","PodTube/2.2 Android");
+    c.setRequestProperty("User-Agent","CastSwitch/2.2 Android");
     c.setRequestProperty("Accept-Encoding","identity");
     int code=c.getResponseCode();
     if(code>=300&&code<400){String loc=c.getHeaderField("Location");
@@ -276,7 +262,7 @@ public class PlaybackService extends Service{
   long dur=0;try{if(exo!=null&&exo.getDuration()!=C.TIME_UNSET)dur=exo.getDuration();}
    catch(Exception e){}
   android.media.MediaMetadata.Builder b=new android.media.MediaMetadata.Builder()
-   .putString(android.media.MediaMetadata.METADATA_KEY_TITLE,curEp.optString("t","Pod Tube"))
+   .putString(android.media.MediaMetadata.METADATA_KEY_TITLE,curEp.optString("t","CastSwitch"))
    .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST,curSub==null?"":curSub.optString("title"))
    .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM,curSub==null?"":curSub.optString("title"))
    .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION,dur);
@@ -296,7 +282,7 @@ public class PlaybackService extends Service{
   boolean playing=isPlaying();
   Notification.Builder b=Build.VERSION.SDK_INT>=26
    ?new Notification.Builder(this,CHANNEL):new Notification.Builder(this);
-  b.setContentTitle(curEp==null?"Pod Tube":curEp.optString("t","Pod Tube"))
+  b.setContentTitle(curEp==null?"CastSwitch":curEp.optString("t","CastSwitch"))
    .setContentText((curSub==null?"":curSub.optString("title"))
     +(sleepLabel().isEmpty()?"":"  •  "+sleepLabel()))
    .setSmallIcon(android.R.drawable.ic_media_play)

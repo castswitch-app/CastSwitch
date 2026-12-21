@@ -1,17 +1,3 @@
-/*
- * Pod Tube — listen to the podcast, watch the video, never lose your place.
- * Copyright (C) 2026 Pod Tube contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 package com.casttube.app;
 import android.content.*;import android.media.*;import android.net.*;import android.os.*;import android.util.Xml;
 import org.json.*;import org.xmlpull.v1.*;
@@ -112,7 +98,7 @@ public class AutoDownloads{
    File part=new File(dest.getPath()+".part");
    try{
     HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
-    c.setRequestProperty("User-Agent","PodTube/2.15 Android");
+    c.setRequestProperty("User-Agent","CastSwitch/2.15 Android");
     c.setInstanceFollowRedirects(true);c.setConnectTimeout(20000);c.setReadTimeout(60000);
     int code=c.getResponseCode();
     if(code<200||code>=300)throw new IOException("HTTP "+code);
@@ -140,7 +126,7 @@ public class AutoDownloads{
    JSONObject all=downloads(ctx);all.remove(key);saveDownloads(ctx,all);}}
  static JSONArray fetchEpisodes(String feed)throws Exception{
   HttpURLConnection c=(HttpURLConnection)new URL(feed).openConnection();
-  c.setRequestProperty("User-Agent","PodTube/2.15 Android");
+  c.setRequestProperty("User-Agent","CastSwitch/2.15 Android");
   c.setConnectTimeout(15000);c.setReadTimeout(30000);
   XmlPullParser x=Xml.newPullParser();
   x.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES,false);

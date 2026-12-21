@@ -1,17 +1,3 @@
-/*
- * Pod Tube — listen to the podcast, watch the video, never lose your place.
- * Copyright (C) 2026 Pod Tube contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 package com.casttube.app;
 import android.app.*;import android.content.*;import android.os.*;import android.util.Xml;
 import org.json.*;import org.xmlpull.v1.*;
@@ -85,7 +71,7 @@ public class NewEpisodeReceiver extends BroadcastReceiver{
    PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
   Notification.Builder b=Build.VERSION.SDK_INT>=26
    ?new Notification.Builder(ctx,"downloads"):new Notification.Builder(ctx);
-  b.setSmallIcon(R.drawable.logo).setContentTitle("⬇ Pod Tube")
+  b.setSmallIcon(R.drawable.logo).setContentTitle("⬇ CastSwitch")
    .setContentText(n+" episode"+(n==1?"":"s")+" downloaded for offline listening")
    .setContentIntent(pi).setAutoCancel(true);
   nm.notify(201,b.build());}
@@ -113,7 +99,7 @@ public class NewEpisodeReceiver extends BroadcastReceiver{
   catch(Exception e){return String.valueOf(s.hashCode());}}
  static String[] newest(String feed)throws Exception{
   HttpURLConnection c=(HttpURLConnection)new URL(feed).openConnection();
-  c.setRequestProperty("User-Agent","PodTube/2.15 Android");
+  c.setRequestProperty("User-Agent","CastSwitch/2.15 Android");
   c.setConnectTimeout(15000);c.setReadTimeout(20000);
   XmlPullParser x=Xml.newPullParser();
   x.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES,false);
