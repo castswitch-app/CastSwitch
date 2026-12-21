@@ -1,3 +1,6 @@
+## v2.24.0
+- Video-picker fix: explicit Use this button on every suggestion (best guess highlighted), whole row clickable, dialog buttons readable in theme accent.
+
 ## v2.23.0
 - Optional Exact sync: with Android Notification Access, reads YouTube/YouTube Music playback position so skips/pauses are accounted for on return. Off by default, one-time explanatory pop-up, never reads notification contents, estimate remains fallback.
 
