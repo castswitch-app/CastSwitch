@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext is permitted only because podcast RSS feeds, episode audio and
+  artwork are user-supplied third-party URLs and some feeds still serve
+  HTTP-only endpoints/redirects. Pod Tube's own service endpoints
+  (GitHub, YouTube, iTunes search, Buy Me a Coffee) are HTTPS. Artwork
+  loading already tries the HTTPS upgrade first.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true"/>
+</network-security-config>
