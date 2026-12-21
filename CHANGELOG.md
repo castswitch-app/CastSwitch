@@ -1,3 +1,6 @@
+## v2.25.0
+- Picking a video from suggestions now opens YouTube directly at timestamp (no second dialog), with Back to CastSwitch notification.
+
 ## v2.24.0
 - Video-picker fix: explicit Use this button on every suggestion (best guess highlighted), whole row clickable, dialog buttons readable in theme accent.
 
