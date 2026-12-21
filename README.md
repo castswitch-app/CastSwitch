@@ -6,7 +6,7 @@
 
 **Listen to the podcast. Watch the video. Never lose your place.**
 
-A free, independent Android podcast app by Ric Stephens for people whose
+A free, independent Android podcast app for people whose
 podcasts live in two places at once: audio in a podcast app, and a full video
 version on YouTube / YouTube Music.
 
