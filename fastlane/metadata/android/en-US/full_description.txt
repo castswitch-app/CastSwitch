@@ -1,15 +1,15 @@
-Pod Tube is for podcasts that live in two places at once: audio in your podcast app and a full video version on YouTube or YouTube Music.
+CastSwitch is for podcasts that live in two places at once: audio in your podcast app and a full video version on YouTube or YouTube Music.
 
-Start listening on a walk, in the car or around the house. When you get to a screen, Pod Tube helps you switch to the video at the same timestamp — no hunting, no scrubbing, no guessing where you were.
+Start listening on a walk, in the car or around the house. When you get to a screen, CastSwitch helps you switch to the video at the same timestamp — no hunting, no scrubbing, no guessing where you were.
 
-Pod Tube automatically looks for video versions of your podcast episodes using the channel, upload date, title, description, length and, for close calls, the video transcript. It allows for RSS audio being longer than the video because of dynamically inserted adverts.
+CastSwitch automatically looks for video versions of your podcast episodes using the channel, upload date, title, description, length and, for close calls, the video transcript. It allows for RSS audio being longer than the video because of dynamically inserted adverts.
 
 Features:
 • Subscribe by RSS or search/discover podcasts
 • Import your library with OPML
 • Video-available badges for episodes with a YouTube version
 • One-tap audio-to-video timestamp handoff to YouTube / YouTube Music
-• Open or share a YouTube link back into Pod Tube to resume the audio
+• Open or share a YouTube link back into CastSwitch to resume the audio
 • Offline and automatic downloads
 • Continue Listening, Latest feed, Discover recommendations and Up next queue
 • Favourite podcasts and episodes, sleep timer, playback speed and stats
@@ -17,4 +17,4 @@ Features:
 • Themes, foldable/tablet/landscape layouts
 • Backup and restore subscriptions, settings, progress, favourites and queue
 
-Pod Tube is free and independent, with no ads and no account. Donations are very much appreciated. Pod Tube does not download YouTube videos; it opens the official YouTube or YouTube Music app/site at your timestamp. Matching is automated and advert insertion can occasionally make timestamps drift slightly; you can change an incorrect match and Pod Tube remembers your choice.
+CastSwitch is free and independent, with no ads and no account. Donations are very much appreciated. CastSwitch does not download YouTube videos; it opens the official YouTube or YouTube Music app/site at your timestamp. Matching is automated and advert insertion can occasionally make timestamps drift slightly; you can change an incorrect match and CastSwitch remembers your choice.
