@@ -10,7 +10,7 @@ Free via GitHub, with donations very much appreciated. An independent Android po
 podcasts live in two places at once: audio in a podcast app, and a full video
 version on YouTube / YouTube Music.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/☕_Support_Pod_Tube-Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/podtube)
+[![Buy Me a Coffee](https://img.shields.io/badge/☕_Support_Pod_Tube-Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/castswitch)
 
 </div>
 
@@ -128,7 +128,7 @@ will remain free and the core matching/timestamp handoff will stay free.
 ## Feedback, problems and ideas
 
 Found a bug, a matching problem, or have an idea? Please use the
-**[CastSwitch feedback forms](https://github.com/podtube-app/CastSwitch/issues/new/choose)**:
+**[CastSwitch feedback forms](https://github.com/castswitch-app/CastSwitch/issues/new/choose)**:
 
 - **Report a problem** — crashes, playback, downloads or anything odd.
 - **Matching problem** — wrong/no video found, poor suggestions or timestamp drift. Podcast/episode details and the correct YouTube link help hugely.
@@ -146,19 +146,41 @@ place — please consider supporting development:
 
 <div align="center">
 
-[![Buy Me a Coffee](https://img.shields.io/badge/☕_buymeacoffee.com%2Fpodtube-Donate-E50914?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/podtube)
+[![Buy Me a Coffee](https://img.shields.io/badge/☕_buymeacoffee.com%2Fpodtube-Donate-E50914?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/castswitch)
 
 </div>
-
-## Build from source
-
-```bash
-./build-apk.sh
-```
-
-Needs JDK 17 + Android SDK build-tools 34 in `tools/` (see the script), or
-open the project in Android Studio — Gradle files are included.
 
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+## Building from source
+
+Requirements: JDK 17 and the Android SDK (platform 34, build-tools 34).
+
+```bash
+git clone https://github.com/castswitch-app/CastSwitch.git
+cd CastSwitch
+./gradlew assembleFdroidRelease   # F-Droid/IzzyOnDroid flavour, no self-update
+./gradlew assembleGithubRelease   # GitHub flavour, in-app updater enabled
+```
+
+Unsigned release APKs are produced unless signing is configured via
+environment variables (`CASTSWITCH_KEYSTORE`, `CASTSWITCH_KEYSTORE_PASSWORD`,
+`CASTSWITCH_KEY_ALIAS`, `CASTSWITCH_KEY_PASSWORD`). No keystore or passwords
+are stored in this repository.
+
+The `fdroid` flavour omits `REQUEST_INSTALL_PACKAGES` and the in-app
+self-updater; updates are handled by the F-Droid/IzzyOnDroid client.
+The `github` flavour enables the in-app GitHub update check/download.
+
+Cleartext (HTTP) traffic is permitted only for user-supplied podcast
+RSS feeds, episode audio and artwork, some of which are still served
+HTTP-only by third parties. CastSwitch's own service endpoints
+(GitHub, YouTube, iTunes search, Buy Me a Coffee) are HTTPS.
+
+## Licence
+
+CastSwitch is free software licensed under **GPL-3.0-or-later** — see
+[`LICENSE`](LICENSE). Third-party library notices are in
+[`NOTICE.md`](NOTICE.md). Privacy policy: [`PRIVACY.md`](PRIVACY.md).
