@@ -1,8 +1,12 @@
-# Pod Tube changelog
+## v2.20.0
+- Renamed Pod Tube to CastSwitch to avoid confusion with existing PodTube apps/services. Same app, data and package; upgrades in place.
+- Back to CastSwitch notification: continuing on YouTube/YouTube Music leaves a one-tap notification to resume audio near where the video reached, with −30s/+30s actions. On by default, can be turned off in Settings → Playback & discovery. Estimate assumes continuous playback; Share → CastSwitch remains exact.
+
+# CastSwitch changelog
 
 ## v2.19.0 — Transcript-assisted matching, in-app updates, battery prompt
-- **Transcript-assisted matching (conservative):** for close calls only, Pod Tube checks the spoken transcript/captions of the top few plausible video candidates for distinctive episode phrases — guest names, title phrases, chapter labels and quoted/capitalised description phrases. A strong transcript match only ever *boosts* confidence and is shown in the picker (“✓ transcript matches episode”), episode matching details and Settings diagnostics. No captions, a blocked fetch or a weak transcript changes nothing: existing matches, suggestions and timestamps are untouched, and transcript fetches are paced, capped and cached. A transcript intro-time estimate is shown as a diagnostic only and is not applied to timestamps.
-- **In-app updates:** Check for update (and the daily automatic check) now downloads the new APK inside Pod Tube with a progress bar, verifies it (size, package, newer version, space-free filename), then opens Android's installer for your confirmation. Android security prevents silent installs for sideloaded apps, so one confirmation tap is still needed — but there's no need to go into GitHub. If Android needs the “install unknown apps” permission for Pod Tube, the app explains it, links to the setting, and offers the downloaded update again when you return. Installs over the top, keeping all data.
+- **Transcript-assisted matching (conservative):** for close calls only, CastSwitch checks the spoken transcript/captions of the top few plausible video candidates for distinctive episode phrases — guest names, title phrases, chapter labels and quoted/capitalised description phrases. A strong transcript match only ever *boosts* confidence and is shown in the picker (“✓ transcript matches episode”), episode matching details and Settings diagnostics. No captions, a blocked fetch or a weak transcript changes nothing: existing matches, suggestions and timestamps are untouched, and transcript fetches are paced, capped and cached. A transcript intro-time estimate is shown as a diagnostic only and is not applied to timestamps.
+- **In-app updates:** Check for update (and the daily automatic check) now downloads the new APK inside CastSwitch with a progress bar, verifies it (size, package, newer version, space-free filename), then opens Android's installer for your confirmation. Android security prevents silent installs for sideloaded apps, so one confirmation tap is still needed — but there's no need to go into GitHub. If Android needs the “install unknown apps” permission for CastSwitch, the app explains it, links to the setting, and offers the downloaded update again when you return. Installs over the top, keeping all data.
 - **Battery optimisation prompt:** new users (and existing users never asked) get a one-time prompt explaining that battery optimisation can kill playback, new-episode checks and update checks, with Allow unrestricted battery / Not now. The choice is remembered and never nagged about; Settings → About keeps the status and button.
 
 ## v2.18.0 — New donation link, feedback forms and supporter themes
@@ -10,7 +14,7 @@
 - Support card now has **Report a problem**, **Matching problem** and **Suggest an idea** buttons opening the GitHub feedback forms, with a public-issues privacy warning.
 - **Up next queue:** add episodes to a queue or Play next from ⋯ More; queue screen to play now, reorder with ↑/↓, remove or clear. The next queued episode plays automatically when the current one finishes.
 - **Favourite podcasts:** star a podcast from its page; favourite podcasts (plus favourite episodes and play counts) weigh Discover/Home suggestions.
-- **Updates:** automatic GitHub update check about once a day plus Settings → About → Check for update. Android requires user confirmation to install sideloaded updates, so Pod Tube prompts with the APK download and keeps your data.
+- **Updates:** automatic GitHub update check about once a day plus Settings → About → Check for update. Android requires user confirmation to install sideloaded updates, so CastSwitch prompts with the APK download and keeps your data.
 - **Battery optimisation:** Settings → About shows whether Android battery optimisation may kill playback/checks and offers the unrestricted-battery setting if needed; playback progress saving reduced to every 15 seconds while playing.
 - Supporters get something special without paywalling the app: Supporter Gold and Supporter Coffee themes plus a supporter badge, unlocked with the honour-system “I donated” button after donating, and a Request your supporter theme form to suggest their own named theme, colours and style within reason for a future update. Core matching, timestamp handoff, downloads, OPML and Android Auto stay free for everyone.
 
@@ -97,8 +101,8 @@
   result and in the channel feed; title/channel/date/length all
   pass the confident-match rules.
 
-## v2.15.0 — Now called Pod Tube; matching: reworded titles, wrong channel names, Shorts
-- **Renamed: Cast Tube Pods is now Pod Tube** — in the app, on GitHub
+## v2.15.0 — Now called CastSwitch; matching: reworded titles, wrong channel names, Shorts
+- **Renamed: Cast Tube Pods is now CastSwitch** — in the app, on GitHub
   and on Buy Me a Coffee. Same app: updates install over the top and
   subscriptions, downloads and positions are kept. The logo now
   shows on the GitHub page too.

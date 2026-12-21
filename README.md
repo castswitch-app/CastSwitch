@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="logo.png" alt="Pod Tube logo" width="160">
+<img src="logo.png" alt="CastSwitch logo" width="160">
 
-# Pod Tube
+# CastSwitch
 
 **Listen to the podcast. Watch the video. Never lose your place.**
 
@@ -22,19 +22,19 @@ version on YouTube, but podcast apps don't tell you it exists. So you either
 miss the video, or you go hunting for it and scrub around trying to find where
 you got to in the audio.
 
-**Pod Tube fixes that, in both directions:**
+**CastSwitch fixes that, in both directions:**
 
 - 🎧 **Listen as normal** — subscribe by RSS, search/discover shows, or
   **import your OPML** to bring your whole library over from Pocket Casts,
   Apple Podcasts or AntennaPod in one go.
-- ▶️ **Video available? You'll know.** Pod Tube automatically detects
+- ▶️ **Video available? You'll know.** CastSwitch automatically detects
   when an episode has a video version on YouTube — even when the RSS feed
   never mentions it — and badges it in red: **▶ VIDEO AVAILABLE**.
 - 📺 **One tap to watch, at exactly your timestamp.** Tap *Watch video* and
   pick YouTube or YouTube Music; it opens at the precise second you reached
   in the audio (`&t=123s`). No scrubbing, no guessing.
 - 🎧 **And back again.** Share or open a YouTube / YouTube Music link with
-  Pod Tube and it offers to resume the **audio** at that same timestamp —
+  CastSwitch and it offers to resume the **audio** at that same timestamp —
   perfect for switching from the TV to a walk or the car.
 
 ## Features
@@ -110,7 +110,7 @@ you got to in the audio.
 
 ## Download
 
-Pod Tube is **free via GitHub**. Grab the latest **`PodTube-vX.Y.Z.apk`** (version in the filename) from this repo and install it (you may need
+CastSwitch is **free via GitHub**. Grab the latest **`CastSwitch-vX.Y.Z.apk`** (version in the filename) from this repo and install it (you may need
 to allow "install from unknown apps"). Updates install straight over the top —
 your subscriptions, downloads and positions are kept.
 
@@ -122,13 +122,13 @@ will remain free and the core matching/timestamp handoff will stay free.
 
 - **Up next queue** — add episodes, Play next, reorder/remove/clear; queued episodes play automatically.
 - **Favourite podcasts** — star podcasts to steer Discover/Home suggestions.
-- **Updates** — Pod Tube checks GitHub about once a day and has Settings → About → Check for update. When a newer version is available it downloads the APK **inside the app** (with progress), verifies it, and opens Android's installer for your confirmation — Android security prevents silent installs for sideloaded apps, so one tap is needed, but there's no need to go into GitHub. If Android needs the "install unknown apps" permission for Pod Tube, the app explains it and links to the setting. Installs over the top; your data is kept.
+- **Updates** — CastSwitch checks GitHub about once a day and has Settings → About → Check for update. When a newer version is available it downloads the APK **inside the app** (with progress), verifies it, and opens Android's installer for your confirmation — Android security prevents silent installs for sideloaded apps, so one tap is needed, but there's no need to go into GitHub. If Android needs the "install unknown apps" permission for CastSwitch, the app explains it and links to the setting. Installs over the top; your data is kept.
 - **Battery** — a one-time first-run prompt offers unrestricted battery use so playback, new-episode checks and update checks aren't killed by battery optimisation; change it any time in Settings → About.
 
 ## Feedback, problems and ideas
 
 Found a bug, a matching problem, or have an idea? Please use the
-**[Pod Tube feedback forms](https://github.com/podtube-app/PodTube/issues/new/choose)**:
+**[CastSwitch feedback forms](https://github.com/podtube-app/CastSwitch/issues/new/choose)**:
 
 - **Report a problem** — crashes, playback, downloads or anything odd.
 - **Matching problem** — wrong/no video found, poor suggestions or timestamp drift. Podcast/episode details and the correct YouTube link help hugely.
@@ -139,7 +139,7 @@ GitHub issues are public, so please do not include personal details.
 
 ## Support development ☕
 
-Pod Tube is free via GitHub and built independently. Donations are very
+CastSwitch is free via GitHub and built independently. Donations are very
 much appreciated. If it helps you move your
 podcasts over — or just saves you scrubbing through YouTube looking for your
 place — please consider supporting development:
@@ -150,37 +150,15 @@ place — please consider supporting development:
 
 </div>
 
+## Build from source
+
+```bash
+./build-apk.sh
+```
+
+Needs JDK 17 + Android SDK build-tools 34 in `tools/` (see the script), or
+open the project in Android Studio — Gradle files are included.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
-
-## Building from source
-
-Requirements: JDK 17 and the Android SDK (platform 34, build-tools 34).
-
-```bash
-git clone https://github.com/podtube-app/PodTube.git
-cd PodTube
-./gradlew assembleFdroidRelease   # F-Droid/IzzyOnDroid flavour, no self-update
-./gradlew assembleGithubRelease   # GitHub flavour, in-app updater enabled
-```
-
-Unsigned release APKs are produced unless signing is configured via
-environment variables (`PODTUBE_KEYSTORE`, `PODTUBE_KEYSTORE_PASSWORD`,
-`PODTUBE_KEY_ALIAS`, `PODTUBE_KEY_PASSWORD`). No keystore or passwords
-are stored in this repository.
-
-The `fdroid` flavour omits `REQUEST_INSTALL_PACKAGES` and the in-app
-self-updater; updates are handled by the F-Droid/IzzyOnDroid client.
-The `github` flavour enables the in-app GitHub update check/download.
-
-Cleartext (HTTP) traffic is permitted only for user-supplied podcast
-RSS feeds, episode audio and artwork, some of which are still served
-HTTP-only by third parties. Pod Tube's own service endpoints
-(GitHub, YouTube, iTunes search, Buy Me a Coffee) are HTTPS.
-
-## Licence
-
-Pod Tube is free software licensed under **GPL-3.0-or-later** — see
-[`LICENSE`](LICENSE). Third-party library notices are in
-[`NOTICE.md`](NOTICE.md). Privacy policy: [`PRIVACY.md`](PRIVACY.md).
