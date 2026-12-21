@@ -58,7 +58,13 @@ you got to in the audio.
   evidence, exact video length/upload time fetched for ambiguous
   candidates, and each podcast's learned advert offset. Caveat: because of
   those inserted adverts, matching can't be perfect and timestamps may
-  drift slightly after an ad break
+  drift slightly after an ad break. If a match ever needs picking by
+  hand, the **"Which is the video?"** picker shows thumbnails, lengths,
+  upload times and match reasons, best guess first — and your timestamp
+  is always carried across. **🧪 Advanced advert detection**
+  (experimental, on by default, Settings → Advanced) spots advert
+  breaks from RSS chapters, episode notes and dynamic-advert feeds and
+  allows for them at their real position when syncing audio ⇄ video
 - **Offline downloads** for audio, with a Downloads tab — validated,
   playable files, storage totals and a verify check in Settings
 - **🏠 Blended Home + tabs** — Home mixes Continue listening, the Latest

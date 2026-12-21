@@ -1,5 +1,36 @@
 # Cast Tube Pods changelog
 
+## v2.12.0 — Smarter picker, advert-aware sync, polished finish
+- **▶ "Which is the video?" picker improved:** up to eight candidates,
+  junk-filtered and re-ranked the way a person would judge them — right
+  channel first, then upload timing, then a length that fits (allowing
+  for RSS adverts), then title similarity. Clips, trailers, same-day
+  shorts and different-channel uploads are pushed down. Each option now
+  shows a thumbnail, channel, upload time, length, how much longer the
+  audio is, and the reasons ("✓ right channel • ✓ uploaded at release
+  time • ✓ length fits"), with the best guess marked. An extra
+  channel + release-month search helps when YouTube titles are reworded.
+- **Manual picks always carry your timestamp:** whichever video you
+  choose, it opens at your current place (adjusted for adverts), the
+  choice is remembered, and the channel/advert offset are learned so
+  the next episode matches by itself.
+- **🧪 Advanced advert detection (experimental, on by default):**
+  advert breaks are detected from RSS chapter markers labelled
+  advert/sponsor, timestamped advert lines in episode notes, and
+  known dynamic-advert-insertion feeds. Detected breaks are allowed
+  for at their real position when jumping between audio and video;
+  otherwise the podcast's learned advert load is spread where adverts
+  actually sit (pre-roll, mid-rolls, post-roll). Turn it off in
+  Settings → Advanced if sync ever feels worse — the simpler
+  learned-offset adjustment is used instead. Episode details show
+  what was detected.
+- **Player:** the large artwork is now the podcast thumbnail alone;
+  the app logo + podcast logo side-by-side pairing stays in the
+  mini-player at the bottom, as requested.
+- **Professional polish:** hairline-edged cards and controls, rounded
+  artwork throughout, refined header/tabs/buttons and spacing, and a
+  cleaner pause glyph — same themes, tidier finish.
+
 ## v2.11.0 — Matching actually checks everything, and keeps rechecking
 - **Root cause found:** automatic video checking only ever queued the
   first 10 subscriptions in list order, so the newest episodes of every
