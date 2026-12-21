@@ -1,5 +1,19 @@
 # Cast Tube Pods changelog
 
+## v2.6.1 — YouTube matching fixed (direct video, not search)
+- **Root cause:** the YouTube results parser was capturing empty video
+  titles (a missing quote in the title pattern), so every candidate scored
+  near zero and Alan Carr / The Rest Is Entertainment fell back to opening
+  YouTube search for you to find the video manually.
+- Titles, channel names and channel IDs now parse correctly (verified live:
+  Alan Carr and Rest Is Entertainment episodes resolve to the exact video).
+- Known channel IDs for Alan Carr's Life's A Beach and The Rest Is
+  Entertainment; an exact-channel match with a decent title match is now
+  accepted even when YouTube shortens the RSS episode title.
+- Episode titles are no longer truncated at hyphens (only genuine show-name
+  suffixes are stripped), extra exact-title/guest queries are tried, and
+  near-misses offer a pick-list of the top 3 videos instead of search.
+
 ## v2.6.0 — crash fix for big feeds (Rest Is Entertainment, Alan Carr)
 - **Root cause:** tapping Play put the entire podcast object — every episode,
   345 on The Rest Is Entertainment, 323 on Alan Carr's Life's a Beach — into
