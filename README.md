@@ -44,15 +44,17 @@ you got to in the audio.
   status, time remaining, favourite/share, older/newer episode)
 - **⏰ Sleep timer** — presets, custom minutes, pause at a set time, or end
   of episode; optional default that starts on play (Settings)
-- **🎨 Themes** — tap 🎨 in the header: red & black by default, 6 colour
-  themes and 18 app looks including Pocket Smash, Aerial Pod and Spootiffy
-  of colour themes
+- **🎨 Themes** — tap 🎨 in the header: Spootiffy by default, 6 colour
+  themes and 19 app looks including Pocket Smash, Aerial Pod, Spootiffy,
+  Beeb Sounds and Beeb Beeb Sea; splash screen and hideable theme button
 - **Automatic video detection** — matched on episode title, channel,
   **upload date and length**, so the video is found even when the YouTube
   title is completely different. Length matching allows for adverts
   dynamically inserted into RSS audio (which makes it longer than the
   video). Known-channel hints, per-podcast channel learning and caching
-  included; clips/trailers/Shorts are filtered out. Caveat: because of
+  included; clips/trailers/Shorts are filtered out. Wrong match? Change
+  it once and the choice, channel and typical advert-length offset are
+  remembered for next time. Caveat: because of
   those inserted adverts, matching can't be perfect and timestamps may
   drift slightly after an ad break
 - **Offline downloads** for audio, with a Downloads tab — validated,
@@ -73,13 +75,18 @@ you got to in the audio.
 - **Sort** by 🆕 Latest, ➕ Recently added, 🔥 Most listened or 🔤 A–Z;
   **search** titles; ⏯ Continue listening; ★ favourites; ✓ mark played;
   📊 stats; share episodes; OPML **export** as well as import
-- **🔔 New episode notifications** — feeds checked about every 6 hours
+- **🔔 New episode notifications** — feed refresh manual / on open / every 1–24 hours (Settings)
 - **✨ Recommended for you** in Discover, based on your subscriptions
-- **🎲 Surprise me** — a random episode from your library, audio or video
+- **🎲 Surprise me** — latest unplayed episode on Home; a popular
+  taste-matched recommendation in Discover
+- **🚗 Android Auto** — browse podcasts/episodes and play from the car
+- **📶 Mobile-data control** — never allow or allow offline downloads
+  over mobile data; manual downloads ask first
+- **⬆ Share** podcasts/episodes with an app download link included
 - **Responsive** — compact layout for small phones, two-column grids on
   foldables unfolded and tablets, centred max-width content on big
   screens, side-by-side player in landscape; reflows live on fold/unfold
-- Android 8.0+ (API 26), tiny APK (~300 KB), no accounts, no tracking
+- Android 8.0+ (API 26), small APK (~2.9 MB with ExoPlayer), no accounts, no tracking
 
 ## Download
 

@@ -1,5 +1,41 @@
 # Cast Tube Pods changelog
 
+## v2.8.0 — Android Auto, bolder matching, Spootiffy default
+- **🚗 Android Auto** — browse subscribed podcasts and latest episodes
+  from the car and play/pause/seek; playback stays in the ExoPlayer
+  service with your saved position and offline downloads used where present.
+- **▶ Bolder, smarter video matching** — release date now carries real
+  weight (YouTube titles often differ completely from RSS titles, but
+  episodes publish at near-identical times), so same-channel/same-day
+  matches are accepted without manual picking. If a match is wrong,
+  **Wrong video? Change match** (episode menu and player) lets you pick
+  the right one — the choice is **remembered**, the channel is learned,
+  and the app learns each podcast's typical audio-minus-video length
+  (the dynamically inserted advert load) to adjust handoff timestamps
+  in both directions.
+- **🟢 Spootiffy is the new default theme** for fresh installs; existing
+  choices are kept. Beeb Sounds redrawn closer to the real thing and a
+  new **📺 Beeb Beeb Sea** iPlayer-style pink-on-black theme added
+  (19 looks). The 🎨 theme button can be hidden in Settings.
+- **🎬 Splash screen** on open (logo + tagline), can be turned off in
+  Settings.
+- **📶 Mobile-data download control** — Never allow / Allow offline
+  downloads over mobile data (Settings → Automatic downloads). Manual
+  downloads on mobile data ask first (once / always / cancel).
+- **↻ Feed refresh frequency** — manual, on open, or every 1/3/6/12/24
+  hours (Settings), driving both launch refresh and background checks.
+- **Thumbnails fixed** — artwork now follows redirects (including
+  http→https), sends a browser user-agent, upgrades protocol-relative
+  and http URLs, and falls back to podcast artwork when an episode has
+  none, so far fewer blank tiles.
+- **⬆ Share podcast/episode** now includes an app download link
+  (Library, podcast screen, episode menu and player).
+- **🎲 Surprise me** on Home picks the latest unplayed episode from a
+  random podcast; in Discover it recommends a popular podcast matched
+  to your taste, with one-tap subscribe.
+- **▶ Now Playing** shows the Cast Tube Pods logo and the podcast logo
+  side by side, in the player and the mini-player.
+
 ## v2.7.0 — Seamless video matching (date + length, not just title)
 - **Matching rebuilt around how podcasts actually publish.** Candidates are
   now scored on title, channel, **upload date** and **length** together, so
