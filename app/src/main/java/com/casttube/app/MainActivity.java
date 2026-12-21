@@ -775,7 +775,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.25.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.26.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1556,7 +1556,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.25.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.26.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
@@ -1723,20 +1723,28 @@ public class MainActivity extends Activity{
  JSONObject fetchFeed(String feed,int descLimit)throws Exception{
   HttpURLConnection c=(HttpURLConnection)new URL(feed).openConnection();c.setRequestProperty("User-Agent","CastSwitch/1.0 Android");c.setConnectTimeout(15000);c.setReadTimeout(20000);
   XmlPullParser x=Xml.newPullParser();x.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES,false);x.setInput(c.getInputStream(),"UTF-8");
-  JSONObject s=new JSONObject();s.put("feed",feed);JSONArray eps=new JSONArray();JSONObject ep=null;boolean inItem=false,inImage=false;String tag="";
+  JSONObject s=new JSONObject();s.put("feed",feed);JSONArray eps=new JSONArray();JSONObject ep=null;boolean inItem=false,inImage=false;String altType="";String tag="";
   int ev=x.getEventType();while(ev!=XmlPullParser.END_DOCUMENT){
    if(ev==XmlPullParser.START_TAG){tag=x.getName();
     if(tag.equals("item")||tag.equals("entry")){inItem=true;ep=new JSONObject();}
     else if(tag.equals("image")&&!inItem)inImage=true;
     else if(tag.equals("enclosure")&&inItem){String u=x.getAttributeValue(null,"url"),ty=x.getAttributeValue(null,"type");
-     if(u!=null){if(ty!=null&&ty.startsWith("video"))ep.put("video",u);
+     if(u!=null){if(ty!=null&&ty.startsWith("video"))ep.put("nativeVideo",u);
       else if(ep.optString("audio").isEmpty()||(ty!=null&&ty.startsWith("audio")))ep.put("audio",u);}}
+    else if(inItem&&(tag.equals("podcast:alternateEnclosure")||tag.endsWith(":alternateEnclosure"))){
+     altType=x.getAttributeValue(null,"type");if(altType==null)altType="";}
+    else if(inItem&&(tag.equals("podcast:source")||tag.endsWith(":source"))){
+     String u=x.getAttributeValue(null,"uri");if(u==null)u=x.getAttributeValue(null,"url");
+     if(u!=null){if(altType.startsWith("video")||u.matches(".*\\.(mp4|m4v|webm|mov)(\\?.*)?"))ep.put("nativeVideo",u);
+      else if(altType.startsWith("audio")&&ep.optString("audio").isEmpty())ep.put("audio",u);}}
     else if((tag.equals("media:content")||tag.equals("media:player"))&&inItem){String u=x.getAttributeValue(null,"url"),ty=x.getAttributeValue(null,"type");
      if(u!=null&&(u.contains("youtube")||u.contains("youtu.be")))ep.put("video",u);
+     else if(u!=null&&ty!=null&&ty.startsWith("video"))ep.put("nativeVideo",u);
      else if(u!=null&&ty!=null&&ty.startsWith("audio")&&ep.optString("audio").isEmpty())ep.put("audio",u);}
     else if(tag.equals("link")&&inItem&&"enclosure".equals(x.getAttributeValue(null,"rel"))){
      String u=x.getAttributeValue(null,"href"),ty=x.getAttributeValue(null,"type");
-     if(u!=null&&!(ty!=null&&ty.startsWith("video"))&&ep.optString("audio").isEmpty())ep.put("audio",u);}
+     if(u!=null&&ty!=null&&ty.startsWith("video"))ep.put("nativeVideo",u);
+     else if(u!=null&&ep.optString("audio").isEmpty())ep.put("audio",u);}
     else if(tag.equals("itunes:image")){String u=x.getAttributeValue(null,"href");if(u!=null){if(inItem)ep.put("art",u);else if(s.optString("art").isEmpty())s.put("art",u);}}
     else if(inItem&&(tag.equals("psc:chapter")||tag.equals("chapter")||tag.endsWith(":chapter"))){
      // Podcasting 2.0 / Podlove chapter markers: advert-labelled chapters
@@ -1952,6 +1960,10 @@ public class MainActivity extends Activity{
   pcol.addView(tools);
   // Core handoff must be visible without scrolling: prominent button
   // directly under playback controls/tools, before episode navigation.
+  if(!curEp.optString("nativeVideo").isEmpty()){
+   Button nativeB=btn("🎬 Watch native video (from RSS) →",ACCENT);
+   nativeB.setTextSize(15);nativeB.setOnClickListener(v->playNativeVideo(curSub,curEp));
+   pcol.addView(nativeB,lp(-1,dp(54),dp(6)));}
   if(!curEp.optString("video").isEmpty()){
    Button watchNow=btn("▶ Continue on YouTube / YouTube Music →",ACCENT);
    watchNow.setTextSize(15);watchNow.setOnClickListener(v->watchVideo(curSub,curEp));
@@ -2295,6 +2307,19 @@ public class MainActivity extends Activity{
     int sec=curEp!=null&&epKey(curEp).equals(epKey(ep))?currentSec():progress.optInt(epKey(ep),0);
     if(!cands.isEmpty())fallbackSearch(s,ep,sec,cands);
     else toast("No likely videos found — try Find video again later");});});}
+ void playNativeVideo(JSONObject s,JSONObject ep){
+  String url=ep.optString("nativeVideo");if(url.isEmpty())return;
+  int startSec=currentSec();pauseIfPlaying();
+  LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
+  VideoView vv=new VideoView(this);vv.setVideoURI(Uri.parse(url));
+  android.widget.MediaController mc=new android.widget.MediaController(this);mc.setAnchorView(vv);vv.setMediaController(mc);
+  box.addView(vv,new LinearLayout.LayoutParams(-1,dp(360)));
+  box.addView(tv("Native RSS video • starts at "+fmt(startSec)+" • closing resumes audio there",12,MUT,false));
+  AlertDialog dlg=new AlertDialog.Builder(this).setTitle("🎬 "+ep.optString("t"))
+   .setView(box).setNegativeButton("Back to audio",null).create();
+  dlg.setOnDismissListener(d->{try{int pos=vv.getCurrentPosition()/1000;vv.stopPlayback();
+    pendingResumeSec=pos;playEpisode(s,ep);}catch(Exception e){}});
+  dlg.show();vv.setOnPreparedListener(mp->{vv.seekTo(startSec*1000);vv.start();});}
  void openVideoDirect(JSONObject s,JSONObject ep,int sec){
   String vid=ytId(ep.optString("video"));if(vid==null){watchVideoAt(s,ep,sec);return;}
   int vsec=videoSecFor(s,ep,sec);
