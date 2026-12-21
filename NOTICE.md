@@ -1,9 +1,9 @@
 # Third-party notices
 
-Pod Tube is licensed under GPL-3.0-or-later (see `LICENSE`).
-Copyright (C) 2026 Pod Tube contributors.
+CastSwitch is licensed under GPL-3.0-or-later (see `LICENSE`).
+Copyright (C) 2026 CastSwitch contributors.
 
-Pod Tube uses the following open-source libraries, fetched as declared
+CastSwitch uses the following open-source libraries, fetched as declared
 Gradle dependencies (no vendored binaries):
 
 - AndroidX Core (`androidx.core:core:1.8.0`) — Apache License 2.0,
