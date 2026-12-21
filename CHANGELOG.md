@@ -1,3 +1,12 @@
+## v2.23.0
+- Optional Exact sync: with Android Notification Access, reads YouTube/YouTube Music playback position so skips/pauses are accounted for on return. Off by default, one-time explanatory pop-up, never reads notification contents, estimate remains fallback.
+
+## v2.22.0
+- New CastSwitch Default theme for fresh installs: Beeb Beeb Sea layout with toned-down neutral plum/soft-pink colours. Beeb Beeb Sea itself unchanged; existing users keep their chosen theme.
+
+## v2.21.0
+- Continue on YouTube / YouTube Music button moved directly under playback controls so no scrolling is needed; artwork slightly smaller on phones to fit.
+
 ## v2.20.0
 - Renamed Pod Tube to CastSwitch to avoid confusion with existing PodTube apps/services. Same app, data and package; upgrades in place.
 - Back to CastSwitch notification: continuing on YouTube/YouTube Music leaves a one-tap notification to resume audio near where the video reached, with −30s/+30s actions. On by default, can be turned off in Settings → Playback & discovery. Estimate assumes continuous playback; Share → CastSwitch remains exact.
