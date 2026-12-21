@@ -1,5 +1,5 @@
 package com.casttube.app;
-import android.app.*;import android.content.*;import android.graphics.*;import android.graphics.drawable.*;import android.media.*;import android.net.Uri;import android.os.*;import android.text.*;import android.util.*;import android.view.*;import android.widget.*;
+import android.app.*;import android.content.*;import android.graphics.*;import android.graphics.drawable.*;import android.media.*;import android.media.session.*;import android.net.Uri;import android.os.*;import android.text.*;import android.util.*;import android.view.*;import android.widget.*;
 import org.json.*;import org.xmlpull.v1.*;
 import java.io.*;import java.net.*;import java.security.MessageDigest;import java.util.*;import java.util.concurrent.*;import java.util.regex.*;
 public class MainActivity extends Activity{
@@ -13,12 +13,12 @@ public class MainActivity extends Activity{
   {0xFF22C55E,0xFF07120B,0xFF12241A,0xFF1B3527,0xFFFFFFFF,0xFFA7D7B5},
   {0xFFF59E0B,0xFF140E04,0xFF261B0A,0xFF382812,0xFFFFFFFF,0xFFE8C98A},
   {0xFFD90429,0xFFF5F5F5,0xFFFFFFFF,0xFFE8E8E8,0xFF111111,0xFF555555}};
- static final String[] AESTHETIC_NAMES={"✨ Studio — clean modern, pill buttons","🫧 Glass — deep blue, soft & floaty","⬛ Brutalist — square, yellow, mono, LOUD","🌙 Midnight — navy gradient, elegant serif","◐ Mono — pure black & white, typewriter","📺 Retro Tube — cream, brown & burnt orange","🕹 Neon Arcade — purple glow, pink neon","📰 Paper — warm off-white, ink & green","🌅 Sunset — plum gradient, coral glow","👖 Pocket Smash — clean dark, red & rounded","📡 Aerial Pod — teal, tidy, open & airy","🟢 Spootiffy — black, green & pill-shaped","🍎 Cider Casts — purple-pink gradient","📺 Tube Tunes — black, red & white","📻 Beeb Sounds — dark plum, pink-orange","☁️ Overcastaway — bright orange on charcoal","🤡 Sound Clown — orange on near-black","🔍 Goggle Pods — white & primary colours","📺 Beeb Beeb Sea — iPlayer-style pink on black","☕ Supporter Gold — black & gold (supporters)","☕ Supporter Coffee — cream & espresso (supporters)"};
+ static final String[] AESTHETIC_NAMES={"✨ Studio — clean modern, pill buttons","🫧 Glass — deep blue, soft & floaty","⬛ Brutalist — square, yellow, mono, LOUD","🌙 Midnight — navy gradient, elegant serif","◐ Mono — pure black & white, typewriter","📺 Retro Tube — cream, brown & burnt orange","🕹 Neon Arcade — purple glow, pink neon","📰 Paper — warm off-white, ink & green","🌅 Sunset — plum gradient, coral glow","👖 Pocket Smash — clean dark, red & rounded","📡 Aerial Pod — teal, tidy, open & airy","🟢 Spootiffy — black, green & pill-shaped","🍎 Cider Casts — purple-pink gradient","📺 Tube Tunes — black, red & white","📻 Beeb Sounds — dark plum, pink-orange","☁️ Overcastaway — bright orange on charcoal","🤡 Sound Clown — orange on near-black","🔍 Goggle Pods — white & primary colours","📺 Beeb Beeb Sea — iPlayer-style pink on black","☕ Supporter Gold — black & gold (supporters)","☕ Supporter Coffee — cream & espresso (supporters)","✨ CastSwitch Default — neutral plum & soft pink"};
  int AESTHETIC=0,CARD_RADIUS=18,BTN_RADIUS=24,BG2=0xFF0A0A0A,STROKE_W=0,STROKE_COL=0xFF333333,FONT=0,CARD_PAD=14,ELEV=0;
  float TRACKING=0f;boolean UPPER=false;
  void applyTheme(){int i=Math.max(0,Math.min(THEMES.length-1,prefs().getInt("theme",0)));
   ACCENT=THEMES[i][0];BG=THEMES[i][1];CARD=THEMES[i][2];CARD2=THEMES[i][3];TXT=THEMES[i][4];MUT=THEMES[i][5];
-  AESTHETIC=Math.max(0,Math.min(AESTHETIC_NAMES.length-1,prefs().getInt("aesthetic",11)));
+  AESTHETIC=Math.max(0,Math.min(AESTHETIC_NAMES.length-1,prefs().getInt("aesthetic",21)));
   // Defaults (Studio); each aesthetic below overrides palette, shape,
   // typography, borders and depth so they look genuinely different.
   BG2=BG;CARD_RADIUS=18;BTN_RADIUS=24;STROKE_W=0;STROKE_COL=CARD2;FONT=0;CARD_PAD=14;ELEV=0;TRACKING=0f;UPPER=false;
@@ -59,6 +59,8 @@ public class MainActivity extends Activity{
    TXT=0xFFFFFFFF;MUT=0xFF999999;CARD_RADIUS=6;BTN_RADIUS=4;CARD_PAD=13;UPPER=true;TRACKING=0.04f;}
   else if(AESTHETIC==17){BG=0xFFFFFFFF;BG2=0xFFF1F3F4;CARD=0xFFFFFFFF;CARD2=0xFFE8EAED;ACCENT=0xFF1A73E8;
    TXT=0xFF202124;MUT=0xFF5F6368;CARD_RADIUS=16;BTN_RADIUS=24;STROKE_W=1;STROKE_COL=0xFFDADCE0;CARD_PAD=15;ELEV=2;}
+  else if(AESTHETIC==21){BG=0xFF0D0D10;BG2=0xFF21151D;CARD=0xFF1B1B20;CARD2=0xFF29242B;ACCENT=0xFFD96C8B;
+   TXT=0xFFF4F1F3;MUT=0xFFB8ADB3;CARD_RADIUS=8;BTN_RADIUS=24;STROKE_W=1;STROKE_COL=0xFF3A3038;CARD_PAD=15;ELEV=3;}
   else if(AESTHETIC==19){BG=0xFF0A0800;BG2=0xFF2A1F00;CARD=0xFF1A1405;CARD2=0xFF2E2408;ACCENT=0xFFFFC400;
    TXT=0xFFFFF8E1;MUT=0xFFD8C58A;CARD_RADIUS=18;BTN_RADIUS=24;STROKE_W=1;STROKE_COL=0xFF8A6D00;CARD_PAD=15;ELEV=4;}
   else if(AESTHETIC==20){BG=0xFFFBF3E4;BG2=0xFFEAD9BE;CARD=0xFFFFFBF2;CARD2=0xFFF1E2C8;ACCENT=0xFF6F4E37;
@@ -773,7 +775,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.20.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.23.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1335,7 +1337,7 @@ public class MainActivity extends Activity{
   LinearLayout c=card(true);c.addView(tv("Colour themes",17,TXT,true));
   c.addView(tv("Choosing a colour returns to the clean Studio look so the colour shows properly.",12,MUT,false));
   int themeIdx=Math.max(0,Math.min(THEME_NAMES.length-1,prefs().getInt("theme",0)));
-  int aesIdx=Math.max(0,Math.min(AESTHETIC_NAMES.length-1,prefs().getInt("aesthetic",11)));
+  int aesIdx=Math.max(0,Math.min(AESTHETIC_NAMES.length-1,prefs().getInt("aesthetic",21)));
   themeGrid(c,THEME_NAMES,aesIdx==0?themeIdx:-1,w->{
    prefs().edit().putInt("theme",w).putInt("aesthetic",0).apply();
    applyTheme();buildUI();showThemes();syncPlayer();});
@@ -1393,7 +1395,7 @@ public class MainActivity extends Activity{
   settingRow(c,"Colour theme","Accent and background colours",THEME_NAMES[themeIdx],()->
    choiceDialog("Colour theme",THEME_NAMES,themeIdx,w->{
     prefs().edit().putInt("theme",w).putInt("aesthetic",0).apply();applyTheme();buildUI();showSettings();syncPlayer();}));
-  int aesIdx=Math.max(0,Math.min(AESTHETIC_NAMES.length-1,prefs().getInt("aesthetic",11)));
+  int aesIdx=Math.max(0,Math.min(AESTHETIC_NAMES.length-1,prefs().getInt("aesthetic",21)));
   settingRow(c,"🎨 Theme","Palette, shape, type & borders — "+AESTHETIC_NAMES.length+" distinct looks",AESTHETIC_NAMES[aesIdx],()->
    choiceDialog("🎨 Themes",AESTHETIC_NAMES,aesIdx,w->{
     prefs().edit().putInt("aesthetic",w).apply();applyTheme();buildUI();showSettings();syncPlayer();}));
@@ -1425,6 +1427,9 @@ public class MainActivity extends Activity{
   toggleRow(c2,"↩ Back to CastSwitch notification","When you continue on YouTube, leave a one-tap notification to resume audio near where the video reached. On by default; turn off if you prefer Share → CastSwitch for an exact timestamp.","returnNotification",true,
    ()->{if(prefs().getBoolean("returnNotification",true)&&Build.VERSION.SDK_INT>=33)
      requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7);});
+  toggleRow(c2,"🎯 Exact sync from YouTube (optional)",
+   "Read YouTube/YouTube Music playback position so skips and pauses are accounted for when you return. Needs Android Notification Access; CastSwitch never reads notification contents. Entirely personal choice — the estimate works without it.",
+   "exactSync",false,()->{if(prefs().getBoolean("exactSync",false))exactSyncPermissionDialog();});
   c2.addView(tv("Advanced",15,ACCENT,true));
   toggleRow(c2,"🧪 Advanced advert detection (experimental)",
    "Detect advert breaks from RSS chapters, episode notes and dynamic-advert feeds, then allow for them when jumping to the video timestamp. On by default — turn off if sync ever feels worse; the simpler learned-offset adjustment is used instead.",
@@ -1551,7 +1556,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.20.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.23.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
@@ -1908,7 +1913,7 @@ public class MainActivity extends Activity{
   LinearLayout artRow=new LinearLayout(this);artRow.setOrientation(LinearLayout.HORIZONTAL);
   artRow.setGravity(Gravity.CENTER);
   int artSz=sideBySide?Math.min(320,Math.max(180,heightDp()-240))
-    :tiny()?200:compact()?Math.min(280,widthDp()-72):300;
+    :tiny()?200:compact()?Math.min(240,widthDp()-72):280;
   ImageView iv=new ImageView(this);iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
   roundedArt(iv,20);iv.setElevation(dp(8));artInto(iv,artOf(curEp,curSub),420);
   LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(dp(artSz),dp(artSz));
@@ -1945,6 +1950,16 @@ public class MainActivity extends Activity{
   Button shareB=btn("⬆ Share",CARD2);shareB.setTextSize(12);
   shareB.setOnClickListener(v->sharePod(curSub,curEp));tools.addView(shareB,lp(-2,-2,dp(3)));
   pcol.addView(tools);
+  // Core handoff must be visible without scrolling: prominent button
+  // directly under playback controls/tools, before episode navigation.
+  if(!curEp.optString("video").isEmpty()){
+   Button watchNow=btn("▶ Continue on YouTube / YouTube Music →",ACCENT);
+   watchNow.setTextSize(15);watchNow.setOnClickListener(v->watchVideo(curSub,curEp));
+   pcol.addView(watchNow,lp(-1,dp(54),dp(6)));}
+  else{
+   Button findNow=btn("▶ Find video version on YouTube",CARD2);
+   findNow.setOnClickListener(v->watchVideo(curSub,curEp));
+   pcol.addView(findNow,lp(-1,dp(50),dp(6)));}
   // Previous / next episode in this podcast
   JSONArray epsArr=curSub==null?null:curSub.optJSONArray("eps");int curIdx=-1;
   if(epsArr!=null)for(int j=0;j<epsArr.length();j++)
@@ -1961,10 +1976,8 @@ public class MainActivity extends Activity{
   if(!curEp.optString("video").isEmpty()){LinearLayout c=card(true);c.addView(tv("▶ Video version available",16,ACCENT,true));
    c.addView(tv("Continue watching at "+fmt(videoSecFor(curSub,curEp,currentSec()))+" — timestamp passed over"+advertNote(curSub,curEp,currentSec())+".",13,MUT,false));
    c.addView(tv(matchingDetail(curSub,curEp),12,MUT,false));
-   Button w=btn("Continue on YouTube / YouTube Music →",ACCENT);w.setOnClickListener(v->watchVideo(curSub,curEp));c.addView(w,lp(-1,-2,dp(6)));
    Button wrong=btn("▶ Wrong video? Change match",CARD2);wrong.setTextSize(12);
    wrong.setOnClickListener(v->changeMatch(curSub,curEp));c.addView(wrong,lp(-1,-2,dp(4)));}
-  else{Button w=btn("▶ Find video version on YouTube",CARD2);w.setOnClickListener(v->watchVideo(curSub,curEp));content.addView(w,lp(-1,-2,dp(4)));}
   Button dlb=btn(isDownloaded(curEp)?"⬇ Downloaded (offline ready)":"⬇ Download for offline",CARD2);dlb.setOnClickListener(v->downloadEpisode(curSub,curEp));content.addView(dlb,lp(-1,-2,dp(4)));
   String desc=cleanDesc(curEp.optString("desc"));
   if(!desc.isEmpty()){LinearLayout dc=card(true);
@@ -2298,6 +2311,46 @@ public class MainActivity extends Activity{
  // to other apps, so estimate video position from handoff time + elapsed
  // wall-clock, then convert through advert model. Share remains exact.
  static final int RETURN_NOTIF_ID=90210;
+
+ int exactVideoSec(){
+  if(!prefs().getBoolean("exactSync",false))return -1;
+  try{
+   MediaSessionManager msm=(MediaSessionManager)getSystemService(MEDIA_SESSION_SERVICE);
+   java.util.List<android.media.session.MediaController> sessions=msm.getActiveSessions(
+    new ComponentName(this,ExactSyncService.class));
+   for(android.media.session.MediaController mc:sessions){
+    String pkg=mc.getPackageName();
+    if(!"com.google.android.youtube".equals(pkg)
+       &&!"com.google.android.apps.youtube.music".equals(pkg))continue;
+    PlaybackState st=mc.getPlaybackState();if(st==null)continue;
+    long pos=st.getPosition();if(pos<0)continue;
+    if(st.getState()==PlaybackState.STATE_PLAYING){
+     long elapsed=SystemClock.elapsedRealtime()-st.getLastPositionUpdateTime();
+     pos+=(long)(elapsed*st.getPlaybackSpeed());}
+    return (int)Math.max(0,pos/1000);}
+  }catch(Exception e){}
+  return -1;}
+ boolean exactSyncGranted(){
+  try{String flat=android.provider.Settings.Secure.getString(getContentResolver(),
+    "enabled_notification_listeners");
+   return flat!=null&&flat.contains(getPackageName());}catch(Exception e){return false;}}
+ void exactSyncPermissionDialog(){
+  new AlertDialog.Builder(this).setTitle("🎯 Exact sync (optional)")
+   .setMessage("Exact sync lets CastSwitch read YouTube/YouTube Music's actual playback position, so skipping forward or pausing no longer confuses the return estimate.\n\nAndroid requires Notification Access for this. CastSwitch never reads your notification contents — it only checks the YouTube media position. It's entirely personal choice and by no means necessary; the normal estimate works without it.\n\nOpen Android settings to allow CastSwitch?")
+   .setPositiveButton("Open settings",(d,w)->{
+    try{startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));}
+    catch(Exception e){toast("Open Settings → Notifications → Notification access");}})
+   .setNegativeButton("Not now",null).show();}
+ void maybeExactSyncPrompt(){
+  if(prefs().getBoolean("exactSyncPromptDone",false))return;
+  if(prefs().getBoolean("exactSync",false))return;
+  prefs().edit().putBoolean("exactSyncPromptDone",true).apply();
+  h.postDelayed(()->new AlertDialog.Builder(this)
+   .setTitle("🎯 Want exact return sync?")
+   .setMessage("That resume position was estimated, so skipping or pausing in YouTube can throw it off.\n\nOptional Exact sync can read YouTube's actual position instead. It needs Android Notification Access, CastSwitch never reads notification contents, and it's entirely personal choice — by no means necessary.")
+   .setPositiveButton("Enable exact sync",(d,w)->{
+     prefs().edit().putBoolean("exactSync",true).apply();exactSyncPermissionDialog();})
+   .setNegativeButton("No thanks",null).show(),900);}
  void showReturnNotification(JSONObject s,JSONObject ep,String vid,int videoSec){
   if(!prefs().getBoolean("returnNotification",true))return;
   try{
@@ -2344,12 +2397,12 @@ public class MainActivity extends Activity{
   int base=i.getIntExtra("returnVideoSec",0),adjust=i.getIntExtra("returnAdjustSec",0);
   long start=i.getLongExtra("returnStartMs",System.currentTimeMillis());
   int elapsed=(int)Math.max(0,(System.currentTimeMillis()-start)/1000);
-  int videoSec=Math.max(0,base+elapsed+adjust);
+  int exact=exactVideoSec();int videoSec=Math.max(0,(exact>=0?exact:base+elapsed)+adjust);
   try{((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).cancel(RETURN_NOTIF_ID);}catch(Exception e){}
   for(JSONObject[] pair:allEpisodes()){
    if(feed!=null&&feed.equals(pair[0].optString("feed"))&&key!=null&&key.equals(epKey(pair[1]))){
     pendingVideoId=vid;pendingResumeSec=audioSecFor(pair[0],pair[1],videoSec);
-    toast("🎧 Resuming audio near "+fmt(pendingResumeSec));
+    toast(exact>=0?"🎧 Resuming audio at "+fmt(pendingResumeSec)+" (exact sync)":"🎧 Resuming audio near "+fmt(pendingResumeSec));if(exact<0)maybeExactSyncPrompt();
     h.postDelayed(()->playEpisode(pair[0],pair[1]),250);return true;}}
   toast("Couldn't find that episode — it may have been removed");
   return true;}
