@@ -1,3 +1,6 @@
+## v2.26.0
+- Native RSS video: recognises video enclosures, Podcasting 2.0 alternateEnclosure/source and media:content; Watch native video plays in-app at audio timestamp, closing resumes audio at video position.
+
 ## v2.25.0
 - Picking a video from suggestions now opens YouTube directly at timestamp (no second dialog), with Back to CastSwitch notification.
 
