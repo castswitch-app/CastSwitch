@@ -775,7 +775,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.23.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.24.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1556,7 +1556,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.23.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.24.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
@@ -2099,7 +2099,22 @@ public class MainActivity extends Activity{
      tx.addView(titleTv(meta,11,MUT,false,2));
      String why=pickerReasons(s,ep,c);
      if(!why.isEmpty())tx.addView(titleTv(why,11,ACCENT,true,2));
+     Button useB=btn(idx==0?"★ Use this":"Use this",idx==0?ACCENT:CARD2);
+     useB.setTextSize(12);tx.addView(useB,lp(-1,dp(42),dp(4)));
      row.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
+     row.setClickable(true);row.setFocusable(true);
+     thumb.setClickable(false);tx.setClickable(false);
+     View.OnClickListener pick=v->{
+       if(dlg[0]!=null)dlg[0].dismiss();
+       if(c.optInt("dur")==0){toast("Matching…");
+        ex.execute(()->{ytVideoDetails(c);runOnUiThread(()->{
+          rememberMatch(s,ep,c,true);
+          toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
+          watchVideoAt(s,ep,sec);});});}
+       else{rememberMatch(s,ep,c,true);
+        toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
+        watchVideoAt(s,ep,sec);}};
+     useB.setOnClickListener(pick);
      row.setOnClickListener(v->{
        if(dlg[0]!=null)dlg[0].dismiss();
        // Guarantee the timestamp: enrich length first if unknown (so the
@@ -2119,7 +2134,10 @@ public class MainActivity extends Activity{
      .setPositiveButton("None of these — YouTube",(d,w)->fallbackSearch(s,ep,sec,null))
      .setNeutralButton("YouTube Music",(d,w)->openUrl("https://music.youtube.com/search?q="
        +Uri.encode(s.optString("title")+" "+cleanEpTitle(s,ep))))
-     .setNegativeButton("Cancel",null).show();
+     .setNegativeButton("Cancel",null).create();
+    dlg[0].show();
+    for(int which:new int[]{AlertDialog.BUTTON_POSITIVE,AlertDialog.BUTTON_NEUTRAL,AlertDialog.BUTTON_NEGATIVE}){
+     Button db=dlg[0].getButton(which);if(db!=null)db.setTextColor(ACCENT);}
     return;}
    String q=Uri.encode(s.optString("title")+" "+cleanEpTitle(s,ep));
    new AlertDialog.Builder(this).setTitle("Find video version").setMessage("No suggestions came back this time — YouTube search may be busy or rate-limiting the app. Search YouTube yourself, or tap Find video again in a minute. (Timestamp "+fmt(sec)+" — add it when the video opens.)")
