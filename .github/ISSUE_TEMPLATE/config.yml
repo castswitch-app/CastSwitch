@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Pod Tube downloads
-    url: https://github.com/podtube-app/PodTube/releases/latest
+  - name: CastSwitch downloads
+    url: https://github.com/castswitch-app/CastSwitch/releases/latest
     about: Download the latest free GitHub APK.
-  - name: Support Pod Tube
-    url: https://buymeacoffee.com/podtube
+  - name: Support CastSwitch
+    url: https://buymeacoffee.com/castswitch
     about: Donations are very much appreciated; the app stays free.

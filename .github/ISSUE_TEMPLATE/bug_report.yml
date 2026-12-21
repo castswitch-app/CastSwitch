@@ -1,12 +1,12 @@
 name: Report a problem
-description: Something in Pod Tube is broken, crashing or behaving oddly
+description: Something in CastSwitch is broken, crashing or behaving oddly
 title: "[Problem] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve Pod Tube. Please do not include personal details, passwords or private information. GitHub issues are public.
+        Thanks for helping improve CastSwitch. Please do not include personal details, passwords or private information. GitHub issues are public.
   - type: textarea
     id: problem
     attributes:
@@ -24,7 +24,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Pod Tube version
+      label: CastSwitch version
       description: Shown in Settings → About, for example 2.17.0.
     validations:
       required: true

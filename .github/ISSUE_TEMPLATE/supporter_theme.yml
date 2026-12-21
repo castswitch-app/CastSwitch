@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Supporters can request their own named Pod Tube theme, within reason. Themes are added for all supporters in a future update and credited by the name you choose below. Please do not include personal details, real full names, addresses or payment information. GitHub issues are public. Names must be family-friendly and must not impersonate a brand, celebrity or another person.
+        Supporters can request their own named CastSwitch theme, within reason. Themes are added for all supporters in a future update and credited by the name you choose below. Please do not include personal details, real full names, addresses or payment information. GitHub issues are public. Names must be family-friendly and must not impersonate a brand, celebrity or another person.
   - type: input
     id: theme_name
     attributes:
@@ -57,5 +57,5 @@ body:
     attributes:
       label: Supporter check
       options:
-        - label: I have donated via buymeacoffee.com/podtube (honour system; do not paste payment details)
+        - label: I have donated via buymeacoffee.com/castswitch (honour system; do not paste payment details)
           required: true
