@@ -1,5 +1,47 @@
 # Pod Tube changelog
 
+## v2.16.0 — Matching: stop hammering YouTube search; channel feeds first
+- **Why obvious episodes still failed, with no suggestions at all**
+  (e.g. The Rest Is History 733 Dickens, whose video was the top
+  YouTube search result): matching relied on YouTube *search*, and
+  background scanning fired up to ~10 searches plus enrichment
+  lookups per episode for up to 30 episodes — hundreds of requests
+  in minutes. YouTube rate-limits/bot-checks that, after which
+  every search fails, so there were no candidates to match *or*
+  to suggest. The scoring was fine; the gathering was being blocked.
+- **Channel upload feeds first, for far more podcasts.** Verified
+  channel IDs added for The Rest Is History, The Rest Is Politics,
+  Great Company, Diary Of A CEO, Joe Rogan, Kermode and Mayo,
+  Under The Cosh, The Overlap, Off Menu, StarTalk, Happy Hour,
+  Tom Scott, Romesh, Chatabix, Athletico Mince, Danny Jones,
+  Crime Junkie, Bill Burr, Price of Football, Totally Football,
+  Two Pints, Business of Sport, Heretics, Peter McCormack,
+  Nik Nocturnal, Metal Roundup, True Geordie, Elis James and
+  John Robins and Theo Von. One cheap feed request with exact
+  publish times replaces searching.
+- **Channels are learned from any right-channel result**, even
+  without a confident match, so every other podcast migrates to
+  feed-first matching after its first search.
+- **Search is paced and capped:** one at a time, ~1.2s apart,
+  max 3 queries per background episode / 6 for manual Find,
+  stopping as soon as a right-channel similar-title candidate is
+  found, with a 60s backoff after a hard failure instead of
+  firing the remaining queries into the block. Enrichment no
+  longer fetches the multi-MB watch page when the length is
+  already known; background queue capped at 18 episodes.
+- **Suggestions even when search is blocked:** if search returns
+  nothing, the channel's latest uploads are shown as suggestions
+  rather than an empty box. The truly-empty box now says search
+  may be rate-limiting and to retry in a minute.
+- Fixed stale channel names that vetoed real channels
+  ("Undr The Cosh" → Under The Cosh, "Off Menu Podcast" → Off
+  Menu, "JaackMaate's Happy Hour" → Happy Hour Podcast).
+- Verified live: Rest Is History Dickens video
+  "How Dickens Became Britain's Greatest Novelist" (1:13:43 vs
+  1:20:24 audio, posted ~18h after the RSS) is the top search
+  result and in the channel feed; title/channel/date/length all
+  pass the confident-match rules.
+
 ## v2.15.0 — Now called Pod Tube; matching: reworded titles, wrong channel names, Shorts
 - **Renamed: Cast Tube Pods is now Pod Tube** — in the app, on GitHub
   and on Buy Me a Coffee. Same app: updates install over the top and
