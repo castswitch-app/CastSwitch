@@ -1,0 +1,1 @@
+Renamed to CastSwitch. Back to CastSwitch notification when continuing on YouTube, on by default and switchable off in Settings.
