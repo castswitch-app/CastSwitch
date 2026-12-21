@@ -1,5 +1,30 @@
 # Cast Tube Pods changelog
 
+## v2.14.0 — Matching actually finds the video (all podcasts)
+- **Root cause found:** YouTube search was scraped from the results
+  page, and YouTube answers LONG queries (channel + full episode
+  title) with an AI-chat page containing zero videos. Exact-title
+  episodes — Bad Friends "Felipe Navidad", The Stacey West 520,
+  Football Weekly "Merry Christos!" — could therefore never match
+  automatically or even populate the picker, however obvious they
+  were. Short queries returned them instantly.
+- **Search now uses YouTube's own Innertube API** (what the website
+  itself calls), which returns proper results for every query, with
+  the old page scrape as fallback. Queries are also shortened
+  (channel + first distinctive title words first, full title later).
+- **Empty search no longer counts as "no video":** a search returning
+  nothing is not cached as a miss, so the episode keeps being
+  rechecked instead of being written off.
+- **Picker never empty:** manual Find video always shows the
+  best-ranked candidates found.
+- **Exact title on the right channel is accepted outright**, and
+  collaborator bylines ("Guardian Football Weekly and 3 more") count
+  as the right channel. Channel feeds added for Bad Friends, The
+  Stacey West and Football Weekly; every podcast benefits from the
+  search fix, and matched channels are learned for all the rest.
+- Verified live: all three reported episodes are the top search
+  result and in their channel feeds with exact titles/lengths.
+
 ## v2.13.0 — Picker shows the right podcast, consistent buttons
 - **Fixed: "Which is the video?" showed the same list for every
   podcast.** Candidate videos lived in one shared list that background
