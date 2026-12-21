@@ -6,11 +6,11 @@
 
 **Listen to the podcast. Watch the video. Never lose your place.**
 
-A free, independent Android podcast app for people whose
+Free via GitHub, with donations very much appreciated. An independent Android podcast app for people whose
 podcasts live in two places at once: audio in a podcast app, and a full video
 version on YouTube / YouTube Music.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/☕_Support_Pod_Tube-Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/casttubepodcasts)
+[![Buy Me a Coffee](https://img.shields.io/badge/☕_Support_Pod_Tube-Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/podtube)
 
 </div>
 
@@ -108,19 +108,35 @@ you got to in the audio.
 
 ## Download
 
-Grab the latest **`PodTube-vX.Y.Z.apk`** (version in the filename) from this repo and install it (you may need
+Pod Tube is **free via GitHub**. Grab the latest **`PodTube-vX.Y.Z.apk`** (version in the filename) from this repo and install it (you may need
 to allow "install from unknown apps"). Updates install straight over the top —
 your subscriptions, downloads and positions are kept.
 
+A free Google Play version is planned for people who prefer installing and
+updating through Play, with an optional Supporter unlock. The GitHub version
+will remain free and the core matching/timestamp handoff will stay free.
+
+## Feedback, problems and ideas
+
+Found a bug, a matching problem, or have an idea? Please use the
+**[Pod Tube feedback forms](https://github.com/podtube-app/PodTube/issues/new/choose)**:
+
+- **Report a problem** — crashes, playback, downloads or anything odd.
+- **Matching problem** — wrong/no video found, poor suggestions or timestamp drift. Podcast/episode details and the correct YouTube link help hugely.
+- **Suggest an idea** — features and improvements.
+
+GitHub issues are public, so please do not include personal details.
+
 ## Support development ☕
 
-Pod Tube is free and built independently. If it helps you move your
+Pod Tube is free via GitHub and built independently. Donations are very
+much appreciated. If it helps you move your
 podcasts over — or just saves you scrubbing through YouTube looking for your
 place — please consider supporting development:
 
 <div align="center">
 
-[![Buy Me a Coffee](https://img.shields.io/badge/☕_buymeacoffee.com%2Fcasttubepodcasts-Donate-E50914?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/casttubepodcasts)
+[![Buy Me a Coffee](https://img.shields.io/badge/☕_buymeacoffee.com%2Fpodtube-Donate-E50914?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/podtube)
 
 </div>
 
