@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Pod Tube downloads
+    url: https://github.com/podtube-app/PodTube/releases/latest
+    about: Download the latest free GitHub APK.
+  - name: Support Pod Tube
+    url: https://buymeacoffee.com/podtube
+    about: Donations are very much appreciated; the app stays free.

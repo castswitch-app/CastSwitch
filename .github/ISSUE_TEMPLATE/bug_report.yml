@@ -1,0 +1,40 @@
+name: Report a problem
+description: Something in Pod Tube is broken, crashing or behaving oddly
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Pod Tube. Please do not include personal details, passwords or private information. GitHub issues are public.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be reproduced?
+      description: Steps, podcast/episode name if relevant, and whether it happens every time.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pod Tube version
+      description: Shown in Settings → About, for example 2.17.0.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone/tablet and Android version
+      placeholder: e.g. Pixel 9, Android 16
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots are welcome. Please crop out personal notifications/details.

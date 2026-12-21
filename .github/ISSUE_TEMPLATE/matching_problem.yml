@@ -1,0 +1,49 @@
+name: Matching problem
+description: The wrong video was matched, no video was found, or the timestamp drifted
+title: "[Matching] "
+labels: ["matching"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Matching examples are gold. Please do not include personal details. GitHub issues are public.
+  - type: input
+    id: podcast
+    attributes:
+      label: Podcast name
+    validations:
+      required: true
+  - type: input
+    id: episode
+    attributes:
+      label: Episode title and release date
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: What went wrong?
+      options:
+        - No video found, but one exists
+        - Wrong video matched
+        - Suggestions did not include the right video
+        - Timestamp was out / drifted after adverts
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: youtube
+    attributes:
+      label: Correct YouTube / YouTube Music link, if you know it
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Audio length, video length, upload dates, Settings → About diagnostics if shown, and anything else useful.
+  - type: input
+    id: version
+    attributes:
+      label: Pod Tube version
+      description: Shown in Settings → About.
+    validations:
+      required: true
