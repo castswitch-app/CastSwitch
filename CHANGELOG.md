@@ -1,5 +1,48 @@
 # Cast Tube Pods changelog
 
+## v2.10.0 — Episode/Discover details, deeper matching
+- **ℹ️ Episode details** — tap any episode (or ⋯ → Episode details) for
+  the full description (fetched in full on demand), length, release
+  date/time, progress/download state and **matching detail**: audio vs
+  video length, how much longer the audio is (dynamically inserted
+  adverts), video upload time, match confidence and the podcast's
+  learned advert offset. Episode rows now show duration and a
+  description snippet; the player description expands with Read more.
+- **✨ Discover detail** — tap a recommendation/search result (or its
+  Details button) for artwork, genre, episode count, latest release,
+  podcast description and the latest five episodes with lengths and
+  descriptions, plus Play latest preview before subscribing.
+- **🎧 Shared YouTube links fixed** — sharing/opening a YouTube or
+  YouTube Music link with Cast Tube Pods now actually plays: exact
+  matches resume audio immediately at the shared timestamp (adjusted
+  for adverts), unmatched videos are reverse-matched against your
+  whole library by title/channel/date/length/description with a
+  pick-list if ambiguous, and Watch/Search fallbacks if there's no
+  match. More link/timestamp formats recognised (m.youtube.com,
+  #t=, start=, 1h30m, shared text with titles).
+- **▶ Matching initiative** — distinctive episode-description words are
+  now matching evidence (boilerplate removed); ambiguous candidates are
+  enriched with exact video length, upload time and description from
+  the watch page and re-scored before any manual pick; length scoring
+  uses each podcast's learned advert offset once known; missing RSS
+  durations fall back to the downloaded file's real length; candidate
+  picker shows audio-vs-video length difference and match percentage.
+
+## v2.9.0 — Blended Home, Continue/Latest tabs, relative dates
+- **🏠 Home is now a proper landing page** blending a Continue listening
+  preview, the newest episodes from the Latest feed, and Discover
+  recommendations matched to your subscriptions — each section links
+  through to its full screen. Search and ★ Favourites still work from Home.
+- **⏯ Continue and 🆕 Latest tabs** at the top, alongside Home, Library,
+  Downloads, Discover and Add. The tab bar scrolls sideways on phones so
+  labels stay readable, and shares the width on foldables/tablets.
+- **⚙ Default opening screen** (Settings) now includes the blended Home,
+  Continue listening and Latest feed, so the app can open wherever suits
+  you best.
+- **🕐 Relative episode dates** — "6h ago" today, "3d ago" through the
+  month, then the plain date (e.g. 12 Nov 2026) once an episode is a
+  month old, instead of long raw RSS dates.
+
 ## v2.8.0 — Android Auto, bolder matching, Spootiffy default
 - **🚗 Android Auto** — browse subscribed podcasts and latest episodes
   from the car and play/pause/seek; playback stays in the ExoPlayer

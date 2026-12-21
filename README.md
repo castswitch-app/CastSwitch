@@ -54,12 +54,19 @@ you got to in the audio.
   video). Known-channel hints, per-podcast channel learning and caching
   included; clips/trailers/Shorts are filtered out. Wrong match? Change
   it once and the choice, channel and typical advert-length offset are
-  remembered for next time. Caveat: because of
+  remembered for next time. Matching also uses episode-description
+  evidence, exact video length/upload time fetched for ambiguous
+  candidates, and each podcast's learned advert offset. Caveat: because of
   those inserted adverts, matching can't be perfect and timestamps may
   drift slightly after an ad break
 - **Offline downloads** for audio, with a Downloads tab — validated,
   playable files, storage totals and a verify check in Settings
-- **⚙ Settings** — home page, colour theme (red/purple/blue/green/amber on
+- **🏠 Blended Home + tabs** — Home mixes Continue listening, the Latest
+  feed and Discover recommendations, with separate **Continue** and
+  **Latest** tabs at the top (scrollable on phones); episode dates read
+  naturally ("6h ago", "3d ago", then the plain date after a month)
+- **⚙ Settings** — default opening screen (Home blend, Continue, Latest
+  or any other tab), colour theme (red/purple/blue/green/amber on
   black, or light), default speed/sort, notifications, video detection
 - **⬇ Automatic downloads** — newest 1–4 episodes for all or selected
   podcasts, on the new-episode check, on open/refresh, or daily at a set
@@ -76,7 +83,12 @@ you got to in the audio.
   **search** titles; ⏯ Continue listening; ★ favourites; ✓ mark played;
   📊 stats; share episodes; OPML **export** as well as import
 - **🔔 New episode notifications** — feed refresh manual / on open / every 1–24 hours (Settings)
-- **✨ Recommended for you** in Discover, based on your subscriptions
+- **ℹ️ Episode details** — tap any episode for its full description,
+  length, release date/time and matching detail (audio vs video length,
+  advert offset, confidence); descriptions also expand in the player
+- **✨ Recommended for you** in Discover, based on your subscriptions,
+  with a **Details** view (podcast description, latest episodes with
+  lengths/descriptions, play-latest preview) before you subscribe
 - **🎲 Surprise me** — latest unplayed episode on Home; a popular
   taste-matched recommendation in Discover
 - **🚗 Android Auto** — browse podcasts/episodes and play from the car
