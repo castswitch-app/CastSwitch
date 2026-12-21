@@ -6,7 +6,7 @@
 
 **Listen to the podcast. Watch the video. Never lose your place.**
 
-A free, independent Android podcast app for people whose
+A free, independent Android podcast app by Ric Stephens for people whose
 podcasts live in two places at once: audio in a podcast app, and a full video
 version on YouTube / YouTube Music.
 
@@ -44,7 +44,8 @@ you got to in the audio.
   status, time remaining, favourite/share, older/newer episode)
 - **⏰ Sleep timer** — presets, custom minutes, pause at a set time, or end
   of episode; optional default that starts on play (Settings)
-- **🎨 Aesthetics** — Studio / Glass / Bold / Midnight / Mono looks on top
+- **🎨 Themes** — tap 🎨 in the header: red & black by default, 6 colour
+  themes and 18 app looks including Pocket Smash, Aerial Pod and Spootiffy
   of colour themes
 - **Automatic video detection** — API-less YouTube search matched on episode
   title, channel and duration, with known-channel hints for popular video

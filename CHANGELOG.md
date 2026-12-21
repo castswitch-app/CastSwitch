@@ -1,5 +1,79 @@
 # Cast Tube Pods changelog
 
+## v2.5.1 — Themes easy to find, red & black default
+- New obvious **🎨 Themes** button in the header and at the top of
+  Settings, opening a dedicated Themes screen with every colour theme
+  and all 18 app themes (Pocket Smash, Aerial Pod, Spootiffy and more)
+  shown as tappable buttons — no hidden picker.
+- **Default is red & black** (Studio look). Updating to v2.5.1 resets
+  appearance once to red & black; theme choices after that are kept.
+- Choosing a colour theme now returns to the Studio look so the colour
+  actually shows instead of being overridden by another theme.
+- One-tap **Reset to red & black** on the Themes screen.
+
+## v2.5.0 — More pun app themes, recognisable colours
+- Renamed the inspired-by looks to **👖 Pocket Smash**, **📡 Aerial Pod**
+  and **🟢 Spootiffy**, with palettes/shapes closer to the apps they nod
+  to (clean dark + red, teal + tidy, black + green pills).
+- Six more pun themes: **🍎 Cider Casts** (purple-pink gradient),
+  **📺 Tube Tunes** (black/red/white), **📻 Beeb Sounds** (dark plum,
+  pink-orange), **☁️ Overcastaway** (bright orange on charcoal),
+  **🤡 Sound Clown** (orange on near-black, uppercase) and
+  **🔍 Goggle Pods** (white, primary colours, soft shadows).
+  Eighteen aesthetics in total. Original palettes, no copied branding.
+
+## v2.4.0 — Pun-inspired aesthetics
+- Three new looks in Settings → Aesthetic, pun-named and inspired by
+  familiar podcast/music apps (original palettes, no copied branding):
+  **👖 Pocket Full of Casts** (clean dark, red accent, rounded cards),
+  **📡 Antenna Party** (teal, tidy, airy) and **🟢 Spot-a-Pod** (black,
+  bright green, pill-shaped buttons). Twelve aesthetics in total.
+
+## v2.3.0 — Nine genuinely distinct aesthetics
+- Settings → Aesthetic now changes palette, shape, typography, borders
+  and depth together, not just corner radius: **Studio** (clean, pill
+  buttons), **Glass** (deep-blue gradient, soft floaty cards), **Brutalist**
+  (square corners, thick yellow borders, monospace, uppercase), **Midnight**
+  (navy gradient, elegant serif), **Mono** (pure black & white typewriter),
+  **Retro Tube** (cream/brown/burnt-orange, serif), **Neon Arcade** (purple
+  glow, pink neon borders, mono uppercase), **Paper** (warm off-white, ink
+  text, green accent, serif) and **Sunset** (plum gradient, coral glow).
+  Backgrounds are gradients where it suits, cards gain/lose elevation and
+  padding, and the mini-player follows the chosen shape.
+
+## v2.2.0 — ExoPlayer playback engine, crash fixes
+- **Replaced the playback engine with Media3 ExoPlayer** (the player used
+  by most podcast apps). The old MediaPlayer + custom range-streaming
+  source could silently fail on Megaphone/DAI shows (Alan Carr, Rest Is
+  Science) and deadlock the app when stopping/switching episodes —
+  the likely cause of "no playback" and crashes. ExoPlayer handles
+  redirects, signed URLs, buffering, seeking and speed properly.
+- **Automatic recovery:** if streaming fails, the app retries once, then
+  falls back to downloading the episode to cache and playing that, then
+  shows a clear error — never a silent failure or crash.
+- **Crash guards:** every playback entry point is guarded (including
+  foreground-service start restrictions), and any crash is recorded so
+  it can be diagnosed.
+
+## v2.1.0 — Megaphone playback fix, all-pods check, sharp artwork
+- **Fixed Alan Carr / Rest Is Science (and other Megaphone shows) not
+  playing:** those feeds bounce through signed Megaphone DAI URLs that
+  Android's built-in player (NuPlayer) silently fails on. Cast Tube Pods
+  now streams through its own range-request engine — fetching the audio
+  itself in chunks and feeding the player from memory — bypassing the
+  broken HTTP stack entirely. Signed links that expire mid-episode are
+  re-resolved automatically, and direct-URL fallbacks remain as backup.
+- **Checked every subscribed podcast** (all 47): redirect chains from
+  analytics prefixes (podtrac/pdst/pscrb/claritas…) run to 10 hops, but
+  the app only followed 6 — Monday Morning Podcast, Whiskey Ginger,
+  Theo Von and Bad Friends could fail the same way. It now follows 15.
+  (One Overlap Daily episode is genuinely 404 at Acast, and the Brydon &
+  feed itself is dead — nothing the app can do about those.)
+- **Sharp thumbnails:** artwork is now decoded at the size it's actually
+  shown at (player art at full resolution, rows at row size) instead of
+  a fixed small downsample that got stretched blurry. Discover/search
+  also upgrades iTunes' 100px thumbs to the 600px versions.
+
 ## v2.0.1 — Theme button-text fix
 - **Fixed invisible button labels:** the Mono aesthetic sets the accent
   colour to white, but accent buttons (selected tab, Play, Surprise me,
