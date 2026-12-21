@@ -775,7 +775,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.27.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.28.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1295,7 +1295,21 @@ public class MainActivity extends Activity{
       recommendationCard(results,it);}});}
     catch(Exception e){toast("Search failed: "+e.getMessage());}});});
  }
- void showAdd(){screen="add";screenSub=null;clear();heading("Add / Import","Bring your own podcasts over.");
+ void showAdd(){screen="add";screenSub=null;clear();heading("Add / Import","Search, bring your own podcasts over, or import OPML.");
+  LinearLayout cs=card();cs.addView(tv("🔍 Search podcasts",16,TXT,true));
+  cs.addView(tv("Find a podcast by name and subscribe in one tap — same search as Discover.",13,MUT,false));
+  EditText q=new EditText(this);q.setHint("Search podcasts… e.g. Football Ramble");q.setTextColor(TXT);q.setHintTextColor(MUT);q.setBackground(round(CARD2,12));q.setPadding(dp(12),dp(10),dp(12),dp(10));cs.addView(q,lp(-1,-2,dp(4)));
+  Button go=btn("Search",ACCENT);cs.addView(go,lp(-1,-2,dp(4)));
+  LinearLayout results=new RespLayout();content.addView(results);
+  go.setOnClickListener(v->{String term=q.getText().toString().trim();if(term.isEmpty())return;results.removeAllViews();results.addView(tv("Searching…",13,MUT,false));
+   ex.execute(()->{try{String json=httpGet("https://itunes.apple.com/search?media=podcast&limit=25&term="+URLEncoder.encode(term,"UTF-8"));
+    JSONArray r=new JSONObject(json).optJSONArray("results");runOnUiThread(()->{results.removeAllViews();
+     if(r==null||r.length()==0){results.addView(tv("No results.",13,MUT,false));return;}
+     for(int i=0;i<r.length();i++){JSONObject it=r.optJSONObject(i);
+      try{if(it.optString("_why").isEmpty())it.put("_why","Search result");}catch(Exception e){}
+      recommendationCard(results,it);}});}
+    catch(Exception e){toast("Search failed: "+e.getMessage());}});});
+
   LinearLayout c=card();c.addView(tv("Import OPML",16,TXT,true));c.addView(tv("Export OPML from Pocket Casts (Settings → Import/Export), Apple Podcasts or AntennaPod, then pick the file here. All your subscriptions come over.",13,MUT,false));
   Button imp=btn("📂 Import OPML file",ACCENT);imp.setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");startActivityForResult(i,42);});c.addView(imp,lp(-1,-2,dp(6)));
   LinearLayout c2=card();c2.addView(tv("Add by RSS feed",16,TXT,true));
@@ -1556,7 +1570,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.27.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.28.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
