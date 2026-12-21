@@ -775,7 +775,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.26.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.27.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1556,7 +1556,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.26.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.27.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
@@ -1735,7 +1735,7 @@ public class MainActivity extends Activity{
      altType=x.getAttributeValue(null,"type");if(altType==null)altType="";}
     else if(inItem&&(tag.equals("podcast:source")||tag.endsWith(":source"))){
      String u=x.getAttributeValue(null,"uri");if(u==null)u=x.getAttributeValue(null,"url");
-     if(u!=null){if(altType.startsWith("video")||u.matches(".*\\.(mp4|m4v|webm|mov)(\\?.*)?"))ep.put("nativeVideo",u);
+     if(u!=null){if(altType.startsWith("video")||altType.contains("mpegURL")||u.contains(".m3u8")||u.matches(".*\\.(mp4|m4v|webm|mov)(\\?.*)?"))ep.put("nativeVideo",u);
       else if(altType.startsWith("audio")&&ep.optString("audio").isEmpty())ep.put("audio",u);}}
     else if((tag.equals("media:content")||tag.equals("media:player"))&&inItem){String u=x.getAttributeValue(null,"url"),ty=x.getAttributeValue(null,"type");
      if(u!=null&&(u.contains("youtube")||u.contains("youtu.be")))ep.put("video",u);
