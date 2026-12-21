@@ -1,5 +1,10 @@
 # Pod Tube changelog
 
+## v2.19.0 — Transcript-assisted matching, in-app updates, battery prompt
+- **Transcript-assisted matching (conservative):** for close calls only, Pod Tube checks the spoken transcript/captions of the top few plausible video candidates for distinctive episode phrases — guest names, title phrases, chapter labels and quoted/capitalised description phrases. A strong transcript match only ever *boosts* confidence and is shown in the picker (“✓ transcript matches episode”), episode matching details and Settings diagnostics. No captions, a blocked fetch or a weak transcript changes nothing: existing matches, suggestions and timestamps are untouched, and transcript fetches are paced, capped and cached. A transcript intro-time estimate is shown as a diagnostic only and is not applied to timestamps.
+- **In-app updates:** Check for update (and the daily automatic check) now downloads the new APK inside Pod Tube with a progress bar, verifies it (size, package, newer version, space-free filename), then opens Android's installer for your confirmation. Android security prevents silent installs for sideloaded apps, so one confirmation tap is still needed — but there's no need to go into GitHub. If Android needs the “install unknown apps” permission for Pod Tube, the app explains it, links to the setting, and offers the downloaded update again when you return. Installs over the top, keeping all data.
+- **Battery optimisation prompt:** new users (and existing users never asked) get a one-time prompt explaining that battery optimisation can kill playback, new-episode checks and update checks, with Allow unrestricted battery / Not now. The choice is remembered and never nagged about; Settings → About keeps the status and button.
+
 ## v2.18.0 — New donation link, feedback forms and supporter themes
 - Donation link updated to https://buymeacoffee.com/podtube everywhere in the app.
 - Support card now has **Report a problem**, **Matching problem** and **Suggest an idea** buttons opening the GitHub feedback forms, with a public-issues privacy warning.

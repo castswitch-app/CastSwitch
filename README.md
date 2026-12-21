@@ -48,8 +48,10 @@ you got to in the audio.
   themes and 19 app looks including Pocket Smash, Aerial Pod, Spootiffy,
   Beeb Sounds and Beeb Beeb Sea; splash screen and hideable theme button
 - **Automatic video detection** — matched on episode title, channel,
-  **upload date and length**, so the video is found even when the YouTube
-  title is completely different. Length matching allows for adverts
+  **upload date and length**, and for close calls the video's spoken
+  **transcript** is checked for distinctive episode phrases (guest,
+  chapters, description phrases) as a confidence booster, so the video
+  is found even when the YouTube title is completely different. Length matching allows for adverts
   dynamically inserted into RSS audio (which makes it longer than the
   video). Known-channel hints, per-podcast channel learning and caching
   included; clips/trailers/Shorts are filtered out. Wrong match? Change
@@ -120,7 +122,8 @@ will remain free and the core matching/timestamp handoff will stay free.
 
 - **Up next queue** — add episodes, Play next, reorder/remove/clear; queued episodes play automatically.
 - **Favourite podcasts** — star podcasts to steer Discover/Home suggestions.
-- **Updates** — Pod Tube checks GitHub about once a day and has Settings → About → Check for update. Android asks you to confirm sideloaded installs; your data is kept.
+- **Updates** — Pod Tube checks GitHub about once a day and has Settings → About → Check for update. When a newer version is available it downloads the APK **inside the app** (with progress), verifies it, and opens Android's installer for your confirmation — Android security prevents silent installs for sideloaded apps, so one tap is needed, but there's no need to go into GitHub. If Android needs the "install unknown apps" permission for Pod Tube, the app explains it and links to the setting. Installs over the top; your data is kept.
+- **Battery** — a one-time first-run prompt offers unrestricted battery use so playback, new-episode checks and update checks aren't killed by battery optimisation; change it any time in Settings → About.
 
 ## Feedback, problems and ideas
 
