@@ -162,3 +162,34 @@ open the project in Android Studio — Gradle files are included.
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+## Building from source
+
+Requirements: JDK 17 and the Android SDK (platform 34, build-tools 34).
+
+```bash
+git clone https://github.com/podtube-app/PodTube.git
+cd PodTube
+./gradlew assembleFdroidRelease   # F-Droid/IzzyOnDroid flavour, no self-update
+./gradlew assembleGithubRelease   # GitHub flavour, in-app updater enabled
+```
+
+Unsigned release APKs are produced unless signing is configured via
+environment variables (`PODTUBE_KEYSTORE`, `PODTUBE_KEYSTORE_PASSWORD`,
+`PODTUBE_KEY_ALIAS`, `PODTUBE_KEY_PASSWORD`). No keystore or passwords
+are stored in this repository.
+
+The `fdroid` flavour omits `REQUEST_INSTALL_PACKAGES` and the in-app
+self-updater; updates are handled by the F-Droid/IzzyOnDroid client.
+The `github` flavour enables the in-app GitHub update check/download.
+
+Cleartext (HTTP) traffic is permitted only for user-supplied podcast
+RSS feeds, episode audio and artwork, some of which are still served
+HTTP-only by third parties. Pod Tube's own service endpoints
+(GitHub, YouTube, iTunes search, Buy Me a Coffee) are HTTPS.
+
+## Licence
+
+Pod Tube is free software licensed under **GPL-3.0-or-later** — see
+[`LICENSE`](LICENSE). Third-party library notices are in
+[`NOTICE.md`](NOTICE.md). Privacy policy: [`PRIVACY.md`](PRIVACY.md).
