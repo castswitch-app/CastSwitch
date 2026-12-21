@@ -1,5 +1,46 @@
 # Pod Tube changelog
 
+## v2.17.0 — Matching for any podcast: generic channel discovery, suggestions that never come back empty, faster artwork
+- **Root cause of the Rest Is Science failure, proven from code:**
+  that podcast had no known channel name/ID, so it was search-only
+  with no channel-feed fallback. When YouTube search returned
+  nothing on the phone, there were zero candidates — no auto-match
+  and no suggestions, for an episode whose exact-title video was
+  the channel's latest upload. Several other podcasts were in the
+  same search-only position.
+- **Generic channel discovery for any podcast** (known IDs are now
+  only accelerators): channel link in the RSS feed itself, then
+  @handle guessed from the podcast/author name and verified
+  against the channel's own feed title, then the channel result
+  from YouTube search. Name matching is strict — "Huberman Lab"
+  will not resolve to "Huberman Lab Clips", nor "The Daily" to
+  "The Daily Show" (both verified live). Found channels are
+  learned per-podcast and persisted.
+- **More verified channel IDs** (Rest Is Science/Classified,
+  Monday Morning Podcast, Whiskey Ginger, Chris DeMakes, Football
+  Daily, Adam Buxton, Casefile, Football Clichés, Journey Through
+  Time, Finding Freedom). All 42 existing IDs re-audited live.
+- **Channel feeds cached 10 minutes** instead of refetching per
+  episode; search responses with no results at all are treated as
+  a bot/consent wall and backed off, not fired through; enrichment
+  calls paced.
+- **Suggestions:** even a remote hint is suggested. The picker
+  tops up with the same-channel uploads closest in upload date to
+  the episode, labelled "closest upload on this channel", even if
+  titles don't match. Auto-match confidence is unchanged — weak
+  suggestions are for you to judge, never auto-accepted.
+- **Manual route always visible:** the picker now has
+  "None of these — YouTube" and "YouTube Music" buttons alongside
+  the suggestions, not only in the empty box.
+- **Diagnostics:** Settings → About shows the last match check
+  (feed/search/candidates/top score/outcome).
+- **Artwork:** persistent disk cache (survives restarts, ~60MB cap)
+  plus memory cache, dedicated loading pool, request dedupe with
+  waiters (a second row asking for loading art now actually gets
+  it), and library/latest artwork prefetched on launch and feed
+  refresh — thumbnails are already there when scrolling, still
+  decoded at display size so they stay sharp.
+
 ## v2.16.0 — Matching: stop hammering YouTube search; channel feeds first
 - **Why obvious episodes still failed, with no suggestions at all**
   (e.g. The Rest Is History 733 Dickens, whose video was the top
