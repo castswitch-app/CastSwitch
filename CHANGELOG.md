@@ -1,3 +1,9 @@
+## v2.28.0
+- Search podcasts added to Add / Import as well as Discover.
+
+## v2.27.0
+- Native RSS video also recognises HLS alternateEnclosure (application/x-mpegURL / .m3u8).
+
 ## v2.26.0
 - Native RSS video: recognises video enclosures, Podcasting 2.0 alternateEnclosure/source and media:content; Watch native video plays in-app at audio timestamp, closing resumes audio at video position.
 
