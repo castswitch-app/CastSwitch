@@ -775,7 +775,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.24.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.25.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1556,7 +1556,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.24.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.25.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
@@ -2110,10 +2110,10 @@ public class MainActivity extends Activity{
         ex.execute(()->{ytVideoDetails(c);runOnUiThread(()->{
           rememberMatch(s,ep,c,true);
           toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
-          watchVideoAt(s,ep,sec);});});}
+          openVideoDirect(s,ep,sec);});});}
        else{rememberMatch(s,ep,c,true);
         toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
-        watchVideoAt(s,ep,sec);}};
+        openVideoDirect(s,ep,sec);}};
      useB.setOnClickListener(pick);
      row.setOnClickListener(v->{
        if(dlg[0]!=null)dlg[0].dismiss();
@@ -2123,7 +2123,7 @@ public class MainActivity extends Activity{
         ex.execute(()->{ytVideoDetails(c);runOnUiThread(()->{
           rememberMatch(s,ep,c,true);
           toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
-          watchVideoAt(s,ep,sec);});});}
+          openVideoDirect(s,ep,sec);});});}
        else{rememberMatch(s,ep,c,true);
         toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
         watchVideoAt(s,ep,sec);}});
@@ -2295,6 +2295,12 @@ public class MainActivity extends Activity{
     int sec=curEp!=null&&epKey(curEp).equals(epKey(ep))?currentSec():progress.optInt(epKey(ep),0);
     if(!cands.isEmpty())fallbackSearch(s,ep,sec,cands);
     else toast("No likely videos found — try Find video again later");});});}
+ void openVideoDirect(JSONObject s,JSONObject ep,int sec){
+  String vid=ytId(ep.optString("video"));if(vid==null){watchVideoAt(s,ep,sec);return;}
+  int vsec=videoSecFor(s,ep,sec);
+  if(curEp!=null&&epKey(curEp).equals(epKey(ep)))pauseIfPlaying();
+  showReturnNotification(s,ep,vid,vsec);
+  openUrl("https://www.youtube.com/watch?v="+vid+"&t="+vsec+"s");}
  void watchVideo(JSONObject s,JSONObject ep){
   boolean sameEp=curEp!=null&&epKey(curEp).equals(epKey(ep));
   watchVideoAt(s,ep,sameEp?currentSec():progress.optInt(epKey(ep),0));}
