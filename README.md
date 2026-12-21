@@ -150,15 +150,6 @@ place — please consider supporting development:
 
 </div>
 
-## Build from source
-
-```bash
-./build-apk.sh
-```
-
-Needs JDK 17 + Android SDK build-tools 34 in `tools/` (see the script), or
-open the project in Android Studio — Gradle files are included.
-
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
