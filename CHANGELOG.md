@@ -1,5 +1,30 @@
 # Cast Tube Pods changelog
 
+## v2.7.0 — Seamless video matching (date + length, not just title)
+- **Matching rebuilt around how podcasts actually publish.** Candidates are
+  now scored on title, channel, **upload date** and **length** together, so
+  the video is found automatically even when the YouTube title is completely
+  reworded — no manual picking unless genuinely ambiguous.
+- **Length scoring understands adverts:** RSS audio usually runs longer than
+  the video because adverts are dynamically inserted into the feed, so a
+  video a few minutes (or up to ~15%) shorter than the RSS now scores as a
+  perfect fit instead of being penalised. A video much *longer* than the
+  RSS is treated as suspicious.
+- **Upload dates are parsed** from YouTube search ("3 days ago", streamed/
+  premiered) and, for known/learned channels, from the channel's own
+  YouTube uploads feed with exact publish timestamps. Same-day + right
+  channel + right length = accepted. A week out is recognised as probably
+  the neighbouring episode.
+- Episode dates are stored in full (time + timezone, not just the day);
+  guest names in video descriptions and episode-number agreement/
+  disagreement are used as evidence; near-miss picker now shows upload
+  date and length.
+- **Caveat explained in the app** (Settings and the player): matching
+  can't be perfect because dynamically inserted RSS adverts make audio
+  longer than video, so timestamps may drift slightly after an ad break.
+- Added `PROMOTION-AND-MONETISATION.md` — positioning, 90-day promotion
+  plan and monetisation options (donations, supporter unlock, sponsors).
+
 ## v2.6.1 — YouTube matching fixed (direct video, not search)
 - **Root cause:** the YouTube results parser was capturing empty video
   titles (a missing quote in the title pattern), so every candidate scored

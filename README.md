@@ -47,11 +47,14 @@ you got to in the audio.
 - **🎨 Themes** — tap 🎨 in the header: red & black by default, 6 colour
   themes and 18 app looks including Pocket Smash, Aerial Pod and Spootiffy
   of colour themes
-- **Automatic video detection** — API-less YouTube search matched on episode
-  title, channel and duration, with known-channel hints for popular video
-  podcasts, per-podcast channel learning, and caching (matches kept, misses
-  retried after 3 days). Clips/trailers/Shorts are filtered out; a manual
-  search fallback is always one tap away
+- **Automatic video detection** — matched on episode title, channel,
+  **upload date and length**, so the video is found even when the YouTube
+  title is completely different. Length matching allows for adverts
+  dynamically inserted into RSS audio (which makes it longer than the
+  video). Known-channel hints, per-podcast channel learning and caching
+  included; clips/trailers/Shorts are filtered out. Caveat: because of
+  those inserted adverts, matching can't be perfect and timestamps may
+  drift slightly after an ad break
 - **Offline downloads** for audio, with a Downloads tab — validated,
   playable files, storage totals and a verify check in Settings
 - **⚙ Settings** — home page, colour theme (red/purple/blue/green/amber on
