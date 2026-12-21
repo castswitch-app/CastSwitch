@@ -1,0 +1,61 @@
+name: Request a supporter theme
+description: Supporters can request a named theme with their colours and style
+title: "[Supporter theme] "
+labels: ["supporter-theme"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Supporters can request their own named Pod Tube theme, within reason. Themes are added for all supporters in a future update and credited by the name you choose below. Please do not include personal details, real full names, addresses or payment information. GitHub issues are public. Names must be family-friendly and must not impersonate a brand, celebrity or another person.
+  - type: input
+    id: theme_name
+    attributes:
+      label: Theme name
+      description: What should it be called in the Themes list? Within reason.
+      placeholder: e.g. Midnight Vinyl, Seaside Static, Captain's Cabin
+    validations:
+      required: true
+  - type: textarea
+    id: colours
+    attributes:
+      label: Colours
+      description: Background, cards, accent/buttons, text. Hex codes welcome, or describe the vibe.
+      placeholder: e.g. near-black background, deep purple cards, neon pink accent, white text
+    validations:
+      required: true
+  - type: dropdown
+    id: style
+    attributes:
+      label: Style
+      options:
+        - Clean and modern
+        - Dark and moody
+        - Bright and playful
+        - Retro / vintage
+        - Minimal black and white
+        - Neon / arcade
+        - Paper / editorial
+        - Other (describe below)
+    validations:
+      required: true
+  - type: dropdown
+    id: shapes
+    attributes:
+      label: Corners and buttons
+      options:
+        - Rounded and pill-shaped
+        - Softly rounded
+        - Square and sharp
+        - No preference
+  - type: textarea
+    id: inspiration
+    attributes:
+      label: Inspiration or extra details
+      description: A place, album, film, game, podcast, mood or anything else. Please avoid asking for copied branding/logos.
+  - type: checkboxes
+    id: supporter
+    attributes:
+      label: Supporter check
+      options:
+        - label: I have donated via buymeacoffee.com/podtube (honour system; do not paste payment details)
+          required: true
