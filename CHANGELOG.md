@@ -1,5 +1,35 @@
 # Cast Tube Pods changelog
 
+## v2.11.0 — Matching actually checks everything, and keeps rechecking
+- **Root cause found:** automatic video checking only ever queued the
+  first 10 subscriptions in list order, so the newest episodes of every
+  other podcast (The Athletic FC, Football Ramble, The Rest Is Football
+  in testing) were never auto-checked at all, however obvious the match.
+  Checking now prioritises the **newest episodes across all
+  subscriptions**, up to 30 at a time, and episodes that are already
+  matched or not yet due a recheck no longer waste queue slots.
+- **Keeps rechecking until the video posts:** a "no match yet" for a
+  fresh episode is now trusted for only **45 minutes** (then 3h / 12h /
+  24h as the episode ages), instead of a flat 24 hours. Rechecks happen
+  on opening/returning to the app, after feed refreshes and on the
+  Latest/Home/Continue screens — so when YouTube posts the video hours
+  after the RSS audio, the match appears by itself.
+- **Known channels** added for The Athletic FC Podcast, Football Ramble,
+  The Rest Is Football and Overlap Daily, so their channel upload feeds
+  are checked directly; a channel-name search also surfaces the latest
+  uploads when the YouTube title shares no words with the RSS title.
+- **Length evidence fixed:** the watch page no longer reliably carries
+  the video length, so candidate lengths are now also fetched from
+  search results. Same-day clips/shorts on the right channel can no
+  longer steal a match on upload date alone, and a different-channel
+  video needs a near-exact title to be accepted.
+- Remembered matches are reapplied after feed refreshes (previously a
+  refresh could drop the video badge until the episode was re-scanned).
+- Verified live against the reported episodes: The Athletic FC and
+  Football Ramble now match confidently to the correct videos; The Rest
+  Is Football correctly stays unmatched while its video is not yet
+  posted, and will recheck automatically.
+
 ## v2.10.0 — Episode/Discover details, deeper matching
 - **ℹ️ Episode details** — tap any episode (or ⋯ → Episode details) for
   the full description (fetched in full on demand), length, release
