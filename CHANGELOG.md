@@ -1,5 +1,26 @@
 # Cast Tube Pods changelog
 
+## v2.13.0 — Picker shows the right podcast, consistent buttons
+- **Fixed: "Which is the video?" showed the same list for every
+  podcast.** Candidate videos lived in one shared list that background
+  auto-scanning kept overwriting, so tapping Find video on (say) Bad
+  Friends could show The Rest Is Football's videos — complete with that
+  podcast's "✓ right channel / ✓ title matches" reasons. Candidates are
+  now kept per-request: background scans can never touch a manual
+  picker, a failed search can never leave a previous podcast's list
+  behind, every candidate is re-scored against the episode you tapped,
+  and the picker header names the podcast and episode being matched.
+  One failed YouTube search no longer abandons the remaining searches.
+- **Consistent episode buttons:** every episode card now uses the same
+  two equal-width rows — ▶ Play audio / ▶ Find video, then
+  ⬇ Download / ⋯ More — on every screen size. Previously wider phones
+  squeezed everything into one row, truncating "Find video" to
+  "Find vid…" and clipping the ⋯ button to a blank circle. The header
+  🎨 themes button no longer collapses to "…" either.
+- Verified live: searches for the reported episodes (Bad Friends
+  "Felipe Navidad", Chris DeMakes Ep. 333, Modern Wisdom / Jonny
+  Thomson) return the correct channels and videos.
+
 ## v2.12.0 — Smarter picker, advert-aware sync, polished finish
 - **▶ "Which is the video?" picker improved:** up to eight candidates,
   junk-filtered and re-ranked the way a person would judge them — right
