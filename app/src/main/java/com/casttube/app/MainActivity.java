@@ -221,6 +221,10 @@ public class MainActivity extends Activity{
   if(PlaybackService.episode()!=null){curEp=PlaybackService.episode();curSub=PlaybackService.podcast();syncPlayer();tick();}
   NewEpisodeReceiver.schedule(this);showStartScreen();handleIntent(getIntent());checkForUpdate(false);
   h.postDelayed(this::maybeBatteryPrompt,1800);
+  if(!prefs().getBoolean("welcomeSeen",false)){prefs().edit().putBoolean("welcomeSeen",true).apply();
+   h.postDelayed(()->new AlertDialog.Builder(this).setTitle("Welcome to CastSwitch")
+    .setMessage("Listen here. Watch there.\n\n• Subscribe to podcasts, tap Watch video to continue on YouTube at your exact place.\n• Back to CastSwitch notification: tap Type time and type e.g. 24 or 13:32 to resume audio exactly there.\n• Android Auto, downloads, favourites and Continue included.\n• Updates are checked from GitHub in the background.\n\nCastSwitch is free. If it helps, please consider donating via Buy Me a Coffee in Settings.")
+    .setPositiveButton("Get started",null).show(),1200);}
   if(getIntent()!=null&&getIntent().getBooleanExtra("cleanupPrompt",false))
    h.postDelayed(this::cleanupDialog,600);
   if(feedRefreshDue()
@@ -776,7 +780,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.61.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.62.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1593,7 +1597,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.61.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.62.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
