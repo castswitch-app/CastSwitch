@@ -1,3 +1,9 @@
+## v2.30.0
+- Consolidated: Podnews/channel discovery retry on manual Find, whole-token brand match, learned channel hint, native-video alternate preference/reset, playback stall watchdog + current-position retry/download fallback, search in Add, HLS native video.
+
+## v2.29.0
+- Matching fix for channels like Podnews: distinctive brand-token channel discovery (Podnews Daily -> Podnews podcasting news, @podnews handle), exact episode-title query first on manual Find, manual Find bypasses search backoff once. Native RSS video in feed takes priority.
+
 ## v2.28.0
 - Search podcasts added to Add / Import as well as Discover.
 
