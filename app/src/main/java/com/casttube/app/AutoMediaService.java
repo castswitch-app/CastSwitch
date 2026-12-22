@@ -1,17 +1,3 @@
-/*
- * Pod Tube — listen to the podcast, watch the video, never lose your place.
- * Copyright (C) 2026 Pod Tube contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 package com.casttube.app;
 import android.content.*;import android.media.*;import android.media.browse.*;import android.service.media.*;
 import android.media.session.*;import android.net.Uri;import android.os.*;
@@ -54,16 +40,43 @@ public class AutoMediaService extends MediaBrowserService{
  public void onLoadChildren(String parentId,Result<List<MediaBrowser.MediaItem>> result){
   List<MediaBrowser.MediaItem> out=new ArrayList<>();
   try{JSONArray subs=subs(this);
+   SharedPreferences prefs=getSharedPreferences("casttube",MODE_PRIVATE);
+   JSONObject fav=new JSONObject(prefs.getString("favourites","{}"));
+   JSONObject prog=new JSONObject(prefs.getString("progress","{}"));
    if("root".equals(parentId)){
+    String[][] secs={{"latest","Latest episodes"},{"favourites","Favourites"},{"downloads","Downloads"},{"continue","Continue"},{"library","Library"}};
+    for(String[] sec:secs){MediaDescription.Builder b=new MediaDescription.Builder()
+      .setMediaId("sec:"+sec[0]).setTitle(sec[1]);
+     out.add(new MediaBrowser.MediaItem(b.build(),MediaBrowser.MediaItem.FLAG_BROWSABLE));}
+   }else if(parentId.equals("sec:library")){
     for(int i=0;i<subs.length();i++){JSONObject s=subs.optJSONObject(i);
      MediaDescription.Builder b=new MediaDescription.Builder()
-      .setMediaId("pod:"+md5(s.optString("feed")))
-      .setTitle(s.optString("title"))
+      .setMediaId("pod:"+md5(s.optString("feed"))).setTitle(s.optString("title"))
       .setSubtitle(s.optString("author"));
-     if(!s.optString("art").isEmpty())
-      try{b.setIconUri(Uri.parse(s.optString("art")));}catch(Exception e){}
-     out.add(new MediaBrowser.MediaItem(b.build(),
-      MediaBrowser.MediaItem.FLAG_BROWSABLE));}
+     if(!s.optString("art").isEmpty())try{b.setIconUri(Uri.parse(s.optString("art")));}catch(Exception e){}
+     out.add(new MediaBrowser.MediaItem(b.build(),MediaBrowser.MediaItem.FLAG_BROWSABLE));}
+   }else if(parentId.startsWith("sec:")){
+    String sec=parentId.substring(4);
+    List<Object[]> eps=new ArrayList<>();
+    for(int i=0;i<subs.length();i++){JSONObject s=subs.optJSONObject(i);
+     JSONArray ea=s.optJSONArray("eps");if(ea==null)continue;
+     for(int j=0;j<ea.length();j++){JSONObject ep=ea.optJSONObject(j);
+      if(ep==null||ep.optString("audio").isEmpty())continue;
+      String key=AutoDownloads.epKey(ep);
+      boolean keep=sec.equals("latest")
+       ||sec.equals("favourites")&&fav.optBoolean(key)
+       ||sec.equals("downloads")&&AutoDownloads.isDownloaded(this,ep)
+       ||sec.equals("continue")&&prog.optInt(key,0)>30;
+      if(keep)eps.add(new Object[]{s,ep,j,ep.optString("date")});}}
+    eps.sort((a,b)->String.valueOf(b[3]).compareTo(String.valueOf(a[3])));
+    for(int n=0;n<Math.min(50,eps.size());n++){JSONObject s=(JSONObject)eps.get(n)[0];
+     JSONObject ep=(JSONObject)eps.get(n)[1];int j=(Integer)eps.get(n)[2];
+     MediaDescription.Builder b=new MediaDescription.Builder()
+      .setMediaId("ep:"+md5(s.optString("feed"))+":"+j)
+      .setTitle(ep.optString("t")).setSubtitle(s.optString("title"));
+     String art=ep.optString("art");if(art.isEmpty())art=s.optString("art");
+     if(!art.isEmpty())try{b.setIconUri(Uri.parse(art));}catch(Exception e){}
+     out.add(new MediaBrowser.MediaItem(b.build(),MediaBrowser.MediaItem.FLAG_PLAYABLE));}
    }else if(parentId.startsWith("pod:")){
     String feedKey=parentId.substring(4);
     for(int i=0;i<subs.length();i++){JSONObject s=subs.optJSONObject(i);
@@ -72,13 +85,11 @@ public class AutoMediaService extends MediaBrowserService{
      for(int j=0;j<Math.min(30,eps.length());j++){JSONObject ep=eps.optJSONObject(j);
       if(ep==null||ep.optString("audio").isEmpty())continue;
       MediaDescription.Builder b=new MediaDescription.Builder()
-       .setMediaId("ep:"+feedKey+":"+j)
-       .setTitle(ep.optString("t"))
+       .setMediaId("ep:"+feedKey+":"+j).setTitle(ep.optString("t"))
        .setSubtitle(s.optString("title"));
       String art=ep.optString("art");if(art.isEmpty())art=s.optString("art");
       if(!art.isEmpty())try{b.setIconUri(Uri.parse(art));}catch(Exception e){}
-      out.add(new MediaBrowser.MediaItem(b.build(),
-       MediaBrowser.MediaItem.FLAG_PLAYABLE));}
+      out.add(new MediaBrowser.MediaItem(b.build(),MediaBrowser.MediaItem.FLAG_PLAYABLE));}
      break;}}
   }catch(Exception e){}
   result.sendResult(out);}
