@@ -1,3 +1,6 @@
+## v2.41.0
+- Consolidated matching/UI update: multi-signal scoring, channel XML/UULF-first discovery, background pre-matching, stable match memory, audio-only detection, Watch & Link launch fix, bottom navigation, compact cards, mini-player YouTube handoff, chapter/sync-offset timestamp alignment, playback stall watchdog.
+
 ## v2.30.0
 - Consolidated: Podnews/channel discovery retry on manual Find, whole-token brand match, learned channel hint, native-video alternate preference/reset, playback stall watchdog + current-position retry/download fallback, search in Add, HLS native video.
 
