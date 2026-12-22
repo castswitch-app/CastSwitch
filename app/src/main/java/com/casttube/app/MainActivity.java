@@ -306,15 +306,15 @@ public class MainActivity extends Activity{
   GradientDrawable miniBg=round(CARD,CARD_RADIUS);miniBg.setStroke(dp(2),ACCENT);mini.setBackground(miniBg);
   LinearLayout.LayoutParams miniLp=new LinearLayout.LayoutParams(-1,-2);miniLp.setMargins(sidePad()-dp(6),dp(6),sidePad()-dp(6),dp(10));mini.setLayoutParams(miniLp);
   mini.setPadding(dp(12),dp(10),dp(12),dp(10));mini.setVisibility(View.GONE);
-  miniAppLogo=new ImageView(this);miniAppLogo.setScaleType(ImageView.ScaleType.CENTER_CROP);roundedArt(miniAppLogo,10);miniAppLogo.setImageResource(R.drawable.logo);int miniSz=tiny()?40:52;mini.addView(miniAppLogo,lp(dp(miniSz),dp(miniSz),0));
+  miniAppLogo=new ImageView(this);miniAppLogo.setScaleType(ImageView.ScaleType.CENTER_CROP);roundedArt(miniAppLogo,10);miniAppLogo.setImageResource(R.drawable.logo);int miniSz=tiny()?40:52;miniAppLogo.setVisibility(View.GONE);mini.addView(miniAppLogo,lp(dp(miniSz),dp(miniSz),0));
   miniArt=new ImageView(this);miniArt.setScaleType(ImageView.ScaleType.CENTER_CROP);roundedArt(miniArt,10);miniArt.setImageResource(R.drawable.logo);LinearLayout.LayoutParams maLp=lp(dp(miniSz),dp(miniSz),0);maLp.leftMargin=dp(6);mini.addView(miniArt,maLp);
   LinearLayout mt=new LinearLayout(this);mt.setOrientation(LinearLayout.VERTICAL);mt.setPadding(dp(10),0,dp(6),0);
   mt.addView(titleTv("▶ NOW PLAYING — tap to open",10,ACCENT,true,1));
   miniTitle=titleTv("",tiny()?13:15,TXT,true,1);miniSub=titleTv("",11,MUT,false,1);mt.addView(miniTitle);mt.addView(miniSub);
   mini.addView(mt,new LinearLayout.LayoutParams(0,-2,1));
-  miniBack=btn("↺10",CARD2);if(tiny())miniBack.setVisibility(View.GONE);miniBack.setTextSize(12);miniBack.setPadding(dp(8),dp(6),dp(8),dp(6));miniBack.setOnClickListener(v->seekByMs(-10000));mini.addView(miniBack);
+  miniBack=btn("-10s",CARD2);if(tiny())miniBack.setVisibility(View.GONE);miniBack.setTextSize(12);miniBack.setPadding(dp(8),dp(6),dp(8),dp(6));miniBack.setOnClickListener(v->seekByMs(-10000));mini.addView(miniBack);
   miniPlay=btn("▶",ACCENT);miniPlay.setTextSize(20);miniPlay.setPadding(dp(14),dp(8),dp(14),dp(8));miniPlay.setOnClickListener(v->togglePlay());mini.addView(miniPlay,lp(-2,-2,dp(4)));
-  miniFwd=btn("30↻",CARD2);if(tiny())miniFwd.setVisibility(View.GONE);miniFwd.setTextSize(12);miniFwd.setPadding(dp(8),dp(6),dp(8),dp(6));miniFwd.setOnClickListener(v->seekByMs(30000));mini.addView(miniFwd);
+  miniFwd=btn("+30s",CARD2);if(tiny())miniFwd.setVisibility(View.GONE);miniFwd.setTextSize(12);miniFwd.setPadding(dp(8),dp(6),dp(8),dp(6));miniFwd.setOnClickListener(v->seekByMs(30000));mini.addView(miniFwd);
   Button miniYt=btn("📺",CARD2);miniYt.setTextSize(16);miniYt.setContentDescription("Watch on YouTube");
   miniYt.setOnClickListener(v->{if(curSub!=null&&curEp!=null)watchVideo(curSub,curEp);});
   mini.addView(miniYt,lp(-2,-2,dp(4)));
@@ -776,7 +776,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.47.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.61.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1593,7 +1593,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.47.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.61.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
@@ -1978,16 +1978,16 @@ public class MainActivity extends Activity{
   pcol.addView(seek,lp(-1,-2,dp(8)));
   timeLab=tv("0:00 / 0:00",12,MUT,false);timeLab.setGravity(Gravity.CENTER);pcol.addView(timeLab);
   LinearLayout ctr=new LinearLayout(this);ctr.setGravity(Gravity.CENTER);ctr.setPadding(0,dp(10),0,dp(10));
-  Button back=btn("↺ 10s",CARD2);back.setTextSize(16);back.setOnClickListener(v->seekByMs(-10000));ctr.addView(back,lp(dp(tiny()?62:76),dp(tiny()?54:64),dp(4)));
+  Button back=btn("-10s",CARD2);back.setTextSize(16);back.setOnClickListener(v->seekByMs(-10000));ctr.addView(back,lp(dp(tiny()?62:76),dp(tiny()?54:64),dp(4)));
   playBtn=btn("▶",ACCENT);playBtn.setTextSize(28);playBtn.setOnClickListener(v->togglePlay());ctr.addView(playBtn,lp(dp(tiny()?80:96),dp(tiny()?60:72),dp(4)));
-  Button fwd=btn("30s ↻",CARD2);fwd.setTextSize(16);fwd.setOnClickListener(v->seekByMs(30000));ctr.addView(fwd,lp(dp(tiny()?62:76),dp(tiny()?54:64),dp(4)));
+  Button fwd=btn("+30s",CARD2);fwd.setTextSize(16);fwd.setOnClickListener(v->seekByMs(30000));ctr.addView(fwd,lp(dp(tiny()?62:76),dp(tiny()?54:64),dp(4)));
   speedBtn=btn(speed+"×",CARD2);speedBtn.setOnClickListener(v->{speed=speed>=2?0.75f:speed+0.25f;speedBtn.setText(speed+"×");prefs().edit().putFloat("defaultSpeed",speed).apply();applySpeed();});ctr.addView(speedBtn,lp(-2,-2,dp(4)));
   pcol.addView(ctr);
   TextView statusLab=titleTv("",12,ACCENT,true,1);statusLab.setGravity(Gravity.CENTER);
   statusLab.setTag("playerStatus");pcol.addView(statusLab);
   LinearLayout tools=new LinearLayout(this);tools.setGravity(Gravity.CENTER);tools.setPadding(0,dp(4),0,dp(4));
   String sleepLab=PlaybackService.sleepLabel();
-  Button sleepB=btn(sleepLab.isEmpty()?"⏰ Sleep timer":sleepLab,CARD2);sleepB.setTextSize(12);
+  Button sleepB=btn("⏰ Sleep",CARD2);sleepB.setTextSize(12);
   sleepB.setOnClickListener(v->sleepTimerDialog());tools.addView(sleepB,lp(-2,-2,dp(3)));
   boolean fav=favourites.optBoolean(epKey(curEp));
   Button favB=btn(fav?"★ Favourite":"☆ Favourite",fav?ACCENT:CARD2);favB.setTextSize(12);
@@ -2037,7 +2037,7 @@ public class MainActivity extends Activity{
     next.setOnClickListener(v->playEpisode(curSub,newer));nav.addView(next,lp(-2,-2,dp(3)));}
    pcol.addView(nav);}
   if(!curEp.optString("video").isEmpty()){LinearLayout c=card(true);c.addView(tv("▶ Video version available",16,ACCENT,true));
-   c.addView(tv("Continue watching at "+fmt(videoSecFor(curSub,curEp,currentSec()))+" — timestamp passed over"+advertNote(curSub,curEp,currentSec())+".",13,MUT,false));
+   c.addView(tv("Continue watching at "+fmt(videoSecFor(curSub,curEp,currentSec()))+" — synced"+advertNote(curSub,curEp,currentSec())+".",13,MUT,false));
    c.addView(tv(matchingDetail(curSub,curEp),12,MUT,false));
    Button wrong=btn(curEp.optString("video").isEmpty()?"▶ Find video":"▶ Wrong video? Change match",CARD2);wrong.setTextSize(12);
    wrong.setOnClickListener(v->changeMatch(curSub,curEp));c.addView(wrong,lp(-1,-2,dp(4)));}
@@ -2184,7 +2184,7 @@ public class MainActivity extends Activity{
      row.addView(thumb,lp(dp(96),dp(54),0));
      LinearLayout tx=new LinearLayout(this);tx.setOrientation(LinearLayout.VERTICAL);
      tx.setPadding(dp(12),0,0,0);
-     if(idx==0)tx.addView(titleTv("★ BEST GUESS",10,ACCENT,true,1));
+     if(idx==0&&c.optInt("matchPoints")>=60)tx.addView(titleTv("★ BEST GUESS",10,ACCENT,true,1));
      TextView t=tv(c.optString("title"),14,TXT,true);
      t.setMaxLines(2);t.setEllipsize(TextUtils.TruncateAt.END);tx.addView(t);
      int rss=episodeDuration(s,ep),vd=c.optInt("dur");
@@ -2200,7 +2200,7 @@ public class MainActivity extends Activity{
      if(!diffs.isEmpty())tx.addView(titleTv(diffs,11,ACCENT,true,1));
      String why=pickerReasons(s,ep,c);
      if(!why.isEmpty())tx.addView(titleTv(why,11,ACCENT,true,2));
-     Button useB=btn(idx==0?"★ Watch & Link":"Watch & Link",idx==0?ACCENT:CARD2);
+     Button useB=btn(idx==0&&c.optInt("matchPoints")>=60?"★ Watch & Link":"Watch & Link",idx==0?ACCENT:CARD2);
      useB.setTextSize(12);tx.addView(useB,lp(-1,dp(42),dp(4)));
      row.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
      row.setClickable(true);row.setFocusable(true);
@@ -2440,7 +2440,7 @@ public class MainActivity extends Activity{
  void openVideoDirect(JSONObject s,JSONObject ep,int sec,String vid){
   if(vid==null||vid.isEmpty()){toast("No video linked yet");return;}
   int vsec=videoSecFor(s,ep,sec);
-  prefs().edit().putLong("handoffAt",System.currentTimeMillis()).putInt("handoffSec",vsec).apply();
+  prefs().edit().putBoolean("ytHandoff",true).putLong("handoffAt",System.currentTimeMillis()).putInt("handoffSec",vsec).apply();
   if(curEp!=null&&epKey(curEp).equals(epKey(ep)))pauseIfPlaying();
   showReturnNotification(s,ep,vid,vsec);
   try{Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.youtube.com/watch?v="+vid+"&t="+vsec+"s"));
@@ -2471,7 +2471,7 @@ public class MainActivity extends Activity{
     .setNeutralButton("YouTube Music",(d,w)->openUrl("https://music.youtube.com/search?q="+q))
     .setNegativeButton("Cancel",null).show();return;}
   int vsec=videoSecFor(s,ep,sec);
-  prefs().edit().putLong("handoffAt",System.currentTimeMillis()).putInt("handoffSec",vsec).apply();int off=adOffsetSec(s,ep);
+  prefs().edit().putBoolean("ytHandoff",true).putLong("handoffAt",System.currentTimeMillis()).putInt("handoffSec",vsec).apply();int off=adOffsetSec(s,ep);
   new AlertDialog.Builder(this).setTitle("▶ Continue with video")
    .setMessage("Pick up at "+fmt(vsec)+" on:"
     +(sec>vsec+5?"\n("+advertNote(s,ep,sec).replaceFirst("^, ","")+")":""))
@@ -2558,7 +2558,7 @@ public class MainActivity extends Activity{
     .setContentIntent(make.apply(0)).setAutoCancel(true).setOngoing(true)
     .setOnlyAlertOnce(true).setShowWhen(true).setWhen(start)
     .addAction(R.drawable.logo,"−30s",make.apply(-30))
-    .addAction(R.drawable.logo,"Resume audio",make.apply(0))
+    .addAction(new Notification.Action.Builder(R.drawable.logo,"Type time",PendingIntent.getActivity(this,RETURN_NOTIF_ID+777,new Intent(this,MainActivity.class).setAction("com.casttube.app.RETURN_FROM_YOUTUBE").setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("returnFeed",s.optString("feed")).putExtra("returnEpKey",epKey(ep)).putExtra("returnVideoId",vid).putExtra("returnVideoSec",videoSec).putExtra("returnStartMs",start),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_MUTABLE)).addRemoteInput(new android.app.RemoteInput.Builder("manual_timestamp").setLabel("Enter time (e.g. 24 or 13:32)").build()).build())
     .addAction(R.drawable.logo,"+30s",make.apply(30))
     .setDeleteIntent(dismissPi);
    nm.notify(RETURN_NOTIF_ID,b.build());
@@ -2570,6 +2570,11 @@ public class MainActivity extends Activity{
   long start=i.getLongExtra("returnStartMs",System.currentTimeMillis());
   int elapsed=(int)Math.max(0,(System.currentTimeMillis()-start)/1000);
   int exact=exactVideoSec();int videoSec=Math.max(0,(exact>=0?exact:base+elapsed)+adjust);
+  try{Bundle ri=android.app.RemoteInput.getResultsFromIntent(i);
+   if(ri!=null&&ri.getCharSequence("manual_timestamp")!=null){
+    String[] parts=ri.getCharSequence("manual_timestamp").toString().trim().split(":");
+    int sec=0;for(String part:parts)sec=sec*60+Integer.parseInt(part.replaceAll("[^0-9]",""));
+    if(parts.length==1)sec*=60;if(sec>0)videoSec=sec;}}catch(Exception e){}
   try{((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).cancel(RETURN_NOTIF_ID);}catch(Exception e){}
   for(JSONObject[] pair:allEpisodes()){
    if(feed!=null&&feed.equals(pair[0].optString("feed"))&&key!=null&&key.equals(epKey(pair[1]))){
@@ -2683,6 +2688,9 @@ public class MainActivity extends Activity{
      .setNeutralButton("✨ Search Discover",(d,w)->showDiscover())
      .setNegativeButton("Cancel",null).show();});});}
  long lastResumeScan=0;
+ public void onBackPressed(){if("player".equals(screen)){screen="latest";showLatest();return;}
+  if(!"latest".equals(screen)&&!"continue".equals(screen)&&!"library".equals(screen)&&!"discover".equals(screen)){screen="latest";showLatest();return;}
+  super.onBackPressed();}
  protected void onResume(){super.onResume();reloadDownloads();resumePendingUpdate();applyCachedVideos();refreshScreen();
   try{long ht=prefs().getLong("handoffAt",0);int hs=prefs().getInt("handoffSec",0);
    if(ht>0&&System.currentTimeMillis()-ht>30000&&System.currentTimeMillis()-ht<6*3600000L&&curEp!=null){
@@ -2975,7 +2983,7 @@ public class MainActivity extends Activity{
     double tol=Math.max(180,rss*0.08),hard=Math.max(600,rss*0.25);
     return dev<=tol?1:dev>=hard?0:1-0.9*(dev-tol)/(hard-tol);}}
   return durationScore(rss,vid);}
- String episodeNumber(String t){Matcher m=Pattern.compile("(?i)(?:S\\d+\\s*)?EP?(\\d{1,4})\\b|#\\s*(\\d{1,4})\\b|episode\\s+(\\d{1,4})\\b").matcher(t==null?"":t);
+ String episodeNumber(String t){Matcher m=Pattern.compile("(?i)^\\s*(\\d{1,4})\\s*[-:]|(?:S\\d+\\s*)?EP\\.?\\s*(\\d{1,4})\\b|#\\s*(\\d{1,4})\\b|episode\\s+(\\d{1,4})\\b").matcher(t==null?"":t);
   if(!m.find())return "";for(int i=1;i<=3;i++)if(m.group(i)!=null)return m.group(i);return "";}
  // ---- Generic channel discovery (any podcast, not a hard-coded list) ----
  // Order: channel link in the RSS feed itself -> @handle guessed from
@@ -3639,7 +3647,7 @@ public class MainActivity extends Activity{
      learnChannel(s,cand.optString("channel"),cand.optString("channelId"));break;}}
    matchDiag(s,ep,feedTried,candById.size(),ranked,
     !forcePick&&confidentMatch(ranked)?"auto-matched":"no confident match");
-   if(!forcePick&&confidentMatch(ranked)){
+   if((!forcePick||(!ranked.isEmpty()&&ranked.get(0).optInt("matchPoints")>=85))&&confidentMatch(ranked)){
     JSONObject best=ranked.get(0);
     rememberMatch(s,ep,best,false);
     return best.optString("vid");}
