@@ -1,3 +1,6 @@
+## v2.47.0
+- Android Auto sections: Latest, Favourites, Downloads, Continue, Library. Match persistence and play/pause fixes.
+
 ## v2.41.0
 - Consolidated matching/UI update: multi-signal scoring, channel XML/UULF-first discovery, background pre-matching, stable match memory, audio-only detection, Watch & Link launch fix, bottom navigation, compact cards, mini-player YouTube handoff, chapter/sync-offset timestamp alignment, playback stall watchdog.
 
