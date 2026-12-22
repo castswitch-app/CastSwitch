@@ -775,7 +775,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.28.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.30.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1570,7 +1570,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.28.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.30.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
@@ -1740,7 +1740,7 @@ public class MainActivity extends Activity{
   JSONObject s=new JSONObject();s.put("feed",feed);JSONArray eps=new JSONArray();JSONObject ep=null;boolean inItem=false,inImage=false;String altType="";String tag="";
   int ev=x.getEventType();while(ev!=XmlPullParser.END_DOCUMENT){
    if(ev==XmlPullParser.START_TAG){tag=x.getName();
-    if(tag.equals("item")||tag.equals("entry")){inItem=true;ep=new JSONObject();}
+    if(tag.equals("item")||tag.equals("entry")){inItem=true;ep=new JSONObject();altType="";}
     else if(tag.equals("image")&&!inItem)inImage=true;
     else if(tag.equals("enclosure")&&inItem){String u=x.getAttributeValue(null,"url"),ty=x.getAttributeValue(null,"type");
      if(u!=null){if(ty!=null&&ty.startsWith("video"))ep.put("nativeVideo",u);
@@ -1749,7 +1749,7 @@ public class MainActivity extends Activity{
      altType=x.getAttributeValue(null,"type");if(altType==null)altType="";}
     else if(inItem&&(tag.equals("podcast:source")||tag.endsWith(":source"))){
      String u=x.getAttributeValue(null,"uri");if(u==null)u=x.getAttributeValue(null,"url");
-     if(u!=null){if(altType.startsWith("video")||altType.contains("mpegURL")||u.contains(".m3u8")||u.matches(".*\\.(mp4|m4v|webm|mov)(\\?.*)?"))ep.put("nativeVideo",u);
+     if(u!=null){if(altType.startsWith("video")||altType.contains("mpegURL")||u.contains(".m3u8")||u.matches(".*\\.(mp4|m4v|webm|mov)(\\?.*)?")){String curNv=ep.optString("nativeVideo");if(curNv.isEmpty()||(curNv.contains(".m3u8")&&u.contains(".mp4")))ep.put("nativeVideo",u);}
       else if(altType.startsWith("audio")&&ep.optString("audio").isEmpty())ep.put("audio",u);}}
     else if((tag.equals("media:content")||tag.equals("media:player"))&&inItem){String u=x.getAttributeValue(null,"url"),ty=x.getAttributeValue(null,"type");
      if(u!=null&&(u.contains("youtube")||u.contains("youtu.be")))ep.put("video",u);
@@ -2615,7 +2615,7 @@ public class MainActivity extends Activity{
    {"chris demakes","Chris DeMakes A Podcast"},{"football daily","BBC Football"},
    {"adam buxton","Adam Buxton"},{"casefile","Casefile"},
    {"football cliches","Football Clichés"},{"journey through time","Journey Through Time"},
-   {"finding freedom","Peter Crone"}};
+   {"finding freedom","Peter Crone"},{"podnews","Podnews podcasting news"}};
   for(String[] m:map)if(n.contains(m[0]))return m[1];return null;}
  String cleanEpTitle(JSONObject s,JSONObject ep){String t=ep.optString("t");
   // Strip series/episode prefixes ("S11 EP15: ") and "(Video Edition)" —
@@ -2879,6 +2879,8 @@ public class MainActivity extends Activity{
   double both=Math.min(containment(tokens(s.optString("title")),tokens(chan)),
                        containment(tokens(chan),tokens(s.optString("title"))));
   if(both>=0.8)return chan;
+  // Distinctive brand token: "Podnews Daily" -> "Podnews podcasting news".
+  String[] pt=pod.split(" ");if(pt.length>0&&pt[0].length()>=5&&(" "+c+" ").contains(" "+pt[0]+" "))return chan;
   if(!auth.isEmpty()){
    double ab=Math.min(containment(tokens(s.optString("author")),tokens(chan)),
                       containment(tokens(chan),tokens(s.optString("author"))));
@@ -2905,7 +2907,9 @@ public class MainActivity extends Activity{
    String compact=base.replaceAll("[^A-Za-z0-9]","");
    if(compact.length()>=3)handles.add(compact);
    String noThe=base.replaceAll("(?i)^the\\s+","").replaceAll("[^A-Za-z0-9]","");
-   if(noThe.length()>=3&&!handles.contains(noThe))handles.add(noThe);}
+   if(noThe.length()>=3&&!handles.contains(noThe))handles.add(noThe);
+   String first=base.trim().split("\\s+")[0].replaceAll("[^A-Za-z0-9]","");
+   if(first.length()>=5&&!handles.contains(first))handles.add(first);}
   for(String h:new LinkedHashSet<>(handles)){
    try{String page=ytFetch("https://www.youtube.com/@"+h+"?hl=en&gl=GB",null);
     Matcher bm=Pattern.compile("\"channelId\":\"(UC[A-Za-z0-9_-]{22})\"").matcher(page);
@@ -3355,7 +3359,8 @@ public class MainActivity extends Activity{
  // Background scans pass null and can never touch a manual picker.
  String findVideo(JSONObject s,JSONObject ep,boolean force,boolean forcePick,
                   List<JSONObject> pickerOut){
-  if(pickerOut!=null)pickerOut.clear();
+  if(pickerOut!=null){pickerOut.clear();ytSearchFailUntil=0;
+   synchronized(resolveTried){resolveTried.remove(md5(s.optString("feed")));}}
   String key=epKey(ep);JSONObject cached=videoCache.optJSONObject(key);
   if(!forcePick&&cached!=null&&!cached.optString("vid").isEmpty()){applyVideo(ep,cached);return cached.optString("vid");}
   if(!force&&cached!=null&&cached.optBoolean("none")
@@ -3363,7 +3368,9 @@ public class MainActivity extends Activity{
   Map<String,JSONObject> candById=new LinkedHashMap<>();
   try{
    String known=knownChannel(s.optString("title"));
-   String channelHint=known!=null?known:s.optString("title");
+   JSONObject learnedHint=channelCache.optJSONObject(md5(s.optString("feed")));
+   String channelHint=known!=null?known:(learnedHint!=null&&!learnedHint.optString("channel").isEmpty()
+     ?learnedHint.optString("channel"):s.optString("title"));
    String epTitle=cleanEpTitle(s,ep);
    Set<String> epTok=tokens(epTitle);epTok.removeAll(tokens(s.optString("title")));
    if(epTok.size()<3)epTok=tokens(ep.optString("t"));
@@ -3387,6 +3394,7 @@ public class MainActivity extends Activity{
     for(String w:norm(epTitle).split(" "))
      if(w.length()>2&&!tokens(channelHint).contains(w)&&!tw.contains(w)
         &&!w.matches(".*(.)\\1{3,}.*"))tw.add(w);
+    if(pickerOut!=null){ytSearchFailUntil=0;queries.add(epTitle);}
     if(!tw.isEmpty())queries.add(channelHint+" "
      +String.join(" ",tw.subList(0,Math.min(6,tw.size()))));
     queries.add(channelHint+" "+epTitle);

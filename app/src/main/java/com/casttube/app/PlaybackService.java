@@ -31,7 +31,7 @@ public class PlaybackService extends Service{
  ExoPlayer exo;JSONObject curEp,curSub;String epKey="";float speed=1f;
  MediaSession session;Handler h=new Handler(Looper.getMainLooper());
  Bitmap art;String artUrl="";ExecutorService ex=Executors.newSingleThreadExecutor();
- boolean prepared=false;int loadGen=0,retryCount=0,lastPosSec=0;String lastSrc="";
+ boolean prepared=false;long stallSince=0;int stallPos=-1;int loadGen=0,retryCount=0,lastPosSec=0;String lastSrc="";
  static volatile String lastError="",status="";static volatile long sleepEndsAt=0;
  static volatile boolean sleepEndEpisode=false;Runnable sleepRun=null;
  /** Minimal facade so MainActivity keeps its old mp.* calls. */
@@ -89,7 +89,15 @@ public class PlaybackService extends Service{
     public void onPlayerError(PlaybackException err){onError(err);}});
   }catch(Throwable t){lastError="Player failed to start: "+t.getMessage();}
   h.postDelayed(new Runnable(){public void run(){
-   try{if(prepared&&isPlaying()){saveProgress();updateState();}}catch(Exception e){}
+   try{if(prepared&&isPlaying()){lastPosSec=(int)(exo.getCurrentPosition()/1000);saveProgress();updateState();}
+    // Stall watchdog: buffering with playWhenReady and position stuck >20s -> retry current
+    if(exo!=null&&exo.getPlayWhenReady()&&exo.getPlaybackState()==Player.STATE_BUFFERING){
+     long now=System.currentTimeMillis();int pos=(int)(exo.getCurrentPosition()/1000);
+     if(stallSince==0||pos!=stallPos){stallSince=now;stallPos=pos;}
+     else if(now-stallSince>20000&&retryCount<3){stallSince=0;retryCount++;status="Reconnecting…";
+      Uri uri=lastSrc.startsWith("http")?Uri.parse(lastSrc):Uri.fromFile(new File(lastSrc));
+      exo.setMediaItem(MediaItem.fromUri(uri),Math.max(0,pos)*1000L);exo.prepare();exo.play();}}
+    else stallSince=0;}catch(Exception e){}
    h.postDelayed(this,15000);}},15000);}
  public int onStartCommand(Intent intent,int flags,int startId){
   try{startForeground(NOTIF_ID,buildNotification());}
@@ -141,7 +149,7 @@ public class PlaybackService extends Service{
    return;}
   if(retryCount<2&&lastSrc!=null&&lastSrc.startsWith("http")){retryCount++;
    status="Streaming failed — downloading episode…";notifyUi();
-   final int gen=loadGen;final String src=lastSrc;final int pos=lastPosSec;
+   final int gen=loadGen;final String src=lastSrc;int pos0=lastPosSec;try{int cur=(int)(exo.getCurrentPosition()/1000);if(cur>2)pos0=cur;}catch(Exception e){}final int pos=pos0;
    ex.execute(()->{File f=downloadToCache(src);
     h.post(()->{if(gen!=loadGen)return;
      if(f!=null&&f.length()>10000){status="";try{
