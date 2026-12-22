@@ -83,7 +83,7 @@ public class MainActivity extends Activity{
  JSONObject progress=new JSONObject(),downloads=new JSONObject(),videoCache=new JSONObject(),channelCache=new JSONObject(),playCounts=new JSONObject(),favourites=new JSONObject(),played=new JSONObject(),favPods=new JSONObject();
  JSONArray queue=new JSONArray();
  String sortMode="latest",searchQuery="";boolean favouritesOnly=false;Runnable sleepRunnable=null;
- ExecutorService scanEx=Executors.newSingleThreadExecutor();Set<String> scanning=Collections.synchronizedSet(new HashSet<>());String screen="home";JSONObject screenSub=null;
+ ExecutorService scanEx=Executors.newFixedThreadPool(2);Set<String> scanning=Collections.synchronizedSet(new HashSet<>());String screen="home";JSONObject screenSub=null;
  PlaybackService.Facade mp;JSONObject curEp,curSub;Handler h=new Handler(Looper.getMainLooper());SeekBar seek;TextView timeLab,nowTitle,nowSub;Button playBtn,speedBtn;float speed=1f;boolean seeking=false;
  ExecutorService ex=Executors.newFixedThreadPool(4);
  // Bounded artwork cache (~12MB) — full-size podcast art was OOM-crashing the app.
@@ -292,27 +292,14 @@ public class MainActivity extends Activity{
    Button themesBtn=btn("🎨",CARD2);themesBtn.setTextSize(18);themesBtn.setContentDescription("Themes");
    themesBtn.setPadding(dp(2),dp(8),dp(2),dp(8));themesBtn.setEllipsize(null);
    themesBtn.setOnClickListener(v->showThemes());head.addView(themesBtn,lp(dp(52),dp(44),dp(4)));}
+  Button addBtn=btn("+",ACCENT);addBtn.setTextSize(20);addBtn.setContentDescription("Add podcast");
+  addBtn.setPadding(dp(2),dp(8),dp(2),dp(8));addBtn.setOnClickListener(v->showAdd());
+  head.addView(addBtn,lp(dp(52),dp(44),dp(4)));
   Button gear=btn("⚙",CARD2);gear.setTextSize(18);gear.setContentDescription("Settings");
   gear.setPadding(dp(2),dp(8),dp(2),dp(8));gear.setEllipsize(null);
   gear.setOnClickListener(v->showSettings());head.addView(gear,lp(dp(52),dp(44),dp(4)));
   root.addView(head);
-  tabBtns.clear();LinearLayout tabs=new LinearLayout(this);
-  tabs.setPadding(sidePad()-dp(4),dp(4),sidePad()-dp(4),dp(4));
-  String[] names={"Home","Continue","Latest","Library","Downloads","Discover","Add"};
-  // Seven readable tabs: they share the width on foldable/tablet and
-  // scroll sideways on a phone instead of squeezing labels to nothing.
-  int tabW=Math.max(tiny()?80:92,(widthDp()-24)/names.length);
-  for(int i=0;i<names.length;i++){final int idx=i;Button t=btn(names[i],CARD2);
-   t.setTextSize(tiny()?11:compact()?12:14);
-   t.setPadding(dp(2),dp(9),dp(2),dp(9));t.setMinHeight(dp(42));
-   t.setOnClickListener(v->{if(idx==0)showHome();else if(idx==1)showContinue();
-    else if(idx==2)showLatest();else if(idx==3)showLibrary();
-    else if(idx==4)showDownloads();else if(idx==5)showDiscover();else showAdd();});
-   LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(tabW),-2);
-   p.setMargins(dp(3),0,dp(3),0);tabs.addView(t,p);tabBtns.add(t);}
-  HorizontalScrollView tabScroll=new HorizontalScrollView(this);
-  tabScroll.setHorizontalScrollBarEnabled(false);tabScroll.setFillViewport(true);
-  tabScroll.addView(tabs);root.addView(tabScroll);
+  tabBtns.clear();
   ScrollView sv=new ScrollView(this);content=new RespLayout();content.setPadding(sidePad(),dp(8),sidePad(),dp(16));sv.addView(content);
   root.addView(sv,new LinearLayout.LayoutParams(-1,0,1));
   mini=new LinearLayout(this);mini.setOrientation(LinearLayout.HORIZONTAL);mini.setGravity(Gravity.CENTER_VERTICAL);
@@ -328,11 +315,23 @@ public class MainActivity extends Activity{
   miniBack=btn("↺10",CARD2);if(tiny())miniBack.setVisibility(View.GONE);miniBack.setTextSize(12);miniBack.setPadding(dp(8),dp(6),dp(8),dp(6));miniBack.setOnClickListener(v->seekByMs(-10000));mini.addView(miniBack);
   miniPlay=btn("▶",ACCENT);miniPlay.setTextSize(20);miniPlay.setPadding(dp(14),dp(8),dp(14),dp(8));miniPlay.setOnClickListener(v->togglePlay());mini.addView(miniPlay,lp(-2,-2,dp(4)));
   miniFwd=btn("30↻",CARD2);if(tiny())miniFwd.setVisibility(View.GONE);miniFwd.setTextSize(12);miniFwd.setPadding(dp(8),dp(6),dp(8),dp(6));miniFwd.setOnClickListener(v->seekByMs(30000));mini.addView(miniFwd);
+  Button miniYt=btn("📺",CARD2);miniYt.setTextSize(16);miniYt.setContentDescription("Watch on YouTube");
+  miniYt.setOnClickListener(v->{if(curSub!=null&&curEp!=null)watchVideo(curSub,curEp);});
+  mini.addView(miniYt,lp(-2,-2,dp(4)));
   mini.setOnClickListener(v->showPlayer());
-  root.addView(mini);setContentView(root);
+  root.addView(mini);
+  LinearLayout bottomNav=new LinearLayout(this);bottomNav.setPadding(dp(6),dp(4),dp(6),dp(8));
+  String[] navNames={"Latest","Continue","Library","Discover"};
+  for(int i=0;i<navNames.length;i++){final int idx=i;Button t=btn(navNames[i],CARD2);
+   t.setTextSize(12);t.setPadding(dp(2),dp(9),dp(2),dp(9));
+   t.setOnClickListener(v->{if(idx==0)showLatest();else if(idx==1)showContinue();
+    else if(idx==2)showLibrary();else showDiscover();});
+   LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(0,-2,1);np.setMargins(dp(3),0,dp(3),0);
+   bottomNav.addView(t,np);tabBtns.add(t);}
+  root.addView(bottomNav);setContentView(root);
  }
  void clear(){content.removeAllViews();
-  String[] order={"home","continue","latest","library","downloads","discover","add"};
+  String[] order={"latest","continue","library","discover"};
   for(int i=0;i<tabBtns.size()&&i<order.length;i++){Button t=tabBtns.get(i);
    boolean sel=order[i].equals(screen);t.setBackground(round(sel?ACCENT:CARD2,BTN_RADIUS));
    t.setTextColor(onColor(sel?ACCENT:CARD2));}}
@@ -557,7 +556,7 @@ public class MainActivity extends Activity{
    .replace("&nbsp;"," ").replace("&amp;","&").replace("&quot;","\"")
    .replace("&#39;","'").replace("&apos;","'")
    .replace("&lt;","<").replace("&gt;",">");
-  t=t.replaceAll("[ \\t]+"," ").replaceAll(" *\\n *","\n")
+  t=t.replaceAll("https?://\\S+","").replaceAll("(?i)\\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\\s+\\d{1,2}\\s+\\w{3,9}\\s+\\d{4}.*?(GMT|UTC|[+-]\\d{4})","").replaceAll("[ \\t]+"," ").replaceAll(" *\\n *","\n")
      .replaceAll("\\n{3,}","\n\n").trim();
   return t;}
  String fullDate(String raw){long t=parseDate(raw);if(t<=0)return raw==null?"":raw.trim();
@@ -775,7 +774,7 @@ public class MainActivity extends Activity{
       prefs().edit().putBoolean("batteryPromptDone",true).apply())
     .show();
   }catch(Exception e){}}
- String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.30.0";}}
+ String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "2.41.0";}}
  int cmpVersion(String a,String b){String[] x=a.replaceAll("[^0-9.]","").split("\\."),y=b.replaceAll("[^0-9.]","").split("\\.");
   for(int i=0;i<Math.max(x.length,y.length);i++){int xi=i<x.length&&!x[i].isEmpty()?Integer.parseInt(x[i]):0;
    int yi=i<y.length&&!y[i].isEmpty()?Integer.parseInt(y[i]):0;if(xi!=yi)return Integer.compare(xi,yi);}return 0;}
@@ -1204,10 +1203,7 @@ public class MainActivity extends Activity{
    LinearLayout tx=new LinearLayout(this);tx.setOrientation(LinearLayout.VERTICAL);tx.setPadding(dp(12),0,0,0);tx.addView(titleTv((isFavPod(s)?"★ ":"")+s.optString("title"),16,TXT,true,1));
    int vc=0;JSONArray e=s.optJSONArray("eps");if(e!=null)for(int j=0;j<e.length();j++)if(!e.optJSONObject(j).optString("video").isEmpty())vc++;
    tx.addView(titleTv((playsOfPod(s)>0?"🔥 "+playsOfPod(s)+" plays  •  ":"")+(e==null?0:e.length())+" episodes"+(vc>0?"  •  ▶ "+vc+" with video":""),12,vc>0?ACCENT:MUT,vc>0,1));row.addView(tx,new LinearLayout.LayoutParams(0,-2,1));c.addView(row);
-   c.setOnClickListener(v->showPodcast(s));
-   Button share=btn("⬆ Share podcast + app link",CARD2);share.setTextSize(11);
-   share.setOnClickListener(v->sharePod(s,null));c.addView(share,lp(-2,-2,dp(4)));
-   Button un=btn("Unsubscribe",CARD2);un.setTextSize(11);un.setOnClickListener(v->{JSONArray n=new JSONArray();for(int k=0;k<subs.length();k++)if(subs.optJSONObject(k)!=s)n.put(subs.optJSONObject(k));subs=n;save();showLibrary();});c.addView(un,lp(-2,-2,dp(4)));}
+   c.setOnClickListener(v->showPodcast(s));}
  }
  void showPodcast(JSONObject s){screen="podcast";if(screenSub!=s)podcastLimit=50;screenSub=s;clear();scanPodcast(s,6);
   heading(s.optString("title"),s.optString("author").isEmpty()?null:s.optString("author"));
@@ -1227,6 +1223,16 @@ public class MainActivity extends Activity{
   content.addView(favP,lp(-1,-2,dp(4)));
   Button shareP=btn("⬆ Share podcast + app link",CARD2);
   shareP.setOnClickListener(v->sharePod(s,null));content.addView(shareP,lp(-1,-2,dp(4)));
+  Button linkCh=btn("▶ Link YouTube Channel / Playlist",CARD2);
+  linkCh.setOnClickListener(v->{JSONArray ea=s.optJSONArray("eps");
+   linkChannelDialog(s,ea!=null&&ea.length()>0?ea.optJSONObject(0):new JSONObject(),0);});
+  content.addView(linkCh,lp(-1,-2,dp(4)));
+  Button aoBtn=btn(audioOnly(s)?"🎧 Audio-only ✓ — tap to unmark":"Mark as Audio-Only",CARD2);
+  aoBtn.setOnClickListener(v->{try{JSONObject l=channelCache.optJSONObject(md5(s.optString("feed")));
+   if(l==null)l=new JSONObject();l.put("youtubeStatus",audioOnly(s)?"unknown":"audio_only");
+   l.put("youtubeCheckedAt",System.currentTimeMillis());channelCache.put(md5(s.optString("feed")),l);save();}catch(Exception e){}
+   showPodcast(s);});
+  content.addView(aoBtn,lp(-1,-2,dp(4)));
   JSONArray e=s.optJSONArray("eps");if(e==null)return;
   // Cap rows: building a view per episode (feeds run to 1000s) froze the UI.
   int lim=Math.min(podcastLimit,e.length());
@@ -1234,6 +1240,10 @@ public class MainActivity extends Activity{
   if(e.length()>lim){Button more=btn("Show more episodes ("+(e.length()-lim)+" more)",CARD2);
    more.setOnClickListener(v->{podcastLimit+=50;showPodcast(s);});
    content.addView(more,lp(-1,-2,dp(6)));}}
+ boolean audioOnly(JSONObject s){String f=(s.optString("feed")+" "+s.optString("link")).toLowerCase(Locale.UK);
+  if(f.contains("bbci.co.uk")||f.contains("bbc.co.uk/sounds"))return true;
+  JSONObject l=channelCache.optJSONObject(md5(s.optString("feed")));
+  return l!=null&&"audio_only".equals(l.optString("youtubeStatus"));}
  void episodeRow(JSONObject s,JSONObject ep){
   LinearLayout c=card();LinearLayout row=new LinearLayout(this);
   ImageView iv=new ImageView(this);iv.setScaleType(ImageView.ScaleType.CENTER_CROP);roundedArt(iv,12);artInto(iv,artOf(ep,s));int eArt=narrowCard()?44:56;row.addView(iv,lp(dp(eArt),dp(eArt),0));
@@ -1251,18 +1261,23 @@ public class MainActivity extends Activity{
   // Always the same two equal-width rows, on every screen size. The old
   // single row on wider phones squeezed the labels ("Find vid…") and
   // clipped the ⋯ button to a blank circle.
-  Button play=btn("▶ Play audio",ACCENT);play.setOnClickListener(v->playEpisode(s,ep));
-  Button dlb=btn(dl?"🗑 Remove download":"⬇ Download",CARD2);dlb.setOnClickListener(v->{if(dl)deleteDownload(ep);else downloadEpisode(s,ep);});
-  Button vid=btn(ep.optString("video").isEmpty()?"▶ Find video":"▶ Watch video",CARD2);vid.setOnClickListener(v->watchVideo(s,ep));
-  Button more=btn("⋯ More",CARD2);more.setOnClickListener(v->episodeMenu(s,ep));
+  Button play=btn("▶ Play",ACCENT);play.setOnClickListener(v->playEpisode(s,ep));
+  Button dlb=btn(dl?"🗑":"↓",CARD2);dlb.setOnClickListener(v->{if(dl)deleteDownload(ep);else downloadEpisode(s,ep);});
+  boolean ao=audioOnly(s)&&ep.optString("video").isEmpty();
+  Button vid=btn(ao?"🎧 Audio only":ep.optString("video").isEmpty()?"Find video":"📺 Watch video",ep.optString("video").isEmpty()?CARD2:ACCENT);
+  vid.setOnClickListener(v->{if(ao)new AlertDialog.Builder(this).setTitle(s.optString("title"))
+    .setMessage("Appears to be audio-only. Search anyway or link a YouTube channel?")
+    .setPositiveButton("Search Anyway",(d,w)->watchVideo(s,ep))
+    .setNeutralButton("Link Channel",(d,w)->linkChannelDialog(s,ep,0))
+    .setNegativeButton("Close",null).show();else watchVideo(s,ep);});
+  Button more=btn("⋮",CARD2);more.setOnClickListener(v->episodeMenu(s,ep));
   for(Button b:new Button[]{play,dlb,vid,more}){
    b.setTextSize(13);b.setPadding(dp(6),dp(8),dp(6),dp(8));b.setEllipsize(null);}
   LinearLayout r1=new LinearLayout(this);r1.setPadding(0,dp(8),0,0);
   r1.addView(play,new LinearLayout.LayoutParams(0,-2,1));
   LinearLayout.LayoutParams vp=new LinearLayout.LayoutParams(0,-2,1);vp.leftMargin=dp(6);r1.addView(vid,vp);c.addView(r1);
-  LinearLayout r2=new LinearLayout(this);r2.setPadding(0,dp(6),0,0);
-  r2.addView(dlb,new LinearLayout.LayoutParams(0,-2,1));
-  LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(0,-2,1);mp.leftMargin=dp(6);r2.addView(more,mp);c.addView(r2);
+  LinearLayout.LayoutParams dp2=new LinearLayout.LayoutParams(dp(52),-2);dp2.leftMargin=dp(6);r1.addView(dlb,dp2);
+  LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(dp(52),-2);mp.leftMargin=dp(6);r1.addView(more,mp);
   c.setOnClickListener(v->episodeDetail(s,ep));
  }
  void showDownloads(){screen="downloads";screenSub=null;clear();
@@ -1570,7 +1585,7 @@ public class MainActivity extends Activity{
   c5.addView(opml,lp(-1,-2,dp(4)));
   // About
   LinearLayout c6=card(true);c6.addView(tv("About",17,TXT,true));
-  c6.addView(tv("CastSwitch v2.30.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
+  c6.addView(tv("CastSwitch v2.41.0 — listen here, watch there, pick up exactly where you left off.",13,MUT,false));
   String diag=prefs().getString("matchDiag","");
   if(!diag.isEmpty())c6.addView(tv("Last video match check: "+diag,11,MUT,false));
   Button stats=btn("📊 Your stats",CARD2);stats.setOnClickListener(v->statsDialog());
@@ -1722,20 +1737,21 @@ public class MainActivity extends Activity{
     toast("Restore complete ✓ "+addedF+" podcasts added"
      +(skippedF>0?", "+skippedF+" skipped":"")+" • settings restored");});});}
  // ---------- Data ----------
+ String altEpKey(JSONObject ep){return md5(norm(ep.optString("t"))+"_"+ep.optString("date"));}
  String epKey(JSONObject ep){String k=epKeyCache.get(ep);if(k!=null)return k;
   String g=ep.optString("guid");if(g.isEmpty())g=ep.optString("audio")+ep.optString("t");
   k=md5(g);epKeyCache.put(ep,k);return k;}
  String md5(String s){String hit=md5Cache.get(s);if(hit!=null)return hit;String r=md5Raw(s);
   if(md5Cache.size()>4000)md5Cache.clear();md5Cache.put(s,r);return r;}
  String md5Raw(String s){try{MessageDigest m=MessageDigest.getInstance("MD5");byte[] d=m.digest(s.getBytes("UTF-8"));StringBuilder sb=new StringBuilder();for(byte b:d)sb.append(String.format("%02x",b));return sb.toString();}catch(Exception e){return String.valueOf(s.hashCode());}}
- String httpGet(String u)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(u).openConnection();c.setRequestProperty("User-Agent","CastSwitch/1.0 Android");c.setConnectTimeout(15000);c.setReadTimeout(20000);
+ String httpGet(String u)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(u).openConnection();c.setRequestProperty("User-Agent","CastSwitch/1.0 Android");c.setConnectTimeout(4000);c.setReadTimeout(4000);
   BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"));StringBuilder sb=new StringBuilder();String l;while((l=r.readLine())!=null)sb.append(l);return sb.toString();}
  void subscribe(String feed){if(feed==null||feed.isEmpty()){toast("Paste a feed URL first");return;}toast("Subscribing…");
   ex.execute(()->{try{JSONObject s=fetchFeed(feed);for(int i=0;i<subs.length();i++)if(subs.optJSONObject(i).optString("feed").equals(feed)){toast("Already subscribed");return;}
    try{s.put("added",System.currentTimeMillis());}catch(Exception e){}subs.put(s);saveNow();toast("Subscribed: "+s.optString("title"));runOnUiThread(()->{showLibrary();ensureAutoDownloads(false);});}catch(Exception e){toast("Couldn't load feed: "+e.getMessage());}});}
  JSONObject fetchFeed(String feed)throws Exception{return fetchFeed(feed,1000);}
  JSONObject fetchFeed(String feed,int descLimit)throws Exception{
-  HttpURLConnection c=(HttpURLConnection)new URL(feed).openConnection();c.setRequestProperty("User-Agent","CastSwitch/1.0 Android");c.setConnectTimeout(15000);c.setReadTimeout(20000);
+  HttpURLConnection c=(HttpURLConnection)new URL(feed).openConnection();c.setRequestProperty("User-Agent","CastSwitch/1.0 Android");c.setConnectTimeout(4000);c.setReadTimeout(4000);
   XmlPullParser x=Xml.newPullParser();x.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES,false);x.setInput(c.getInputStream(),"UTF-8");
   JSONObject s=new JSONObject();s.put("feed",feed);JSONArray eps=new JSONArray();JSONObject ep=null;boolean inItem=false,inImage=false;String altType="";String tag="";
   int ev=x.getEventType();while(ev!=XmlPullParser.END_DOCUMENT){
@@ -1986,6 +2002,17 @@ public class MainActivity extends Activity{
    Button findNow=btn("▶ Find video version on YouTube",CARD2);
    findNow.setOnClickListener(v->watchVideo(curSub,curEp));
    pcol.addView(findNow,lp(-1,dp(50),dp(6)));}
+  LinearLayout syncRow=new LinearLayout(this);syncRow.setGravity(Gravity.CENTER);
+  syncRow.addView(tv("Sync offset ",12,MUT,false));
+  Button minus=btn("-30s",CARD2);minus.setTextSize(12);
+  Button plus=btn("+30s",CARD2);plus.setTextSize(12);
+  View.OnClickListener nudge=v->{try{JSONObject l=channelCache.optJSONObject(md5(curSub.optString("feed")));
+   if(l==null)l=new JSONObject();int cur=l.optInt("syncOffsetSec",0)+(v==plus?-30:30);
+   l.put("syncOffsetSec",cur);channelCache.put(md5(curSub.optString("feed")),l);save();
+   toast("Sync offset "+cur+"s saved for this podcast");showPlayer();}catch(Exception e){}};
+  minus.setOnClickListener(nudge);plus.setOnClickListener(nudge);
+  syncRow.addView(minus,lp(-2,-2,dp(3)));syncRow.addView(plus,lp(-2,-2,dp(3)));
+  pcol.addView(syncRow,lp(-1,-2,dp(4)));
   // Previous / next episode in this podcast
   JSONArray epsArr=curSub==null?null:curSub.optJSONArray("eps");int curIdx=-1;
   if(epsArr!=null)for(int j=0;j<epsArr.length();j++)
@@ -2080,6 +2107,36 @@ public class MainActivity extends Activity{
   if(title>=0.6)r.add("✓ title matches");
   else if(title>=0.3)r.add("title partly matches");
   return String.join("  •  ",r);}
+ void linkChannelDialog(JSONObject s,JSONObject ep,int sec){
+  h.postDelayed(()->linkChannelDialogNow(s,ep,sec),350);}
+ void linkChannelDialogNow(JSONObject s,JSONObject ep,int sec){
+  EditText in=new EditText(this);in.setFocusable(true);in.setFocusableInTouchMode(true);in.setHint("Paste YouTube channel / @handle / video URL");
+  new AlertDialog.Builder(this).setTitle("Link YouTube Channel / Paste URL").setView(in)
+   .setPositiveButton("Link", (d,w)->{String u=in.getText().toString().trim();
+    ex.execute(()->{try{String vid=ytId(u);
+      if(vid!=null){JSONObject c=new JSONObject();c.put("vid",vid);ytVideoDetails(c);
+       runOnUiThread(()->{rememberMatch(s,ep,c,true);openVideoDirect(s,ep,sec);});return;}
+      Matcher plm=Pattern.compile("list=(PL[A-Za-z0-9_-]+)").matcher(u);
+      if(plm.find()){String xml=httpGet("https://www.youtube.com/feeds/videos.xml?playlist_id="+plm.group(1));
+       List<JSONObject> cands=new ArrayList<>();
+       for(String entry:xml.split("<entry>")){Matcher vm=Pattern.compile("<yt:videoId>([A-Za-z0-9_-]{11})</yt:videoId>").matcher(entry);
+        if(!vm.find())continue;JSONObject c=new JSONObject();c.put("vid",vm.group(1));
+        Matcher tm=Pattern.compile("<title>(.*?)</title>",Pattern.DOTALL).matcher(entry);
+        if(tm.find())c.put("title",tm.group(1));c.put("channel",s.optString("title"));cands.add(c);}
+       runOnUiThread(()->fallbackSearch(s,ep,sec,cands));return;}
+      Matcher cm=Pattern.compile("channel/(UC[A-Za-z0-9_-]{22})").matcher(u);
+      String cid=cm.find()?cm.group(1):null;
+      if(cid==null){Matcher hm=Pattern.compile("@([A-Za-z0-9_.-]+)").matcher(u);
+       if(hm.find()){String page=ytFetch("https://www.youtube.com/@"+hm.group(1)+"?hl=en&gl=GB",null);
+        Matcher bm=Pattern.compile("\"channelId\":\"(UC[A-Za-z0-9_-]{22})\"").matcher(page);
+        if(bm.find())cid=bm.group(1);}}
+      if(cid!=null){learnChannel(s,s.optString("title"),cid);
+       List<JSONObject> cands=new ArrayList<>();findVideo(s,ep,true,true,cands);
+       runOnUiThread(()->fallbackSearch(s,ep,sec,cands));}
+      else runOnUiThread(()->toast("Could not resolve that YouTube link"));}
+     catch(Exception e){runOnUiThread(()->toast("Link failed: "+e.getMessage()));}});})
+   .setNegativeButton("Cancel",null).show();
+  in.postDelayed(()->{in.requestFocus();try{android.view.inputmethod.InputMethodManager imm=(android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);imm.showSoftInput(in,android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);}catch(Exception e){}},200);}
  void fallbackSearch(JSONObject s,JSONObject ep,int sec,List<JSONObject> found){
    // Candidates are per-request, never shared: background auto-scanning
    // used to overwrite one global list, so the picker showed another
@@ -2094,11 +2151,11 @@ public class MainActivity extends Activity{
     for(JSONObject c:found)if(scoreCandidate(s,ep,epTitle,epTok,c)>=0)cands.add(c);
     // Never an empty box unless truly nothing was found.
     if(cands.isEmpty())cands.addAll(found);
-    Collections.sort(cands,(a,b)->Double.compare(pickerScore(s,ep,b),pickerScore(s,ep,a)));}
+    Collections.sort(cands,(a,b)->Integer.compare(b.optInt("matchPoints"),a.optInt("matchPoints")));while(cands.size()>5)cands.remove(cands.size()-1);}
    if(!cands.isEmpty()){
     ScrollView sv=new ScrollView(this);
     LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
-    box.setPadding(dp(16),dp(10),dp(16),dp(6));sv.addView(box);
+    box.setPadding(dp(16),dp(10),dp(16),dp(48));sv.addView(box);sv.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(520)));
     box.addView(titleTv(s.optString("title")+" — "+ep.optString("t"),13,ACCENT,true,2));
     box.addView(tv("Tap the right video — or \"None of these\" to search YouTube yourself. Your place ("+fmt(sec)
       +") is carried across, adjusted for adverts, and the match is remembered.",
@@ -2122,10 +2179,15 @@ public class MainActivity extends Activity{
        +(c.optString("publishedText").isEmpty()?"":"  •  "+c.optString("publishedText"))
        +(vd>0?"  •  "+fmt(vd):"")
        +(rss>0&&vd>0?"  •  audio "+(rss>=vd?fmt(rss-vd)+" longer":fmt(vd-rss)+" shorter"):"");
+     long epMsP=parseDate(ep.optString("date")),pubP=c.optLong("publishedMs");
+     String diffs=(c.optInt("matchPoints")>0?c.optInt("matchPoints")+" pts":"")
+       +(epMsP>0&&pubP>0?"  •  "+(pubP>=epMsP?"+":"-")+Math.round(Math.abs(pubP-epMsP)/86400000.0)+" day":"")
+       +(rss>0&&vd>0?"  •  "+(vd>=rss?"+":"-")+fmt(Math.abs(vd-rss)):"");
      tx.addView(titleTv(meta,11,MUT,false,2));
+     if(!diffs.isEmpty())tx.addView(titleTv(diffs,11,ACCENT,true,1));
      String why=pickerReasons(s,ep,c);
      if(!why.isEmpty())tx.addView(titleTv(why,11,ACCENT,true,2));
-     Button useB=btn(idx==0?"★ Use this":"Use this",idx==0?ACCENT:CARD2);
+     Button useB=btn(idx==0?"★ Watch & Link":"Watch & Link",idx==0?ACCENT:CARD2);
      useB.setTextSize(12);tx.addView(useB,lp(-1,dp(42),dp(4)));
      row.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
      row.setClickable(true);row.setFocusable(true);
@@ -2136,10 +2198,10 @@ public class MainActivity extends Activity{
         ex.execute(()->{ytVideoDetails(c);runOnUiThread(()->{
           rememberMatch(s,ep,c,true);
           toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
-          openVideoDirect(s,ep,sec);});});}
+          openVideoDirect(s,ep,sec,c.optString("vid"));});});}
        else{rememberMatch(s,ep,c,true);
         toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
-        openVideoDirect(s,ep,sec);}};
+        openVideoDirect(s,ep,sec,c.optString("vid"));}};
      useB.setOnClickListener(pick);
      row.setOnClickListener(v->{
        if(dlg[0]!=null)dlg[0].dismiss();
@@ -2149,26 +2211,27 @@ public class MainActivity extends Activity{
         ex.execute(()->{ytVideoDetails(c);runOnUiThread(()->{
           rememberMatch(s,ep,c,true);
           toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
-          openVideoDirect(s,ep,sec);});});}
+          openVideoDirect(s,ep,sec,c.optString("vid"));});});}
        else{rememberMatch(s,ep,c,true);
         toast("✓ Remembered — opening at "+fmt(videoSecFor(s,ep,sec)));
-        watchVideoAt(s,ep,sec);}});
+        openVideoDirect(s,ep,sec,c.optString("vid"));}});
      LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,-2);
      rp.setMargins(0,dp(6),0,0);box.addView(row,rp);}
     dlg[0]=new AlertDialog.Builder(this).setTitle("▶ Which is the video?")
      .setView(sv)
      .setPositiveButton("None of these — YouTube",(d,w)->fallbackSearch(s,ep,sec,null))
-     .setNeutralButton("YouTube Music",(d,w)->openUrl("https://music.youtube.com/search?q="
-       +Uri.encode(s.optString("title")+" "+cleanEpTitle(s,ep))))
+     .setNeutralButton("Link Channel",(d,w)->linkChannelDialog(s,ep,sec))
      .setNegativeButton("Cancel",null).create();
     dlg[0].show();
     for(int which:new int[]{AlertDialog.BUTTON_POSITIVE,AlertDialog.BUTTON_NEUTRAL,AlertDialog.BUTTON_NEGATIVE}){
      Button db=dlg[0].getButton(which);if(db!=null)db.setTextColor(ACCENT);}
     return;}
    String q=Uri.encode(s.optString("title")+" "+cleanEpTitle(s,ep));
-   new AlertDialog.Builder(this).setTitle("Find video version").setMessage("No suggestions came back this time — YouTube search may be busy or rate-limiting the app. Search YouTube yourself, or tap Find video again in a minute. (Timestamp "+fmt(sec)+" — add it when the video opens.)")
-    .setPositiveButton("Search YouTube",(d,w)->openUrl("https://www.youtube.com/results?search_query="+q))
-    .setNeutralButton("YouTube Music",(d,w)->openUrl("https://music.youtube.com/search?q="+q))
+   String enQ=episodeNumber(ep.optString("t"));
+   String smartQ=Uri.encode(s.optString("title")+" "+(enQ.isEmpty()?guestPart(cleanEpTitle(s,ep)):enQ));
+   new AlertDialog.Builder(this).setTitle("Find video version").setMessage("No suggestions yet. Link the show's YouTube channel once, or search YouTube. Your timestamp is "+fmt(sec)+" — scrub to it when the video opens.")
+    .setPositiveButton("Search YouTube",(d,w)->openUrl("https://www.youtube.com/results?search_query="+smartQ))
+    .setNeutralButton("Link Channel",(d,w)->linkChannelDialog(s,ep,sec))
     .setNegativeButton("Cancel",null).show();}
  int adOffsetSec(JSONObject s,JSONObject ep){
   JSONObject hit=videoCache.optJSONObject(epKey(ep));
@@ -2245,7 +2308,23 @@ public class MainActivity extends Activity{
      +(breaks.size()==1?"":"s")+" ("+fmt(adj)+" before this point)";
   return ", adjusted for about "+fmt(adj)+" of adverts in the audio version";}
  int videoSecFor(JSONObject s,JSONObject ep,int audioSec){
-  if(audioSec<=0)return audioSec;
+  JSONObject lo=channelCache.optJSONObject(md5(s.optString("feed")));
+  int syncOff=lo==null?0:lo.optInt("syncOffsetSec",0);
+  if(audioSec<=0)return Math.max(0,audioSec-syncOff);
+  // Tier1 chapter alignment: RSS chapters vs YouTube description chapters
+  try{JSONObject hitC=videoCache.optJSONObject(epKey(ep));
+   String ytDesc=hitC==null?"":hitC.optString("desc");
+   JSONArray chs=ep.optJSONArray("chapters");
+   if(chs!=null&&!ytDesc.isEmpty()){
+    java.util.Map<String,Integer> ytCh=new HashMap<>();
+    Matcher cm=Pattern.compile("(?m)^\\s*(?:\\d+:)?(\\d{1,2}):(\\d{2})\\s+(.{3,60})$").matcher(ytDesc);
+    while(cm.find())ytCh.put(norm(cm.group(3)),Integer.parseInt(cm.group(1))*60+Integer.parseInt(cm.group(2)));
+    int bestRss=-1,bestYt=-1;
+    for(int i=0;i<chs.length();i++){JSONArray one=chs.optJSONArray(i);if(one==null)continue;
+     int start=one.optInt(0);String title=norm(one.optString(1));
+     if(start<=audioSec&&start>=bestRss){for(java.util.Map.Entry<String,Integer> e:ytCh.entrySet()){
+      if(containment(tokens(title),tokens(e.getKey()))>=0.5){bestRss=start;bestYt=e.getValue();}}}}
+    if(bestRss>=0&&bestYt>=0)return Math.max(0,bestYt+(audioSec-bestRss)-syncOff);}}catch(Exception e){}
   int off=adOffsetSec(s,ep);
   if(!advAdDetect()){
    if(off==0)return audioSec;
@@ -2284,7 +2363,9 @@ public class MainActivity extends Activity{
    if(videoSecFor(s,ep,mid)<videoSec)lo=mid+1;else hi=mid;}
   return lo;}
  void rememberMatch(JSONObject s,JSONObject ep,JSONObject cand,boolean manual){
-  try{JSONObject hit=new JSONObject();
+  try{if(!manual){java.util.Iterator<String> it=videoCache.keys();while(it.hasNext()){String k=it.next();
+   if(!k.equals(epKey(ep))&&cand.optString("vid").equals(videoCache.optJSONObject(k).optString("vid")))return;}}
+   JSONObject hit=new JSONObject();
    hit.put("vid",cand.optString("vid"));hit.put("channel",cand.optString("channel"));
    hit.put("channelId",cand.optString("channelId"));hit.put("title",cand.optString("title"));
    hit.put("score",cand.optDouble("score"));hit.put("manual",manual);
@@ -2298,7 +2379,7 @@ public class MainActivity extends Activity{
    int rss=episodeDuration(s,ep),vid=cand.optInt("dur");
    if(rss>0&&vid>0){int off=Math.max(-120,Math.min(900,rss-vid));
     hit.put("offsetSec",off);hit.put("rssDur",rss);hit.put("videoDur",vid);}
-   videoCache.put(epKey(ep),hit);
+   videoCache.put(epKey(ep),hit);videoCache.put(altEpKey(ep),hit);
    JSONObject learned=channelCache.optJSONObject(md5(s.optString("feed")));
    if(learned==null)learned=new JSONObject();
    learned.put("channel",cand.optString("channel"));
@@ -2309,6 +2390,11 @@ public class MainActivity extends Activity{
     learned.put("offsetSec",n==0?hit.optInt("offsetSec")
      :(int)Math.round((prev*(double)Math.min(n,8)+hit.optInt("offsetSec"))/(Math.min(n,8)+1)));
     learned.put("offsetSamples",n+1);}
+   long epMsL=parseDate(ep.optString("date"));
+   if(epMsL>0&&cand.optLong("publishedMs")>0){long d=cand.optLong("publishedMs")-epMsL;
+    int n=learned.optInt("ytDelaySamples",0);long prev=learned.optLong("ytDelayMs",d);
+    learned.put("ytDelayMs",n==0?d:(prev*Math.min(n,8)+d)/(Math.min(n,8)+1));
+    learned.put("ytDelaySamples",n+1);}
    channelCache.put(md5(s.optString("feed")),learned);
    applyVideo(ep,hit);save();}catch(Exception e){}}
  void changeMatch(JSONObject s,JSONObject ep){
@@ -2334,12 +2420,17 @@ public class MainActivity extends Activity{
   dlg.setOnDismissListener(d->{try{int pos=vv.getCurrentPosition()/1000;vv.stopPlayback();
     pendingResumeSec=pos;playEpisode(s,ep);}catch(Exception e){}});
   dlg.show();vv.setOnPreparedListener(mp->{vv.seekTo(startSec*1000);vv.start();});}
- void openVideoDirect(JSONObject s,JSONObject ep,int sec){
-  String vid=ytId(ep.optString("video"));if(vid==null){watchVideoAt(s,ep,sec);return;}
+ void openVideoDirect(JSONObject s,JSONObject ep,int sec){openVideoDirect(s,ep,sec,ytId(ep.optString("video")));}
+ void openVideoDirect(JSONObject s,JSONObject ep,int sec,String vid){
+  if(vid==null||vid.isEmpty()){toast("No video linked yet");return;}
   int vsec=videoSecFor(s,ep,sec);
   if(curEp!=null&&epKey(curEp).equals(epKey(ep)))pauseIfPlaying();
   showReturnNotification(s,ep,vid,vsec);
-  openUrl("https://www.youtube.com/watch?v="+vid+"&t="+vsec+"s");}
+  try{Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.youtube.com/watch?v="+vid+"&t="+vsec+"s"));
+   i.setPackage("com.google.android.youtube");i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);}
+  catch(Exception e){try{Intent i2=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.youtube.com/watch?v="+vid+"&t="+vsec+"s"));
+    i2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i2);}
+   catch(Exception e2){toast("Could not open YouTube: "+e2.getMessage());}}}
  void watchVideo(JSONObject s,JSONObject ep){
   boolean sameEp=curEp!=null&&epKey(curEp).equals(epKey(ep));
   watchVideoAt(s,ep,sameEp?currentSec():progress.optInt(epKey(ep),0));}
@@ -2574,7 +2665,7 @@ public class MainActivity extends Activity{
      .setNeutralButton("✨ Search Discover",(d,w)->showDiscover())
      .setNegativeButton("Cancel",null).show();});});}
  long lastResumeScan=0;
- protected void onResume(){super.onResume();reloadDownloads();resumePendingUpdate();
+ protected void onResume(){super.onResume();reloadDownloads();resumePendingUpdate();applyCachedVideos();refreshScreen();
   // Coming back to the app is a natural recheck point for episodes whose
   // video had not posted yet (misses for fresh episodes expire in 45m).
   if(System.currentTimeMillis()-lastResumeScan>10*60000L){
@@ -2649,8 +2740,8 @@ public class MainActivity extends Activity{
   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
   c.setRequestProperty("User-Agent","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36");
   c.setRequestProperty("Accept-Language","en-GB,en;q=0.9");
-  c.setRequestProperty("Cookie","CONSENT=YES+cb.20240101-00-p0.en+FX+000; SOCS=CAI");
-  c.setConnectTimeout(15000);c.setReadTimeout(20000);
+  c.setRequestProperty("Cookie","CONSENT=YES+1; SOCS=CAI");
+  c.setConnectTimeout(4000);c.setReadTimeout(4000);
   if(postBody!=null){c.setRequestMethod("POST");c.setDoOutput(true);
    c.setRequestProperty("Content-Type","application/json");
    OutputStream os=c.getOutputStream();os.write(postBody.getBytes("UTF-8"));os.close();}
@@ -2695,7 +2786,7 @@ public class MainActivity extends Activity{
   catch(Exception e){/* keep the API key: refetching the 900KB home
     page after every failure only makes rate-limiting worse */}
   if(html==null){try{html=ytFetch("https://www.youtube.com/results?search_query="
-   +URLEncoder.encode(query,"UTF-8")+"&hl=en&gl=GB&sp=EgIQAQ%253D%253D",null);}
+   +URLEncoder.encode(query,"UTF-8")+"&hl=en&gl=GB&sp=EgIQAQ%3D%3D",null);}
    catch(Exception e){ytSearchFailUntil=System.currentTimeMillis()+60000;throw e;}}
   // A 200 response with no results at all is YouTube's bot/consent
   // wall, not "no such video": back off instead of firing the
@@ -2887,7 +2978,10 @@ public class MainActivity extends Activity{
    if(ab>=0.8)return chan;}
   return null;}
  String feedChannelTitle(String channelId){
-  try{String xml=httpGet("https://www.youtube.com/feeds/videos.xml?channel_id="+channelId);
+  try{String xml=null;
+   // UULF playlist = long-form uploads only (no Shorts), zero quota.
+   if(channelId.startsWith("UC"))try{xml=httpGet("https://www.youtube.com/feeds/videos.xml?playlist_id=UULF"+channelId.substring(2));}catch(Exception e){}
+   if(xml==null||!xml.contains("<entry>"))xml=httpGet("https://www.youtube.com/feeds/videos.xml?channel_id="+channelId);
    Matcher tm=Pattern.compile("<title>([^<]+)</title>").matcher(xml);
    if(tm.find())return tm.group(1).replace("&amp;","&").trim();}catch(Exception e){}
   return null;}
@@ -2945,7 +3039,10 @@ public class MainActivity extends Activity{
   synchronized(feedCache){Object[] hit=feedCache.get(channelId);
    if(hit!=null&&System.currentTimeMillis()-(Long)hit[0]<600000)
     return new ArrayList<>((List<JSONObject>)hit[1]);}
-  try{String xml=httpGet("https://www.youtube.com/feeds/videos.xml?channel_id="+channelId);
+  try{String xml=null;
+   // UULF playlist = long-form uploads only (no Shorts), zero quota.
+   if(channelId.startsWith("UC"))try{xml=httpGet("https://www.youtube.com/feeds/videos.xml?playlist_id=UULF"+channelId.substring(2));}catch(Exception e){}
+   if(xml==null||!xml.contains("<entry>"))xml=httpGet("https://www.youtube.com/feeds/videos.xml?channel_id="+channelId);
    for(String entry:xml.split("<entry>")){if(out.size()>=15)break;
     Matcher vm=Pattern.compile("<yt:videoId>([A-Za-z0-9_-]{11})</yt:videoId>").matcher(entry);
     if(!vm.find())continue;
@@ -3014,7 +3111,25 @@ public class MainActivity extends Activity{
   double dur=durationScoreFor(s,epDur,cDur);
   double wT=0.38,wC=0.27,wD=date>=0?0.20:0,wL=dur>=0?0.15:0;
   double score=Math.min(0.99,(wT*titleSim+wC*chan+wD*Math.max(0,date)+wL*Math.max(0,dur))/(wT+wC+wD+wL)+Math.max(0,cand.optDouble("txBoost")));
-  try{cand.put("score",score);cand.put("titleSim",titleSim);cand.put("chanScore",chan);
+  // Multi-signal points (spec): date 35, episode no 30/-25, duration 25, token/guest 20, desc 10; cap 100
+  int pts=0;long epMs=parseDate(ep.optString("date")),pubMs=cand.optLong("publishedMs");
+  JSONObject learnedD=channelCache.optJSONObject(md5(s.optString("feed")));
+  long delayMs=learnedD==null?0:learnedD.optLong("ytDelayMs",0);
+  if(epMs>0&&pubMs>0){double hrs=Math.abs(pubMs-(epMs+delayMs))/3600000.0;
+   pts+=hrs<=24?35:hrs<=48?25:hrs<=96?15:hrs<=168?5:0;}
+  if(!en.isEmpty()&&!cn.isEmpty())pts+=en.equals(cn)?30:-25;
+  if(epDur>0&&cDur>=180){int dd=Math.abs(epDur-cDur);pts+=dd<=120?25:dd<=300?15:dd<=600?5:0;}
+  pts+=Math.round(20*Math.min(1,titleSim));
+  if(descTok.size()>=4){Set<String> ca=tokens(cand.optString("title")+" "+cand.optString("desc"));
+   int hh=0;for(String w:descTok)if(ca.contains(w))hh++;
+   pts+=Math.min(10,hh*2);}
+  if(titleSim>=0.80&&epMs>0&&pubMs>0&&Math.abs(pubMs-epMs)<=48*3600000L)pts=Math.max(pts,85);
+  if(chan>=0.95&&!en.isEmpty()&&en.equals(cn)&&epMs>0&&pubMs>0&&Math.abs(pubMs-epMs)<=7*86400000L)pts=Math.max(pts,85);
+  if(titleSim>=0.85&&epMs>0&&pubMs>0&&Math.abs(pubMs-epMs)<=48*3600000L)pts=Math.max(pts,85);
+  if(chan>=0.95&&epMs>0&&pubMs>0&&epDur>0&&cDur>0&&((titleSim>=0.15||(!en.isEmpty()&&en.equals(cn)))&&Math.abs(pubMs-epMs)<=36*3600000L&&Math.abs(epDur-cDur)<=180||Math.abs(pubMs-epMs)<=18*3600000L&&Math.abs(epDur-cDur)<=90))pts=Math.max(pts,80);
+  pts=Math.max(0,Math.min(100,pts));
+  score=Math.max(score,pts/100.0);
+  try{cand.put("matchPoints",pts);cand.put("score",score);cand.put("titleSim",titleSim);cand.put("chanScore",chan);
    cand.put("dateScore",date);cand.put("durScore",dur);}catch(Exception e){}
   return score;}
  List<JSONObject> rankedCands(JSONObject s,JSONObject ep,String epTitle,Set<String> epTok,
@@ -3030,6 +3145,7 @@ public class MainActivity extends Activity{
  boolean confidentMatch(List<JSONObject> ranked){
   if(ranked.isEmpty())return false;
   JSONObject b=ranked.get(0);
+  if(b.optInt("matchPoints")>=70)return true;
   double margin=ranked.size()>1?b.optDouble("score")-ranked.get(1).optDouble("score"):1;
   double title=b.optDouble("titleSim"),chan=b.optDouble("chanScore"),
          date=b.optDouble("dateScore"),dur=b.optDouble("durScore"),score=b.optDouble("score");
@@ -3104,8 +3220,8 @@ public class MainActivity extends Activity{
    HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
    c.setRequestProperty("User-Agent","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36");
    c.setRequestProperty("Accept-Language","en-GB,en;q=0.9");
-   c.setRequestProperty("Cookie","CONSENT=YES+cb.20240101-00-p0.en+FX+000; SOCS=CAI");
-   c.setConnectTimeout(12000);c.setReadTimeout(15000);
+   c.setRequestProperty("Cookie","CONSENT=YES+1; SOCS=CAI");
+   c.setConnectTimeout(4000);c.setReadTimeout(4000);
    BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"));
    StringBuilder sb=new StringBuilder();char[] buf=new char[16384];int n;
    while((n=r.read(buf))>0){sb.append(buf,0,n);if(sb.length()>3000000)break;}
@@ -3365,6 +3481,15 @@ public class MainActivity extends Activity{
   if(!forcePick&&cached!=null&&!cached.optString("vid").isEmpty()){applyVideo(ep,cached);return cached.optString("vid");}
   if(!force&&cached!=null&&cached.optBoolean("none")
      &&System.currentTimeMillis()-cached.optLong("ts")<missRetryMs(ep))return null;
+  String directId=ytId(ep.optString("link"));if(directId==null)directId=ytId(ep.optString("desc"));
+  if(directId!=null&&!forcePick){try{JSONObject dh=new JSONObject();dh.put("vid",directId);ytVideoDetails(dh);
+    int rssD=episodeDuration(s,ep),vidD=dh.optInt("dur");
+    String hay=(ep.optString("desc")+" "+ep.optString("link")).toLowerCase(Locale.UK);
+    boolean explicit=hay.contains("watch the full episode")||hay.contains("youtube version")||hay.contains("video episode");
+    boolean durOk=rssD<=0||vidD==0||vidD>=rssD*0.6;
+    boolean clipBad=rssD>=1800&&vidD>0&&vidD<300;
+    if((durOk&&!clipBad)||explicit){dh.put("matchPoints",100);videoCache.put(key,dh);applyVideo(ep,dh);save();return directId;}}
+   catch(Exception e){}}
   Map<String,JSONObject> candById=new LinkedHashMap<>();
   try{
    String known=knownChannel(s.optString("title"));
@@ -3383,7 +3508,8 @@ public class MainActivity extends Activity{
     for(JSONObject cand:ytChannelFeed(kid,channelHint))mergeCand(candById,cand);
     if(!candById.isEmpty())searchedOk=true;}
    List<JSONObject> ranked=rankedCands(s,ep,epTitle,epTok,candById);
-   if(!confidentMatch(ranked)){
+   boolean channelKnown=kid!=null&&!kid.isEmpty()&&!candById.isEmpty();
+   if(!confidentMatch(ranked)&&(pickerOut!=null||!channelKnown)){
     List<String> queries=new ArrayList<>();
     // Short query first: long full-title queries are what YouTube
     // answered with empty AI-chat pages. Channel + first distinctive
@@ -3394,7 +3520,7 @@ public class MainActivity extends Activity{
     for(String w:norm(epTitle).split(" "))
      if(w.length()>2&&!tokens(channelHint).contains(w)&&!tw.contains(w)
         &&!w.matches(".*(.)\\1{3,}.*"))tw.add(w);
-    if(pickerOut!=null){ytSearchFailUntil=0;queries.add(epTitle);}
+    if(pickerOut!=null){ytSearchFailUntil=0;queries.add("\""+epTitle+"\"");queries.add(epTitle);}
     if(!tw.isEmpty())queries.add(channelHint+" "
      +String.join(" ",tw.subList(0,Math.min(6,tw.size()))));
     queries.add(channelHint+" "+epTitle);
@@ -3430,7 +3556,7 @@ public class MainActivity extends Activity{
     // scans get 3 queries, manual Find 6, and both stop as soon as
     // a right-channel candidate with a similar title is in hand —
     // enrichment + the picker do the rest.
-    int maxQueries=pickerOut!=null?6:3,qn=0;
+    int maxQueries=pickerOut!=null?3:2,qn=0;
     for(String q:queries){if(qn>=maxQueries)break;qn++;
      try{List<JSONObject> hits=ytSearch(q);
       for(JSONObject cand:hits)mergeCand(candById,cand);
@@ -3567,7 +3693,8 @@ public class MainActivity extends Activity{
   Collections.sort(sorted,(a,b)->Long.compare(
    parseDate(b[1].optString("date")),parseDate(a[1].optString("date"))));
   int queued=0;
-  for(JSONObject[] pair:sorted){if(queued>=18)break;JSONObject s=pair[0],ep=pair[1];
+  for(JSONObject[] pair:sorted){if(queued>=30)break;JSONObject s=pair[0],ep=pair[1];
+   if(audioOnly(s))continue;
    if(!ep.optString("video").isEmpty())continue;
    JSONObject hit=videoCache.optJSONObject(epKey(ep));
    if(hit!=null&&!hit.optString("vid").isEmpty()){applyVideo(ep,hit);continue;}
@@ -3587,10 +3714,13 @@ public class MainActivity extends Activity{
  // Reapply remembered matches after a feed refresh/load replaced the
  // episode objects (the match lives in videoCache, not in the RSS feed).
  void applyCachedVideos(){
+  try{java.util.Iterator<String> it=videoCache.keys();while(it.hasNext()){String k=it.next();
+   JSONObject hit=videoCache.optJSONObject(k);if(hit!=null&&hit.optInt("videoDur")>0&&hit.optInt("videoDur")<300&&hit.optInt("rssDur")>1200)it.remove();}}catch(Exception e){}
   for(int i=0;i<subs.length();i++){JSONObject su=subs.optJSONObject(i);
    if(su==null)continue;JSONArray ea=su.optJSONArray("eps");if(ea==null)continue;
    for(int j=0;j<ea.length();j++){JSONObject ep=ea.optJSONObject(j);
     if(ep==null||!ep.optString("video").isEmpty())continue;
     JSONObject hit=videoCache.optJSONObject(epKey(ep));
+    if(hit==null||hit.optString("vid").isEmpty())hit=videoCache.optJSONObject(altEpKey(ep));
     if(hit!=null&&!hit.optString("vid").isEmpty())applyVideo(ep,hit);}}}
 }
